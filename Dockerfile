@@ -25,8 +25,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Note: Vite builds to 'dist' by default
 COPY --from=build /app/dist /usr/share/nginx/html
 
-# Expose port 4000
-EXPOSE 4000
+
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]
