@@ -1,16 +1,16 @@
 services:
-  portfolio:
+  vijay:
     image: my-portfolio:latest
-    container_name: portfolio
+    container_name: vijay
     restart: always
     networks:
       - traefik
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.portfolio.rule=Host(`vijay.webhost.atsnet.in`)"
-      - "traefik.http.routers.portfolio.entrypoints=websecure"
-      - "traefik.http.routers.portfolio.tls=true"
-      - "traefik.http.services.portfolio.loadbalancer.server.port=80"
+      - "traefik.http.routers.vijay.rule=Host(`vijayakash.com`)"
+      - "traefik.http.routers.vijay.entrypoints=websecure"
+      - "traefik.http.routers.vijay.tls.certresolver=letsencrypt"
+      - "traefik.http.services.vijay.loadbalancer.server.port=80"
 
 networks:
   traefik:
