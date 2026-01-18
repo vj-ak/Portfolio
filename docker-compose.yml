@@ -9,7 +9,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.vijay.rule=Host(`vijayakash.com`)"
       - "traefik.http.routers.vijay.entrypoints=websecure"
-      - "traefik.http.routers.vijay.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.vijay.tls.certresolver=cloudflare" # Changed from letsencrypt
       - "traefik.http.services.vijay.loadbalancer.server.port=80"
 
 networks:
