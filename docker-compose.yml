@@ -9,7 +9,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.portfolio.rule=Host(`vijay.webhost.atsnet.in`)"
       - "traefik.http.routers.portfolio.entrypoints=websecure"
-      - "traefik.http.routers.portfolio.tls.certresolver=wildcard"
+      - "traefik.http.routers.portfolio.tls=true"
       - "traefik.http.services.portfolio.loadbalancer.server.port=80"
 
 networks:
