@@ -7,10 +7,19 @@ services:
       - traefik
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.vijay.rule=Host(`vijayakash.com`)"
+      # Serve both the apex and the www subdomain
+      - "traefik.http.routers.vijay.rule=Host(`vijayakash.com`) || Host(`www.vijayakash.com`)"
       - "traefik.http.routers.vijay.entrypoints=websecure"
-      - "traefik.http.routers.vijay.tls.certresolver=cloudflare" # Changed from letsencrypt
+      - "traefik.http.routers.vijay.tls.certresolver=cloudflare"
+      # Issue a certificate that covers both names (Cloudflare DNS challenge)
+      - "traefik.http.routers.vijay.tls.domains[0].main=vijayakash.com"
+      - "traefik.http.routers.vijay.tls.domains[0].sans=www.vijayakash.com"
       - "traefik.http.services.vijay.loadbalancer.server.port=80"
+      # Redirect www -> apex to keep the non-www canonical clean
+      - "traefik.http.middlewares.vijay-www.redirectregex.regex=^https?://www\\.vijayakash\\.com/(.*)"
+      - "traefik.http.middlewares.vijay-www.redirectregex.replacement=https://vijayakash.com/$${1}"
+      - "traefik.http.middlewares.vijay-www.redirectregex.permanent=true"
+      - "traefik.http.routers.vijay.middlewares=vijay-www"
 
 networks:
   traefik:
