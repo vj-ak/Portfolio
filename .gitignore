@@ -25,3 +25,17 @@ dist-ssr
 
 # Traefik Certificates
 letsencrypt/
+
+# Next.js build output
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local env files
+.env*
+
+# Generated dumps & legacy scripts (kept locally, excluded from repo)
+lint_output.txt
+resume_text.txt
+extract_pdf*
