@@ -1,9 +1,11 @@
 # ---- Build stage ----
-FROM node:20-alpine AS build
+FROM node:22-bookworm-slim AS build
 WORKDIR /app
 
-# better-sqlite3 compiles a native addon; Alpine needs a toolchain.
-RUN apk add --no-cache python3 make g++
+# better-sqlite3 compiles a native addon; Debian needs a toolchain.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json ./
 RUN npm install --no-audit --no-fund
@@ -14,7 +16,7 @@ COPY . .
 RUN npm run build && npm run db:seed
 
 # ---- Production stage ----
-FROM node:20-alpine AS runner
+FROM node:22-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \
@@ -34,8 +36,6 @@ COPY --from=build /app/data/seed.json ./data/seed.json
 
 # Native modules (ensure compiled binaries are present at runtime)
 COPY --from=build /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
-COPY --from=build /app/node_modules/bindings ./node_modules/bindings
-COPY --from=build /app/node_modules/file-uri-to-path ./node_modules/file-uri-to-path
 COPY --from=build /app/node_modules/@node-rs ./node_modules/@node-rs
 COPY --from=build /app/node_modules/sharp ./node_modules/sharp
 COPY --from=build /app/node_modules/@img ./node_modules/@img
