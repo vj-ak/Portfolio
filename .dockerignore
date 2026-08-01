@@ -8,6 +8,10 @@ Dockerfile
 docker-compose.yml
 README.md
 letsencrypt
+data
+.env
+.env.*
+*.local
 *.log
 lint_output.txt
 resume_text.txt

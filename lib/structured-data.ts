@@ -1,7 +1,7 @@
-import { site } from './site';
 import type { Post, WorkItem } from './types';
+import type { SiteSettings } from './settings-types';
 
-export function personSchema() {
+export function personSchema(site: SiteSettings) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -28,7 +28,7 @@ export function personSchema() {
   };
 }
 
-export function websiteSchema() {
+export function websiteSchema(site: SiteSettings) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -37,14 +37,14 @@ export function websiteSchema() {
   };
 }
 
-export function articleSchema(post: Post) {
+export function articleSchema(site: SiteSettings, post: Post) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
     datePublished: post.isoDate,
-    dateModified: post.isoDate,
+    dateModified: post.updatedIso ?? post.isoDate,
     image: post.image.startsWith('http') ? post.image : `${site.url}${post.image}`,
     url: `${site.url}/writing/${post.slug}`,
     keywords: post.tags.join(', '),
@@ -54,7 +54,7 @@ export function articleSchema(post: Post) {
   };
 }
 
-export function creativeWorkSchema(item: WorkItem) {
+export function creativeWorkSchema(site: SiteSettings, item: WorkItem) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -67,7 +67,7 @@ export function creativeWorkSchema(item: WorkItem) {
   };
 }
 
-export function breadcrumbSchema(items: { name: string; url: string }[]) {
+export function breadcrumbSchema(site: SiteSettings, items: { name: string; url: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

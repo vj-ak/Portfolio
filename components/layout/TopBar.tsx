@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FiMenu } from 'react-icons/fi';
-import { site } from '@/lib/site';
+import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { MobileMenu } from './MobileMenu';
@@ -18,6 +18,7 @@ const navLinks = [
 ];
 
 export function TopBar() {
+  const settings = useSiteSettings();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -64,13 +65,13 @@ export function TopBar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 h-[var(--header-height)] transition-colors duration-300',
+          'fixed inset-x-0 top-[var(--banner-height)] z-50 h-[var(--header-height)] transition-colors duration-300',
           scrolled ? 'border-b border-border bg-bg/80 backdrop-blur-md' : 'border-b border-transparent',
         )}
       >
         <div className="mx-auto flex h-full max-w-content items-center justify-between px-6 sm:px-8 lg:px-12">
           <Link href="/" className="group flex items-center gap-2">
-            <span className="font-display text-lg tracking-tight text-ink">{site.name}</span>
+            <span className="font-display text-lg tracking-tight text-ink">{settings.name}</span>
             <span className="h-1.5 w-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125" />
           </Link>
 

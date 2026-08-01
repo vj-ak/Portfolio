@@ -4,7 +4,7 @@ import emailjs from '@emailjs/browser';
 import { type FormEvent, useRef, useState } from 'react';
 import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import { FaXTwitter } from 'react-icons/fa6';
-import { site } from '@/lib/site';
+import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/motion/Reveal';
 
@@ -15,6 +15,7 @@ const PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? 'XH7frKrLnptoWL
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
 export function Contact() {
+  const settings = useSiteSettings();
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>('idle');
 
@@ -61,14 +62,14 @@ export function Contact() {
             </Reveal>
             <Reveal delay={0.15}>
               <a
-                href={`mailto:${site.email}`}
+                href={`mailto:${settings.email}`}
                 className="mt-8 inline-block font-display text-h3 text-ink underline-offset-4 hover:text-accent hover:underline"
               >
-                {site.email}
+                {settings.email}
               </a>
               <div className="mt-8 flex items-center gap-5">
                 <a
-                  href={site.socials.github}
+                  href={settings.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
@@ -77,7 +78,7 @@ export function Contact() {
                   <FiGithub className="h-5 w-5" />
                 </a>
                 <a
-                  href={site.socials.linkedin}
+                  href={settings.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -86,7 +87,7 @@ export function Contact() {
                   <FiLinkedin className="h-5 w-5" />
                 </a>
                 <a
-                  href={site.socials.x}
+                  href={settings.socials.x}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X / Twitter"

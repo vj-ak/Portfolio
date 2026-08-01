@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import { chapters, site } from '@/lib/site';
+import { chapters } from '@/lib/site';
+import { getSettings } from '@/lib/settings';
 import { Container } from '@/components/ui/Container';
 
-export function Colophon() {
+export async function Colophon() {
+  const settings = await getSettings();
   const year = new Date().getFullYear();
 
   return (
@@ -11,13 +13,13 @@ export function Colophon() {
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="max-w-[16ch] font-display text-h3 text-ink">
-              Building software that earns trust.
+              {settings.footer.tagline}
             </p>
             <a
-              href={`mailto:${site.email}`}
+              href={`mailto:${settings.email}`}
               className="mt-6 inline-block font-mono text-caption uppercase tracking-wider text-accent"
             >
-              {site.email}
+              {settings.email}
             </a>
           </div>
 
@@ -46,7 +48,7 @@ export function Colophon() {
             <ul className="mt-4 flex flex-col gap-2">
               <li>
                 <a
-                  href={site.socials.github}
+                  href={settings.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-caption text-ink-secondary transition-colors hover:text-ink"
@@ -56,7 +58,7 @@ export function Colophon() {
               </li>
               <li>
                 <a
-                  href={site.socials.linkedin}
+                  href={settings.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-caption text-ink-secondary transition-colors hover:text-ink"
@@ -66,7 +68,7 @@ export function Colophon() {
               </li>
               <li>
                 <a
-                  href={site.socials.x}
+                  href={settings.socials.x}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-caption text-ink-secondary transition-colors hover:text-ink"
@@ -82,15 +84,15 @@ export function Colophon() {
               Colophon
             </h2>
             <p className="mt-4 text-caption leading-relaxed text-ink-secondary">
-              Set in Fraunces &amp; Geist. Built with Next.js, statically exported. Based in{' '}
-              {site.location}.
+              Set in Fraunces &amp; Geist. Built with Next.js. Based in{' '}
+              {settings.location}.
             </p>
           </div>
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-border pt-6 font-mono text-eyebrow uppercase tracking-wider text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <span>
-            © {year} {site.name}
+            © {year} {settings.name}
           </span>
           <a href="#top" className="transition-colors hover:text-ink">
             Back to top ↑

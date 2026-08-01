@@ -8,6 +8,7 @@ export const pragmaticCicd: Post = {
     'No magic tools — just a few deliberate decisions about what to automate first and where feedback loops actually matter.',
   date: 'Jun 12, 2026',
   isoDate: '2026-06-12T09:00:00.000Z',
+  pinned: false,
   tags: ['DevOps', 'CI/CD', 'Azure'],
   image: '/assets/blogs/pragmatic-cicd.webp',
   content: `<p class="blog-intro">We cut our release cycle by about a third. There was no silver-bullet tool — just a handful of decisions about what to automate first and where feedback actually mattered.</p>

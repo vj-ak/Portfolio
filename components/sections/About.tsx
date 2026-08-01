@@ -1,8 +1,9 @@
-import { profile } from '@/lib/data/profile';
+import { getSettings } from '@/lib/settings';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/motion/Reveal';
 
-export function About() {
+export async function About() {
+  const settings = await getSettings();
   return (
     <section id="about" className="scroll-mt-24 py-24 lg:py-32">
       <Container>
@@ -18,12 +19,12 @@ export function About() {
 
             <Reveal delay={0.05}>
               <p className="mt-8 max-w-[24ch] font-display text-h1 leading-[1.1] text-ink">
-                {profile.about.lead}
+                {settings.about.lead}
               </p>
             </Reveal>
 
             <div className="mt-8 flex max-w-measure flex-col gap-5 text-lead text-ink-secondary">
-              {profile.about.body.map((para, i) => (
+              {settings.about.body.map((para, i) => (
                 <Reveal key={i} delay={0.1 + i * 0.05}>
                   <p>{para}</p>
                 </Reveal>
@@ -32,7 +33,7 @@ export function About() {
 
             <Reveal delay={0.2}>
               <blockquote className="mt-10 border-l-2 border-accent pl-6 font-display text-h3 italic text-ink">
-                “{profile.about.quote}”
+                “{settings.about.quote}”
               </blockquote>
             </Reveal>
           </div>
@@ -40,7 +41,7 @@ export function About() {
           <div className="lg:col-span-4 lg:col-start-9">
             <Reveal delay={0.15}>
               <dl className="flex flex-col">
-                {profile.about.facts.map((fact) => (
+                {settings.aboutFacts.map((fact) => (
                   <div
                     key={fact.label}
                     className="flex items-baseline justify-between gap-6 border-t border-border py-4"

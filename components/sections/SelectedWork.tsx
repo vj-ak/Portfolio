@@ -1,13 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
-import { featuredWork, work } from '@/lib/data/work';
+import { getFeaturedProjects, getProjects } from '@/lib/repositories/projects';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Tag } from '@/components/ui/Tag';
 import { Reveal } from '@/components/motion/Reveal';
 
-export function SelectedWork() {
+export async function SelectedWork() {
+  const featuredWork = await getFeaturedProjects();
+  const work = await getProjects();
   return (
     <section id="work" className="scroll-mt-24 py-24 lg:py-32">
       <Container>

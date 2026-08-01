@@ -1,12 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { site } from '@/lib/site';
-import { work } from '@/lib/data/work';
-import { posts } from '@/lib/data/writing';
+import { getProjects } from '@/lib/repositories/projects';
+import { getPublishedPosts } from '@/lib/data/writing';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const posts = await getPublishedPosts();
+  const work = await getProjects();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${site.url}/`, lastModified: now, changeFrequency: 'monthly', priority: 1 },

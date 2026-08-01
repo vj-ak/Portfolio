@@ -71,4 +71,7 @@ export type Post = {
   tags: string[];
   image: string;
   content: string;
+  pinned: boolean;
+  updatedDate?: string;
+  updatedIso?: string;
 };

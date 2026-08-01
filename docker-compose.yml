@@ -1,8 +1,17 @@
 services:
   vijay:
+    build: .
     image: my-portfolio:latest
     container_name: vijay
     restart: always
+    env_file:
+      - .env
+    environment:
+      - DB_PATH=/data/cms.db
+      - MEDIA_DIR=/data/media
+      - COOKIE_SECURE=true
+    volumes:
+      - cms-data:/data
     networks:
       - traefik
     labels:
@@ -14,7 +23,7 @@ services:
       # Issue a certificate that covers both names (Cloudflare DNS challenge)
       - "traefik.http.routers.vijay.tls.domains[0].main=vijayakash.com"
       - "traefik.http.routers.vijay.tls.domains[0].sans=www.vijayakash.com"
-      - "traefik.http.services.vijay.loadbalancer.server.port=80"
+      - "traefik.http.services.vijay.loadbalancer.server.port=3000"
       # Redirect www -> apex to keep the non-www canonical clean
       - "traefik.http.middlewares.vijay-www.redirectregex.regex=^https?://www\\.vijayakash\\.com/(.*)"
       - "traefik.http.middlewares.vijay-www.redirectregex.replacement=https://vijayakash.com/$${1}"
@@ -24,3 +33,6 @@ services:
 networks:
   traefik:
     external: true
+
+volumes:
+  cms-data:

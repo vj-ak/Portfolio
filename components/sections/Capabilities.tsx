@@ -1,9 +1,10 @@
-import { capabilities } from '@/lib/data/capabilities';
+import { listCapabilities } from '@/lib/repositories/capabilities';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
 
-export function Capabilities() {
+export async function Capabilities() {
+  const capabilities = await listCapabilities();
   return (
     <section id="capabilities" className="scroll-mt-24 py-24 lg:py-32">
       <Container>

@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
-import { posts } from '@/lib/data/writing';
+import { FiArrowRight, FiStar } from 'react-icons/fi';
+import { getPublishedPosts } from '@/lib/data/writing';
 import { readingTime } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/motion/Reveal';
 
-export function WritingPreview() {
+export async function WritingPreview() {
+  const posts = await getPublishedPosts();
   const latest = posts.slice(0, 3);
 
   return (
@@ -50,6 +51,12 @@ export function WritingPreview() {
                     <span>{readingTime(post.content)} min read</span>
                   </div>
                   <div className="lg:col-span-9">
+                    {post.pinned && (
+                      <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-eyebrow uppercase tracking-wider text-accent">
+                        <FiStar className="h-3 w-3" />
+                        Featured
+                      </span>
+                    )}
                     <h3 className="font-display text-h3 text-ink transition-colors group-hover:text-accent">
                       {post.title}
                     </h3>

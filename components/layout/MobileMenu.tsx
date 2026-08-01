@@ -4,11 +4,13 @@ import { m } from 'framer-motion';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { FiX } from 'react-icons/fi';
-import { chapters, site } from '@/lib/site';
+import { chapters } from '@/lib/site';
+import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const settings = useSiteSettings();
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
@@ -37,7 +39,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       className="fixed inset-0 z-[60] flex flex-col bg-bg lg:hidden"
     >
       <div className="flex h-[var(--header-height)] items-center justify-between px-6">
-        <span className="font-display text-lg">{site.name}</span>
+        <span className="font-display text-lg">{settings.name}</span>
         <button
           type="button"
           onClick={onClose}
@@ -71,13 +73,13 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       </nav>
 
       <div className="flex items-center gap-6 px-6 py-8 font-mono text-caption uppercase tracking-wider text-ink-secondary">
-        <a href={site.socials.github} target="_blank" rel="noopener noreferrer">
+        <a href={settings.socials.github} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
-        <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer">
+        <a href={settings.socials.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
-        <a href={site.socials.x} target="_blank" rel="noopener noreferrer">
+        <a href={settings.socials.x} target="_blank" rel="noopener noreferrer">
           X
         </a>
       </div>

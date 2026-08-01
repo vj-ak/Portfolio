@@ -8,6 +8,7 @@ export const groundingLlms: Post = {
     'The prompt is the easy part. Shipping an assistant people trust is about retrieval, citations, access control, and honest evaluation.',
   date: 'Apr 09, 2026',
   isoDate: '2026-04-09T09:00:00.000Z',
+  pinned: false,
   tags: ['Applied AI', 'Architecture', 'Azure OpenAI'],
   image: '/assets/blogs/grounding-llms.webp',
   content: `<p class="blog-intro">Everyone can get a language model to sound right. The hard part is getting it to <span class="blog-highlight">be right</span> — repeatedly, on your data, in front of real users.</p>

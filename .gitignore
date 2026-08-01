@@ -34,6 +34,10 @@ next-env.d.ts
 
 # Local env files
 .env*
+!.env.example
+
+# CMS runtime data (SQLite database, generated seed snapshot, uploads)
+/data/
 
 # Generated dumps & legacy scripts (kept locally, excluded from repo)
 lint_output.txt

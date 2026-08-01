@@ -1,7 +1,7 @@
-import { posts } from '@/lib/data/writing';
-import { site } from '@/lib/site';
+import { getPublishedPosts } from '@/lib/data/writing';
+import { getSettings } from '@/lib/settings';
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
 function escapeXml(value: string) {
   return value
@@ -12,7 +12,9 @@ function escapeXml(value: string) {
     .replace(/'/g, '&apos;');
 }
 
-export function GET() {
+export async function GET() {
+  const site = await getSettings();
+  const posts = await getPublishedPosts();
   const items = posts
     .map(
       (p) => `

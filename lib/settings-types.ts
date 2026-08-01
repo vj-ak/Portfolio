@@ -1,0 +1,31 @@
+export type SiteSettings = {
+  name: string;
+  shortName: string;
+  monogram: string;
+  role: string;
+  title: string;
+  description: string;
+  url: string;
+  locale: string;
+  email: string;
+  location: string;
+  resume: string;
+  ogImage: string;
+  socials: { github: string; linkedin: string; x: string };
+  hero: { headline: string[]; intro: string; availability: string };
+  about: { lead: string; body: string[]; quote: string };
+  footer: { tagline: string };
+  metrics: { value: string; label: string }[];
+  heroMeta: { label: string; value: string }[];
+  aboutFacts: { label: string; value: string }[];
+  announcement: {
+    enabled: boolean;
+    message: string;
+    linkLabel: string;
+    linkHref: string;
+    dismissible: boolean;
+    variant: 'accent' | 'info' | 'success' | 'warning';
+    startsAt: string;
+    endsAt: string;
+  };
+};

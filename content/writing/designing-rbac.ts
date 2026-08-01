@@ -8,6 +8,7 @@ export const designingRbac: Post = {
     'Role-based access control looks simple on a whiteboard and gets messy in production. Here is how to model permissions that scale without turning into a tangle.',
   date: 'Feb 18, 2026',
   isoDate: '2026-02-18T09:00:00.000Z',
+  pinned: false,
   tags: ['Architecture', 'Security', '.NET'],
   image: '/assets/blogs/designing-rbac.webp',
   content: `<p class="blog-intro">Role-based access control looks trivial on a whiteboard — a few roles, a few checkboxes. Then a second team arrives, a compliance review lands, and your neat model turns into a thicket of special cases.</p>

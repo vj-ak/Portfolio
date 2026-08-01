@@ -4,13 +4,7 @@ import { Fraunces } from 'next/font/google';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { site } from '@/lib/site';
-import { personSchema, websiteSchema } from '@/lib/structured-data';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
-import { MotionProvider } from '@/components/motion/MotionProvider';
-import { TopBar } from '@/components/layout/TopBar';
-import { IndexRail } from '@/components/layout/IndexRail';
-import { Colophon } from '@/components/layout/Colophon';
-import { JsonLd } from '@/components/ui/JsonLd';
 import './globals.css';
 
 const fraunces = Fraunces({
@@ -74,22 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${fraunces.variable} ${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body className="font-sans text-body antialiased">
-        <ThemeProvider>
-          <MotionProvider>
-            <a
-              href="#main"
-              className="sr-only z-[100] rounded bg-accent px-4 py-2 font-mono text-caption uppercase tracking-wider text-accent-contrast focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-            >
-              Skip to content
-            </a>
-            <TopBar />
-            <IndexRail />
-            <main id="main">{children}</main>
-            <Colophon />
-          </MotionProvider>
-        </ThemeProvider>
-        <JsonLd data={personSchema()} />
-        <JsonLd data={websiteSchema()} />
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

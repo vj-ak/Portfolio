@@ -1,10 +1,10 @@
-import { profile } from '@/lib/data/profile';
-import { site } from '@/lib/site';
+import { getSettings } from '@/lib/settings';
 import { Container } from '@/components/ui/Container';
 import { StatBlock } from '@/components/ui/StatBlock';
 import { Reveal } from '@/components/motion/Reveal';
 
-export function TrustStrip() {
+export async function TrustStrip() {
+  const settings = await getSettings();
   return (
     <section aria-label="At a glance" className="border-y border-border bg-surface/50">
       <Container className="py-10">
@@ -19,7 +19,7 @@ export function TrustStrip() {
           </Reveal>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
-            {profile.metrics.map((m, i) => (
+            {settings.metrics.map((m, i) => (
               <Reveal key={m.label} delay={i * 0.06}>
                 <StatBlock value={m.value} label={m.label} />
               </Reveal>

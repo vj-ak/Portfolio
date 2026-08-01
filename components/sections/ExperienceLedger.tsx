@@ -3,14 +3,23 @@
 import { AnimatePresence, m } from 'framer-motion';
 import { useState } from 'react';
 import { FiPlus } from 'react-icons/fi';
-import { experience } from '@/lib/data/experience';
 import { Container } from '@/components/ui/Container';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function ExperienceLedger() {
+type ExperienceItem = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  type: string;
+  current: boolean;
+  outcomes: string[];
+};
+
+export function ExperienceLedger({ items }: { items: ExperienceItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -23,7 +32,7 @@ export function ExperienceLedger() {
         />
 
         <div className="mt-16">
-          {experience.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = open === i;
             return (
               <div key={`${item.company}-${item.period}`} className="border-t border-border">
@@ -43,7 +52,14 @@ export function ExperienceLedger() {
                     )}
                   </div>
                   <div className="col-span-11 sm:col-span-8">
-                    <h3 className="font-display text-h3 text-ink">{item.role}</h3>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-display text-h3 text-ink">{item.role}</h3>
+                      {item.type === 'Internship' && (
+                        <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-eyebrow uppercase tracking-wider text-accent">
+                          Internship
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 font-mono text-caption uppercase tracking-wider text-ink-secondary">
                       {item.company} · {item.location}
                     </p>

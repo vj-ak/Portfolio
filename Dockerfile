@@ -1,28 +1,48 @@
-# Build Stage
+# ---- Build stage ----
 FROM node:20-alpine AS build
-
 WORKDIR /app
 
-# Copy package files first for better caching
-COPY package.json package-lock.json ./
+# better-sqlite3 compiles a native addon; Alpine needs a toolchain.
+RUN apk add --no-cache python3 make g++
 
-# Install dependencies (npm install tolerates cross-platform lock drift for sharp's optional deps)
+COPY package.json package-lock.json ./
 RUN npm install --no-audit --no-fund
 
-# Copy the rest of the application code
 COPY . .
 
-# Build the application (Next.js static export -> /app/out)
-RUN npm run build
+# Build the standalone server and export the first-boot seed snapshot.
+RUN npm run build && npm run db:seed
 
-# Production Stage
-FROM nginx:alpine
+# ---- Production stage ----
+FROM node:20-alpine AS runner
+WORKDIR /app
 
-# Copy custom nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+ENV NODE_ENV=production \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0 \
+    DB_PATH=/data/cms.db \
+    MEDIA_DIR=/data/media
 
-# Copy static export from the build stage
-COPY --from=build /app/out /usr/share/nginx/html
+# Next.js standalone server + static assets
+COPY --from=build /app/.next/standalone ./
+COPY --from=build /app/.next/static ./.next/static
+COPY --from=build /app/public ./public
 
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]
+# Migration files + seed snapshot (read at startup by instrumentation.ts)
+COPY --from=build /app/drizzle ./drizzle
+COPY --from=build /app/data/seed.json ./data/seed.json
+
+# Native modules (ensure compiled binaries are present at runtime)
+COPY --from=build /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
+COPY --from=build /app/node_modules/bindings ./node_modules/bindings
+COPY --from=build /app/node_modules/file-uri-to-path ./node_modules/file-uri-to-path
+COPY --from=build /app/node_modules/@node-rs ./node_modules/@node-rs
+COPY --from=build /app/node_modules/sharp ./node_modules/sharp
+COPY --from=build /app/node_modules/@img ./node_modules/@img
+
+RUN mkdir -p /data
+
+EXPOSE 3000
+VOLUME ["/data"]
+
+CMD ["node", "server.js"]
