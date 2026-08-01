@@ -83,18 +83,16 @@ export function ExperienceLedger({ items }: { items: ExperienceItem[] }) {
                       transition={{ duration: 0.35, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <ul className="grid gap-3 pb-8 sm:grid-cols-8 sm:pl-[25%]">
-                        <div className="sm:col-span-8">
-                          {item.outcomes.map((o) => (
-                            <li
-                              key={o}
-                              className="relative max-w-measure list-none py-1 pl-5 text-body text-ink-secondary"
-                            >
-                              <span className="absolute left-0 top-[0.85em] h-px w-2.5 bg-accent" />
-                              {o}
-                            </li>
-                          ))}
-                        </div>
+                      <ul className="space-y-1 pb-8 sm:pl-[25%]">
+                        {item.outcomes.map((o) => (
+                          <li
+                            key={o}
+                            className="relative max-w-measure list-none py-1 pl-5 text-body text-ink-secondary"
+                          >
+                            <span className="absolute left-0 top-[0.85em] h-px w-2.5 bg-accent" />
+                            {o}
+                          </li>
+                        ))}
                       </ul>
                     </m.div>
                   )}

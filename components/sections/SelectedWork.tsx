@@ -73,6 +73,7 @@ export async function SelectedWork() {
                     </ul>
                     <Link
                       href={`/work/${item.slug}`}
+                      aria-label={`Read case study: ${item.title}`}
                       className="mt-8 inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink transition-colors hover:text-accent"
                     >
                       Read case study
