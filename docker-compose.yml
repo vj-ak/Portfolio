@@ -16,7 +16,13 @@ services:
       - traefik
     labels:
       - "traefik.enable=true"
-      # Serve both the apex and the www subdomain
+      # HTTP → HTTPS redirect for both apex and www
+      - "traefik.http.routers.vijay-http.rule=Host(`vijayakash.com`) || Host(`www.vijayakash.com`)"
+      - "traefik.http.routers.vijay-http.entrypoints=web"
+      - "traefik.http.routers.vijay-http.middlewares=vijay-https"
+      - "traefik.http.middlewares.vijay-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.vijay-https.redirectscheme.permanent=true"
+      # HTTPS: serve apex, redirect www → apex
       - "traefik.http.routers.vijay.rule=Host(`vijayakash.com`) || Host(`www.vijayakash.com`)"
       - "traefik.http.routers.vijay.entrypoints=websecure"
       - "traefik.http.routers.vijay.tls.certresolver=cloudflare"

@@ -8,6 +8,15 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      { source: '/blogs',        destination: '/writing/',       permanent: true },
+      { source: '/blogs/:slug*', destination: '/writing/:slug*', permanent: true },
+      { source: '/caf',          destination: '/',               permanent: true },
+      { source: '/caf/:path*',   destination: '/',               permanent: true },
+      { source: '/parking.php',  destination: '/',               permanent: true },
+    ];
+  },
   async headers() {
     const securityHeaders = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
