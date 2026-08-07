@@ -299,6 +299,46 @@ function cicdImg() {
   return s;
 }
 
+// ---- Blog: Three-VPS Architecture -------------------------------------------
+function threeVpsImg() {
+  let s = '';
+
+  // Reverse proxy / TLS entrypoint (top center)
+  const px = 520, py = 150, pw = 560, ph = 172;
+  s += card(px, py, pw, ph);
+  s += R(px + 40, py + 42, 150, 18, C.ink, 9);
+  s += lines(px + 40, py + 86, [300, 250], { gap: 16, h: 12 });
+  const lx = px + pw - 78, ly = py + 56;
+  s += `<path d="M ${lx - 18} ${ly} v -14 a 18 18 0 0 1 36 0 v 14" fill="none" stroke="${C.accent}" stroke-width="7" stroke-linecap="round"/>`;
+  s += R(lx - 26, ly, 52, 46, C.ink, 10);
+  s += CIR(lx, ly + 20, 7, C.accent);
+
+  // Load-balanced fan-out to three servers
+  const busY = 402;
+  const centers = [360, 800, 1240];
+  s += LINE(px + pw / 2, py + ph, px + pw / 2, busY, C.accent, 3);
+  s += LINE(centers[0], busY, centers[2], busY, C.accent, 3);
+  s += centers.map((cx) => arrowDown(cx, busY, 458, C.accent, 3)).join('');
+  s += centers.map((cx) => CIR(cx, busY, 7, C.accent)).join('');
+
+  // Three VPS racks
+  const rackY = 472, rackW = 380, rackH = 428;
+  [170, 610, 1050].forEach((rx, i) => {
+    const primary = i === 1;
+    s += card(rx, rackY, rackW, rackH, primary ? { f: C.alt, stroke: C.accent, sw: 2.5 } : {});
+    s += CIR(rx + 34, rackY + 46, 10, primary ? C.accent : C.neutral);
+    s += R(rx + 58, rackY + 38, 150, 16, C.ink, 8);
+    for (let u = 0; u < 4; u++) {
+      const uy = rackY + 96 + u * 76;
+      s += R(rx + 30, uy, rackW - 60, 56, C.card, 10, `stroke="${C.border}" stroke-width="1.5"`);
+      s += CIR(rx + 58, uy + 28, 8, u === 0 ? C.accent : C.neutral);
+      s += R(rx + 82, uy + 22, rackW - 168, 12, C.body, 6);
+    }
+  });
+
+  return s;
+}
+
 // ---- Project: Notification Middleware --------------------------------------
 function notificationMiddlewareCover() {
   let s = '';
@@ -376,6 +416,7 @@ const jobs = [
   ['public/assets/blogs/designing-rbac.webp', rbacImg()],
   ['public/assets/blogs/grounding-llms.webp', groundingImg()],
   ['public/assets/blogs/pragmatic-cicd.webp', cicdImg()],
+  ['public/assets/blogs/three-vps-architecture.webp', threeVpsImg()],
 ];
 
 for (const [out, inner] of jobs) {

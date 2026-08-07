@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   useEditor,
   EditorContent,
@@ -9,7 +9,7 @@ import {
   type Editor,
   type NodeViewProps,
 } from '@tiptap/react';
-import { Node, mergeAttributes } from '@tiptap/core';
+import { Node, Mark, mergeAttributes } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
 import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
@@ -142,6 +142,26 @@ const ImageNode = Node.create({
   },
 });
 
+// Inline text colour stored as a span style; applied via setMark/unsetMark.
+const TextColor = Mark.create({
+  name: 'textColor',
+  addAttributes() {
+    return {
+      color: {
+        default: null,
+        parseHTML: (el) => (el as HTMLElement).style?.color || null,
+        renderHTML: (attrs) => (attrs.color ? { style: `color: ${attrs.color}` } : {}),
+      },
+    };
+  },
+  parseHTML() {
+    return [{ tag: 'span[style*="color"]' }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ['span', mergeAttributes(HTMLAttributes), 0];
+  },
+});
+
 type MediaItem = { filename: string; originalName: string; alt: string };
 
 type Props = {
@@ -152,6 +172,8 @@ type Props = {
 
 export function RichTextEditor({ value, onChange, mediaItems = [] }: Props) {
   const [pickerOpen, setPickerOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [, forceRender] = useState(0);
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
@@ -162,6 +184,7 @@ export function RichTextEditor({ value, onChange, mediaItems = [] }: Props) {
       }),
       Placeholder.configure({ placeholder: 'Write your post…' }),
       ImageNode,
+      TextColor,
     ],
     content: value,
     editorProps: {
@@ -178,6 +201,16 @@ export function RichTextEditor({ value, onChange, mediaItems = [] }: Props) {
     }
   }, [editor, value]);
 
+  // v3 useEditor is not reactive to selection; re-render toolbar + bubble on each transaction.
+  useEffect(() => {
+    if (!editor) return;
+    const rerender = () => forceRender((n) => n + 1);
+    editor.on('transaction', rerender);
+    return () => {
+      editor.off('transaction', rerender);
+    };
+  }, [editor]);
+
   function insertImage(src: string, alt = '') {
     if (!editor || !src) return;
     editor.chain().focus().insertContent({ type: 'image', attrs: { src, alt } }).run();
@@ -193,9 +226,10 @@ export function RichTextEditor({ value, onChange, mediaItems = [] }: Props) {
   }
 
   return (
-    <div className="rounded-md border border-border bg-elevated">
+    <div ref={wrapperRef} className="relative rounded-md border border-border bg-elevated">
       <Toolbar editor={editor} onInsertImage={() => setPickerOpen(true)} />
       <EditorContent editor={editor} />
+      <SelectionBubble editor={editor} wrapperRef={wrapperRef} />
       {pickerOpen && (
         <ImagePicker
           mediaItems={mediaItems}
@@ -208,6 +242,26 @@ export function RichTextEditor({ value, onChange, mediaItems = [] }: Props) {
 }
 
 function Toolbar({ editor, onInsertImage }: { editor: Editor; onInsertImage: () => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1 border-b border-border px-2 py-1.5">
+      <Btn onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} label="Undo">
+        <FiCornerUpLeft className="h-4 w-4" />
+      </Btn>
+      <Btn onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} label="Redo">
+        <FiCornerUpRight className="h-4 w-4" />
+      </Btn>
+      <Divider />
+      <FormatControls editor={editor} />
+      <Divider />
+      <Btn onClick={onInsertImage} label="Insert image">
+        <FiImage className="h-4 w-4" />
+      </Btn>
+    </div>
+  );
+}
+
+// Shared inline/block formatting controls used by the top toolbar and the selection bubble.
+function FormatControls({ editor }: { editor: Editor }) {
   const prompt = usePrompt();
   const setLink = async () => {
     const previous = editor.getAttributes('link').href as string | undefined;
@@ -227,18 +281,11 @@ function Toolbar({ editor, onInsertImage }: { editor: Editor; onInsertImage: () 
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-1 border-b border-border px-2 py-1.5">
-      <Btn onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} label="Undo">
-        <FiCornerUpLeft className="h-4 w-4" />
-      </Btn>
-      <Btn onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} label="Redo">
-        <FiCornerUpRight className="h-4 w-4" />
-      </Btn>
-      <Divider />
-      <Btn active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
+    <>
+      <Btn active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} label="Heading 2">
         H2
       </Btn>
-      <Btn active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>
+      <Btn active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()} label="Heading 3">
         H3
       </Btn>
       <Divider />
@@ -251,6 +298,7 @@ function Toolbar({ editor, onInsertImage }: { editor: Editor; onInsertImage: () 
       <Btn active={editor.isActive('link')} onClick={setLink} label="Link">
         <FiLink className="h-4 w-4" />
       </Btn>
+      <ColorControl editor={editor} />
       <Divider />
       <Btn active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()} label="Bullet list">
         <FiList className="h-4 w-4" />
@@ -261,10 +309,182 @@ function Toolbar({ editor, onInsertImage }: { editor: Editor; onInsertImage: () 
       <Btn active={editor.isActive('codeBlock')} onClick={() => editor.chain().focus().toggleCodeBlock().run()} label="Code block">
         <FiCode className="h-4 w-4" />
       </Btn>
-      <Divider />
-      <Btn onClick={onInsertImage} label="Insert image">
-        <FiImage className="h-4 w-4" />
-      </Btn>
+    </>
+  );
+}
+
+const PRESET_COLORS = ['#b4482e', '#c0392b', '#1e8e5a', '#2563eb', '#b7791f', '#7c3aed', '#111827'];
+
+function ColorControl({ editor }: { editor: Editor }) {
+  const [open, setOpen] = useState(false);
+  const [hex, setHex] = useState('');
+  const ref = useRef<HTMLDivElement>(null);
+  const rangeRef = useRef({ from: 0, to: 0 });
+  const current = (editor.getAttributes('textColor').color as string | undefined) ?? '';
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as HTMLElement)) setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [open]);
+
+  // Capture the selection when opening so typing a code (which blurs the editor) still colours it.
+  const toggle = () => {
+    const { from, to } = editor.state.selection;
+    rangeRef.current = { from, to };
+    setHex(/^#[0-9a-fA-F]{6}$/.test(current) ? current.slice(1) : '');
+    setOpen((v) => !v);
+  };
+
+  const apply = (color: string) => {
+    const { from, to } = rangeRef.current;
+    const chain = editor.chain().focus();
+    if (to > from) chain.setTextSelection({ from, to });
+    chain.setMark('textColor', { color }).run();
+    setOpen(false);
+  };
+
+  const clear = () => {
+    const { from, to } = rangeRef.current;
+    const chain = editor.chain().focus();
+    if (to > from) chain.setTextSelection({ from, to });
+    chain.unsetMark('textColor').run();
+    setOpen(false);
+  };
+
+  const applyHex = () => {
+    const v = hex.trim().replace(/^#/, '');
+    if (/^([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v)) apply(`#${v}`);
+  };
+
+  const pickerValue = /^[0-9a-fA-F]{6}$/.test(hex)
+    ? `#${hex}`
+    : /^#[0-9a-fA-F]{6}$/.test(current)
+      ? current
+      : '#b4482e';
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-label="Text colour"
+        title="Text colour"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={toggle}
+        className={`flex h-8 min-w-8 flex-col items-center justify-center rounded px-2 transition-colors ${
+          open ? 'bg-surface text-ink' : 'text-ink-secondary hover:bg-surface hover:text-ink'
+        }`}
+      >
+        <span className="text-caption font-mono font-semibold leading-none">A</span>
+        <span
+          className="mt-0.5 block h-1 w-4 rounded-sm"
+          style={{ backgroundColor: current || 'currentColor' }}
+        />
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full z-50 mt-1 w-max rounded-md border border-border bg-surface p-2 shadow-lg">
+          <div className="grid grid-cols-7 gap-1">
+            {PRESET_COLORS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-label={`Colour ${c}`}
+                title={c}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => apply(c)}
+                className="h-6 w-6 rounded border border-border transition-transform hover:scale-110"
+                style={{ backgroundColor: c }}
+              />
+            ))}
+          </div>
+          <div className="mt-2 flex items-center gap-1.5">
+            <input
+              type="color"
+              aria-label="Pick a colour"
+              value={pickerValue}
+              onChange={(e) => apply(e.target.value)}
+              className="h-7 w-7 shrink-0 cursor-pointer rounded border border-border bg-transparent p-0"
+            />
+            <div className="flex items-center rounded border border-border bg-elevated">
+              <span className="pl-1.5 text-[0.7rem] text-ink-muted">#</span>
+              <input
+                type="text"
+                value={hex}
+                onChange={(e) => setHex(e.target.value.replace(/[^0-9a-fA-F]/g, '').slice(0, 6))}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    applyHex();
+                  }
+                }}
+                placeholder="ff8800"
+                aria-label="Hex colour code"
+                className="w-16 bg-transparent px-1 py-1 text-[0.7rem] text-ink outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={applyHex}
+              className="rounded bg-accent px-2 py-1 text-[0.7rem] font-mono uppercase tracking-wider text-accent-contrast transition-colors hover:bg-accent-hover"
+            >
+              Apply
+            </button>
+          </div>
+          <div className="mt-1.5 text-right">
+            <button
+              type="button"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={clear}
+              className="text-[0.7rem] font-mono uppercase tracking-wider text-ink-muted transition-colors hover:text-ink"
+            >
+              Clear colour
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Floating toolbar shown above a non-empty text selection (drag-select).
+function SelectionBubble({
+  editor,
+  wrapperRef,
+}: {
+  editor: Editor;
+  wrapperRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const bubbleRef = useRef<HTMLDivElement>(null);
+  const { from, to, empty } = editor.state.selection;
+  const show = !empty && to > from && !editor.isActive('image');
+
+  useLayoutEffect(() => {
+    const el = bubbleRef.current;
+    const wrap = wrapperRef.current;
+    if (!el || !wrap) return;
+    const start = editor.view.coordsAtPos(from);
+    const end = editor.view.coordsAtPos(to);
+    const rect = wrap.getBoundingClientRect();
+    const centerX = (start.left + end.left) / 2 - rect.left;
+    const half = el.offsetWidth / 2;
+    el.style.left = `${Math.max(half + 6, Math.min(centerX, rect.width - half - 6))}px`;
+    el.style.top = `${Math.min(start.top, end.top) - rect.top - 10}px`;
+  });
+
+  if (!show) return null;
+
+  return (
+    <div
+      ref={bubbleRef}
+      role="toolbar"
+      aria-label="Selection formatting"
+      className="absolute z-50 flex -translate-x-1/2 -translate-y-full items-center gap-1 rounded-md border border-border bg-surface px-1.5 py-1 shadow-lg"
+    >
+      <FormatControls editor={editor} />
     </div>
   );
 }
@@ -285,6 +505,7 @@ function Btn({
   return (
     <button
       type="button"
+      onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
       disabled={disabled}
       aria-label={label}

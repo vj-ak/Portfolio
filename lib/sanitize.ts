@@ -14,12 +14,19 @@ export function sanitizePostHtml(dirty: string): string {
     allowedAttributes: {
       a: ['href', 'title', 'target', 'rel'],
       img: ['src', 'alt', 'title', 'width', 'height', 'loading', 'style'],
+      span: ['style'],
       '*': ['class', 'id'],
     },
     allowedSchemes: ['http', 'https', 'mailto', 'tel'],
     allowedSchemesByTag: { img: ['http', 'https'] },
-    // Only numeric width/height on images (for the inline resizer) — no url()/expression.
+    // Only safe numeric/colour styles — no url()/expression.
     allowedStyles: {
+      span: {
+        color: [
+          /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/,
+          /^rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)$/,
+        ],
+      },
       img: {
         width: [/^\d{1,3}(?:\.\d+)?%$/, /^\d{1,4}(?:\.\d+)?px$/],
         height: [/^\d{1,4}(?:\.\d+)?px$/, /^auto$/],
