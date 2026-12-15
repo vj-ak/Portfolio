@@ -4,7 +4,7 @@ export function Tag({ children, className }: { children: string; className?: str
   return (
     <span
       className={cn(
-        'inline-flex items-center whitespace-nowrap rounded-sm border border-border px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-ink-secondary',
+        'inline-flex max-w-full items-center rounded-sm border border-border px-2.5 py-1 font-mono text-eyebrow uppercase text-ink-secondary [overflow-wrap:anywhere]',
         className,
       )}
     >

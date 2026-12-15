@@ -2,34 +2,24 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FiArrowLeft, FiArrowRight, FiGithub, FiExternalLink } from 'react-icons/fi';
+import { FiArrowLeft, FiGithub, FiExternalLink } from 'react-icons/fi';
 import { getProject, getProjects } from '@/lib/repositories/projects';
+import { projectHeader } from '@/lib/page-header';
+import { relatedReading } from '@/lib/related-reading';
 import { site } from '@/lib/site';
 import { breadcrumbSchema, creativeWorkSchema } from '@/lib/structured-data';
 import { getSettings } from '@/lib/settings';
+import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
+import { pill } from '@/components/ui/pill';
 import { Tag } from '@/components/ui/Tag';
+import { MetaList } from '@/components/ui/MetaList';
 import { StatBlock } from '@/components/ui/StatBlock';
 import { FigureFrame } from '@/components/ui/FigureFrame';
 import { ArchitectureDiagram } from '@/components/ui/ArchitectureDiagram';
+import { NextRow } from '@/components/ui/NextRow';
 import { Reveal } from '@/components/motion/Reveal';
 import { JsonLd } from '@/components/ui/JsonLd';
-
-// Curated case-study → related article links for internal linking.
-const relatedReading: Record<string, { slug: string; title: string }> = {
-  'ai-wiki-assistant': {
-    slug: 'grounding-llms-in-production',
-    title: 'Grounding LLMs: What Actually Stops Hallucination in Production',
-  },
-  'enterprise-management-dashboard': {
-    slug: 'designing-rbac-that-survives',
-    title: 'Designing RBAC That Survives Real Teams',
-  },
-  'devops-issue-insights': {
-    slug: 'pragmatic-cicd-release-cycles',
-    title: 'Cutting Release Cycles by 30%: A Pragmatic CI/CD Story',
-  },
-};
 
 export const dynamic = 'force-dynamic';
 
@@ -71,13 +61,25 @@ function Block({
 }) {
   return (
     <Reveal>
-      <div className="grid gap-4 border-t border-border py-10 lg:grid-cols-12 lg:gap-8">
-        <h2 className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted lg:col-span-3">
+      <div className="grid gap-4 border-t border-border py-10 lg:grid-cols-12 lg:gap-x-8">
+        <h2 className="font-display text-h3 text-ink lg:col-span-3">
           {label}
         </h2>
-        <div className="lg:col-span-9">{children}</div>
+        <div className="min-w-0 lg:col-span-9">{children}</div>
       </div>
     </Reveal>
+  );
+}
+
+/** A run of related blocks (context, build, outcome) closed by its own rule. */
+function BlockGroup({ children }: { children: ReactNode[] }) {
+  const blocks = children.filter(Boolean);
+  if (blocks.length === 0) return null;
+  return (
+    <div>
+      {blocks}
+      <div className="border-t border-border" />
+    </div>
   );
 }
 
@@ -89,6 +91,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   const projects = await getProjects();
   const index = projects.findIndex((w) => w.slug === item.slug);
   const next = projects[(index + 1) % projects.length];
+  const hasNext = Boolean(next) && next.slug !== item.slug;
   const relatedPost = relatedReading[item.slug];
   const settings = await getSettings();
 
@@ -98,53 +101,49 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
         <Reveal>
           <Link
             href="/#work"
-            className="inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+            className="tap-target group relative inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
           >
-            <FiArrowLeft className="h-4 w-4" />
+            <FiArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
             Selected work
           </Link>
         </Reveal>
 
-        <header className="mt-10 grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="flex items-center gap-3 font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
+        <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-x-8">
+          <div className="min-w-0 lg:col-span-8">
+            <h1 className="font-display text-h1 text-ink">{item.title}</h1>
+            <MetaList className="mt-4 font-mono text-eyebrow uppercase text-ink-muted">
               <span>{item.year}</span>
-              <span aria-hidden>·</span>
               <span className="text-accent">{item.category}</span>
-              <span aria-hidden>·</span>
               <span>{item.role}</span>
-            </div>
-            <h1 className="mt-5 font-display text-h1 text-ink">{item.title}</h1>
+            </MetaList>
             <p className="mt-5 max-w-measure text-lead text-ink-secondary">{item.summary}</p>
           </div>
-          <div className="flex flex-col justify-end gap-4 lg:col-span-4 lg:items-end">
-            {item.links && (
-              <div className="flex gap-4">
-                {item.links.github && (
-                  <a
-                    href={item.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Source on GitHub"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-ink-secondary hover:text-accent"
-                  >
-                    <FiGithub className="h-4 w-4" />
-                  </a>
-                )}
-                {item.links.live && (
-                  <a
-                    href={item.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Live site"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-ink-secondary hover:text-accent"
-                  >
-                    <FiExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
+          {(item.links?.github || item.links?.live) && (
+            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:items-end lg:justify-end">
+              {item.links?.github && (
+                <a
+                  href={item.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(pill.ghost, 'tap-target relative')}
+                >
+                  <FiGithub aria-hidden className="h-4 w-4" />
+                  Source code
+                </a>
+              )}
+              {item.links?.live && (
+                <a
+                  href={item.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(pill.ghost, 'tap-target relative')}
+                >
+                  <FiExternalLink aria-hidden className="h-4 w-4" />
+                  Live site
+                </a>
+              )}
+            </div>
+          )}
         </header>
 
         <Reveal className="mt-12" y={24}>
@@ -153,146 +152,148 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             alt={item.imageAlt}
             aspect="aspect-[16/9]"
             priority
-            sizes="(max-width: 1024px) 100vw, 1100px"
+            sizes="(max-width: 1024px) calc(100vw - 3rem), 1100px"
           />
         </Reveal>
 
-        <div className="mt-16">
-          {item.problem && <Block label="The problem">{textBlock(item.problem)}</Block>}
-          {item.challenge && <Block label="The challenge">{textBlock(item.challenge)}</Block>}
+        {/* Context, build, outcome: blocks within a group sit 80px apart, groups 128–144px. */}
+        <div className="mt-16 flex flex-col gap-12 lg:gap-16">
+          <BlockGroup>
+            {[
+              item.problem && (
+                <Block key="problem" label="The problem">
+                  {textBlock(item.problem)}
+                </Block>
+              ),
+              item.challenge && (
+                <Block key="challenge" label="The challenge">
+                  {textBlock(item.challenge)}
+                </Block>
+              ),
+            ]}
+          </BlockGroup>
 
-          {item.approach && (
-            <Block label="Approach">
-              <ol className="flex flex-col gap-6">
-                {item.approach.map((step, i) => (
-                  <li key={i} className="flex gap-5">
-                    <span className="font-mono text-caption text-accent">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <p className="max-w-measure text-lead text-ink-secondary">{step}</p>
-                  </li>
-                ))}
-              </ol>
-            </Block>
-          )}
+          <BlockGroup>
+            {[
+              item.approach && (
+                <Block key="approach" label="Approach">
+                  <ol className="flex flex-col gap-6">
+                    {item.approach.map((step, i) => (
+                      <li key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline">
+                        <span className="font-mono text-caption text-accent">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <p className="max-w-measure text-body text-ink-secondary">{step}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </Block>
+              ),
+              item.architecture && (
+                <Block key="architecture" label="Architecture">
+                  <p className="max-w-measure text-body text-ink-secondary">
+                    {item.architecture.summary}
+                  </p>
+                  {item.architecture.diagram && (
+                    <ArchitectureDiagram diagram={item.architecture.diagram} className="mt-8" />
+                  )}
+                </Block>
+              ),
+              item.screens && item.screens.length > 0 && (
+                <Block key="screens" label="Screens">
+                  <div className="grid gap-8">
+                    {item.screens.map((s, i) => (
+                      <FigureFrame
+                        key={i}
+                        src={s.src}
+                        alt={s.alt}
+                        caption={s.caption}
+                        figure={`Fig. ${String(i + 1).padStart(2, '0')}`}
+                        aspect="aspect-[16/10]"
+                        sizes="(max-width: 1024px) calc(100vw - 3rem), 900px"
+                      />
+                    ))}
+                  </div>
+                </Block>
+              ),
+              <Block key="technology" label="Technology">
+                <ul className="flex flex-wrap gap-2">
+                  {item.tech.map((t) => (
+                    <li key={t} className="max-w-full">
+                      <Tag>{t}</Tag>
+                    </li>
+                  ))}
+                </ul>
+              </Block>,
+            ]}
+          </BlockGroup>
 
-          {item.architecture && (
-            <Block label="Architecture">
-              <p className="max-w-measure text-lead text-ink-secondary">
-                {item.architecture.summary}
-              </p>
-              {item.architecture.diagram && (
-                <ArchitectureDiagram diagram={item.architecture.diagram} className="mt-8" />
-              )}
-            </Block>
-          )}
-
-          {item.screens && item.screens.length > 0 && (
-            <Block label="Screens">
-              <div className="grid gap-8">
-                {item.screens.map((s, i) => (
-                  <FigureFrame
-                    key={i}
-                    src={s.src}
-                    alt={s.alt}
-                    caption={s.caption}
-                    figure={`Fig. ${String(i + 1).padStart(2, '0')}`}
-                    aspect="aspect-[16/10]"
-                    sizes="(max-width: 1024px) 100vw, 900px"
-                  />
-                ))}
-              </div>
-            </Block>
-          )}
-
-          <Block label="Technology">
-            <ul className="flex flex-wrap gap-2">
-              {item.tech.map((t) => (
-                <li key={t}>
-                  <Tag>{t}</Tag>
-                </li>
-              ))}
-            </ul>
-          </Block>
-
-          {item.impact && (
-            <Block label="Impact">
-              <div className="grid gap-8 sm:grid-cols-3">
-                {item.impact.map((m) => (
-                  <StatBlock key={m.label} value={m.value} label={m.label} />
-                ))}
-              </div>
-            </Block>
-          )}
-
-          {item.timeline && (
-            <Block label="Timeline">
-              <ol className="flex flex-col gap-4">
-                {item.timeline.map((t) => (
-                  <li key={t.phase} className="flex items-baseline gap-5">
-                    <span className="w-24 shrink-0 font-mono text-caption uppercase tracking-wider text-accent">
-                      {t.phase}
-                    </span>
-                    <span className="text-body text-ink-secondary">{t.detail}</span>
-                  </li>
-                ))}
-              </ol>
-            </Block>
-          )}
-
-          {item.lessons && (
-            <Block label="Lessons">
-              <ul className="flex flex-col gap-3">
-                {item.lessons.map((l) => (
-                  <li
-                    key={l}
-                    className="relative max-w-measure pl-5 text-lead text-ink-secondary"
-                  >
-                    <span className="absolute left-0 top-[0.85em] h-px w-2.5 bg-accent" />
-                    {l}
-                  </li>
-                ))}
-              </ul>
-            </Block>
-          )}
-          <div className="border-t border-border" />
+          <BlockGroup>
+            {[
+              item.impact && (
+                <Block key="impact" label="Impact">
+                  <div className="grid gap-8 sm:grid-cols-3">
+                    {item.impact.map((m) => (
+                      <StatBlock key={m.label} value={m.value} label={m.label} />
+                    ))}
+                  </div>
+                </Block>
+              ),
+              item.timeline && (
+                <Block key="timeline" label="Timeline">
+                  {/* Subgrid rows share one label column: sized to the longest phase, capped so a
+                      long phase wraps instead of starving the detail column. */}
+                  <ol className="grid grid-cols-[fit-content(min(12rem,40%))_minmax(0,1fr)] gap-x-8 gap-y-4">
+                    {item.timeline.map((t) => (
+                      <li key={t.phase} className="col-span-2 grid grid-cols-subgrid items-baseline">
+                        <span className="min-w-0 font-mono text-caption uppercase tracking-wider text-accent [overflow-wrap:anywhere]">
+                          {t.phase}
+                        </span>
+                        <span className="min-w-0 text-body text-ink-secondary">{t.detail}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </Block>
+              ),
+              item.lessons && (
+                <Block key="lessons" label="Lessons">
+                  <ul className="flex flex-col gap-3">
+                    {item.lessons.map((l) => (
+                      <li
+                        key={l}
+                        className="relative max-w-measure pl-8 text-body text-ink-secondary"
+                      >
+                        <span className="absolute left-0 top-[0.85em] h-px w-2.5 bg-accent" />
+                        {l}
+                      </li>
+                    ))}
+                  </ul>
+                </Block>
+              ),
+            ]}
+          </BlockGroup>
         </div>
 
-        <Reveal className="mt-16">
-          <Link
-            href={`/work/${next.slug}`}
-            className="group flex items-center justify-between gap-4 rounded-lg border border-border p-8 transition-colors hover:border-ink-muted"
-          >
-            <span className="flex flex-col gap-2">
-              <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
-                Next project
-              </span>
-              <span className="font-display text-h3 text-ink transition-colors group-hover:text-accent">
-                {next.title}
-              </span>
-            </span>
-            <FiArrowRight className="h-6 w-6 text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent" />
-          </Link>
-        </Reveal>
-
-        {relatedPost && (
-          <Reveal className="mt-6">
-            <Link
-              href={`/writing/${relatedPost.slug}`}
-              className="group flex items-center justify-between gap-4 rounded-lg border border-border p-8 transition-colors hover:border-ink-muted"
-            >
-              <span className="flex flex-col gap-2">
-                <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
-                  Related reading
-                </span>
-                <span className="font-display text-h3 text-ink transition-colors group-hover:text-accent">
-                  {relatedPost.title}
-                </span>
-              </span>
-              <FiArrowRight className="h-6 w-6 text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent" />
-            </Link>
+        <nav aria-label="Next steps" className="mt-16">
+          {hasNext && (
+            <Reveal>
+              <NextRow href={`/work/${next.slug}`} label="Next project" title={next.title} page={projectHeader(next)} />
+            </Reveal>
+          )}
+          {relatedPost && (
+            <Reveal>
+              <NextRow
+                href={`/writing/${relatedPost.slug}`}
+                label="Related reading"
+                title={relatedPost.title}
+              />
+            </Reveal>
+          )}
+          <Reveal>
+            <NextRow href="/#contact" label="Discuss this project" title="Get in touch" />
           </Reveal>
-        )}
+          <div className="border-t border-border" />
+        </nav>
       </Container>
 
       <JsonLd data={creativeWorkSchema(settings, item)} />
@@ -308,5 +309,5 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 }
 
 function textBlock(text: string) {
-  return <p className="max-w-measure text-lead text-ink-secondary">{text}</p>;
+  return <p className="max-w-measure text-body text-ink-secondary">{text}</p>;
 }

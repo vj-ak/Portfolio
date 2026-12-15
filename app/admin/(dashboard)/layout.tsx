@@ -1,12 +1,22 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { getStudioUser } from '@/lib/auth/studio-user';
 import { redirect } from 'next/navigation';
-import { getSession } from '@/lib/auth/session';
 import { logout } from '../actions';
 import { AdminShell } from '@/components/admin/AdminShell';
 
-export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const session = await getSession();
-  if (!session) redirect('/admin/login');
+export const metadata: Metadata = {
+  title: { default: 'Studio', template: '%s · Studio' },
+  robots: { index: false, follow: false },
+};
 
-  return <AdminShell logoutAction={logout}>{children}</AdminShell>;
+export default async function DashboardLayout({ children }: { children: ReactNode }) {
+  const user = await getStudioUser();
+  if (!user) redirect('/admin/login');
+
+  return (
+    <AdminShell logoutAction={logout} userName={user.name}>
+      {children}
+    </AdminShell>
+  );
 }

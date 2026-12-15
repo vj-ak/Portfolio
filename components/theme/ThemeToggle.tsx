@@ -15,10 +15,11 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
+      data-requires-js
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={mounted ? `Switch to ${isDark ? 'light' : 'dark'} theme` : 'Toggle theme'}
       className={
-        'inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-ink-secondary transition-colors duration-200 hover:text-ink hover:border-ink-muted ' +
+        'tap-target relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-ink-secondary transition-colors duration-200 hover:text-ink hover:border-ink-muted ' +
         (className ?? '')
       }
     >

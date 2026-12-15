@@ -1,5 +1,19 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+// tailwind-merge reads unknown `text-*` classes as colours, so without this it drops the
+// custom size tokens from tailwind.config.ts whenever a text colour follows them.
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': [
+        {
+          text: ['display', 'h1', 'h2', 'title', 'h3', 'stat', 'lead', 'body', 'caption', 'eyebrow'],
+        },
+      ],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

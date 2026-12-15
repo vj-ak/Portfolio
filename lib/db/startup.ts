@@ -1,9 +1,14 @@
 import 'server-only';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
+import type BetterSqlite3 from 'better-sqlite3';
+import { and, eq, ne, sql } from 'drizzle-orm';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
 import { db } from './index';
 import { posts, experience, capabilityGroups, credentials, projects, skills } from './schema';
+import { readBlogSettingsNow } from '@/lib/blog-settings';
+import { computeMetrics } from '@/lib/studio/metrics';
 import { experience as experienceData } from '@/lib/data/experience';
 import { capabilities as capabilitiesData } from '@/lib/data/capabilities';
 import { certifications, awards } from '@/lib/data/credentials';
@@ -27,6 +32,7 @@ export function runStartupMigrations(): void {
   if (hasRun) return;
   hasRun = true;
 
+  backupBeforeMigrations();
   migrate(db, { migrationsFolder: path.join(process.cwd(), 'drizzle') });
 
   seedPosts();
@@ -35,6 +41,69 @@ export function runStartupMigrations(): void {
   seedCredentials();
   seedProjects();
   seedSkills();
+  backfillPostMetrics();
+}
+
+const BACKUPS_KEPT = 5;
+
+/**
+ * Copies the database aside before an existing install applies new migrations (SRS 24.2), then
+ * checks that the copy opens and is intact. A fresh database has nothing to protect.
+ */
+function backupBeforeMigrations(): void {
+  const journalPath = path.join(process.cwd(), 'drizzle', 'meta', '_journal.json');
+  if (!fs.existsSync(journalPath)) return;
+  const journal = JSON.parse(fs.readFileSync(journalPath, 'utf8')) as { entries: { tag: string }[] };
+
+  let applied = 0;
+  try {
+    applied = db.get<{ n: number }>(sql`select count(*) as n from __drizzle_migrations`)?.n ?? 0;
+  } catch {
+    return;
+  }
+  if (applied === 0 || applied >= journal.entries.length) return;
+
+  const dbPath = process.env.DB_PATH || path.join(process.cwd(), 'data', 'cms.db');
+  const dir = path.join(path.dirname(dbPath), 'backups');
+  const latest = journal.entries[journal.entries.length - 1]?.tag ?? 'pending';
+  const target = path.join(dir, `cms-${new Date().toISOString().replace(/[:.]/g, '-')}-before-${latest}.db`);
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    db.run(sql`VACUUM INTO ${target}`);
+    const Database = createRequire(import.meta.url)('better-sqlite3') as typeof BetterSqlite3;
+    const copy = new Database(target, { readonly: true, fileMustExist: true });
+    const integrity = copy.pragma('integrity_check', { simple: true });
+    copy.close();
+    if (integrity !== 'ok') throw new Error(`backup integrity check returned ${String(integrity)}`);
+    console.log(`[db] verified backup ${target} before applying migrations`);
+  } catch (error) {
+    console.error('[db] could not back up the database before migrating', error);
+    return;
+  }
+
+  const backups = fs
+    .readdirSync(dir)
+    .filter((f) => f.startsWith('cms-') && f.endsWith('.db'))
+    .sort();
+  for (const old of backups.slice(0, Math.max(0, backups.length - BACKUPS_KEPT))) {
+    fs.rmSync(path.join(dir, old), { force: true });
+  }
+}
+
+/** Fills word counts and reading times for articles written before they were stored. */
+function backfillPostMetrics(): void {
+  const rows = db
+    .select({ id: posts.id, content: posts.content })
+    .from(posts)
+    .where(and(eq(posts.wordCount, 0), ne(posts.content, '')))
+    .all();
+  if (rows.length === 0) return;
+  const { readingSpeed } = readBlogSettingsNow();
+  for (const row of rows) {
+    const metrics = computeMetrics(row.content, readingSpeed);
+    db.update(posts).set({ wordCount: metrics.words, readingTime: metrics.readingTime }).where(eq(posts.id, row.id)).run();
+  }
+  console.log(`[db] computed reading metrics for ${rows.length} article(s)`);
 }
 
 function seedPosts(): void {

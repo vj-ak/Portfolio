@@ -3,16 +3,9 @@
 import { m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { type MouseEvent, type ReactNode, useRef } from 'react';
 import { cn } from '@/lib/utils';
+import { pill } from './pill';
 
 type Variant = 'primary' | 'ghost';
-
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-mono text-caption uppercase tracking-wider transition-colors duration-200 will-change-transform';
-
-const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-contrast hover:bg-accent-hover',
-  ghost: 'border border-border text-ink hover:border-ink-muted',
-};
 
 export function MagneticButton({
   href,
@@ -62,7 +55,7 @@ export function MagneticButton({
       onMouseMove={onMove}
       onMouseLeave={reset}
       style={{ x, y }}
-      className={cn(base, variants[variant], className)}
+      className={cn(pill[variant], className)}
     >
       {children}
     </m.a>

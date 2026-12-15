@@ -1,0 +1,940 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T07:43:50.095Z",
+  "title": "Design System: Vijay Akash M Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f6f5f1",
+        "oklch": "oklch(97.0% 0.0054 95.1)",
+        "theme": "light",
+        "cssVar": [
+          "--color-bg"
+        ],
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#43423f",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#fbfaf7",
+        "oklch": "oklch(98.5% 0.0041 91.4)",
+        "theme": "light",
+        "cssVar": [
+          "--color-surface"
+        ],
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#434240",
+          "#62615f",
+          "#838280",
+          "#a6a5a2",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "bright-sheet": {
+        "role": "neutral",
+        "displayName": "Bright Sheet",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.0000 89.9)",
+        "theme": "light",
+        "cssVar": [
+          "--color-elevated"
+        ],
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#e4e1d9",
+        "oklch": "oklch(91.0% 0.0112 89.7)",
+        "theme": "light",
+        "cssVar": [
+          "--color-border"
+        ],
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262521",
+          "#44423c",
+          "#64615a",
+          "#85827b",
+          "#a7a59e",
+          "#cbc9c4",
+          "#efeeec"
+        ]
+      },
+      "press-ink": {
+        "role": "neutral",
+        "displayName": "Press Ink",
+        "canonical": "#1a1815",
+        "oklch": "oklch(21.0% 0.0066 78.2)",
+        "theme": "light",
+        "cssVar": [
+          "--color-text"
+        ],
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#44423f",
+          "#63615d",
+          "#84827e",
+          "#a7a5a1",
+          "#cbc9c6",
+          "#efeeed"
+        ]
+      },
+      "faded-ink": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#575249",
+        "oklch": "oklch(44.1% 0.0158 82.4)",
+        "theme": "light",
+        "cssVar": [
+          "--color-text-secondary"
+        ],
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#46413a",
+          "#666157",
+          "#878278",
+          "#a9a49c",
+          "#ccc9c2",
+          "#f0eeeb"
+        ]
+      },
+      "pencil-grey": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "#6f6a5e",
+        "oklch": "oklch(52.5% 0.0193 88.1)",
+        "theme": "light",
+        "cssVar": [
+          "--color-text-muted"
+        ],
+        "tonalRamp": [
+          "#0c0b08",
+          "#28251e",
+          "#464238",
+          "#666155",
+          "#878276",
+          "#a9a599",
+          "#ccc9c0",
+          "#f0eeea"
+        ]
+      },
+      "proof-red": {
+        "role": "primary",
+        "displayName": "Proof Red",
+        "canonical": "#dc143c",
+        "oklch": "oklch(57.1% 0.2219 20.1)",
+        "theme": "light",
+        "cssVar": [
+          "--color-crimson",
+          "--color-accent",
+          "--color-focus",
+          "--color-button-red-hover"
+        ],
+        "tonalRamp": [
+          "#1e0002",
+          "#4b000d",
+          "#80001d",
+          "#ba002f",
+          "#ea2b47",
+          "#ff7076",
+          "#ffafae",
+          "#ffe8e8"
+        ]
+      },
+      "deep-proof": {
+        "role": "primary",
+        "displayName": "Deep Proof",
+        "canonical": "#b20d2e",
+        "oklch": "oklch(48.7% 0.1898 20.3)",
+        "theme": "light",
+        "cssVar": [
+          "--color-crimson-deep",
+          "--color-accent-hover"
+        ],
+        "tonalRamp": [
+          "#1e0002",
+          "#4b000c",
+          "#80001d",
+          "#b71632",
+          "#de4451",
+          "#ff7075",
+          "#ffafae",
+          "#ffe8e7"
+        ]
+      },
+      "on-red": {
+        "role": "primary",
+        "displayName": "On Red",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.0000 89.9)",
+        "theme": "light",
+        "cssVar": [
+          "--color-on-crimson",
+          "--color-accent-contrast"
+        ],
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#0a0a0a",
+        "oklch": "oklch(14.5% 0.0000 0)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-bg",
+          "--color-night"
+        ],
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a4a4a4",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#121212",
+        "oklch": "oklch(18.2% 0.0000 0)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-surface"
+        ],
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a4a4a4",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "night-sheet": {
+        "role": "neutral",
+        "displayName": "Night Sheet",
+        "canonical": "#181818",
+        "oklch": "oklch(20.9% 0.0000 0)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-elevated"
+        ],
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#838383",
+          "#a4a4a4",
+          "#c7c7c7",
+          "#eeeeee"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "rgba(237, 235, 230, 0.12)",
+        "oklch": "oklch(94.0% 0.0070 88.6)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-border"
+        ],
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#43423e",
+          "#63615d",
+          "#84827e",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "lamplit-ink": {
+        "role": "neutral",
+        "displayName": "Lamplit Ink",
+        "canonical": "#eceae3",
+        "oklch": "oklch(93.7% 0.0096 93.6)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-text",
+          "--color-night-ink",
+          "--color-button-label",
+          "--color-accent-contrast"
+        ],
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423d",
+          "#63615b",
+          "#84827c",
+          "#a7a59f",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "faded-lamplit-ink": {
+        "role": "neutral",
+        "displayName": "Faded Lamplit Ink",
+        "canonical": "#b4afa4",
+        "oklch": "oklch(75.5% 0.0165 86.4)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-text-secondary"
+        ],
+        "tonalRamp": [
+          "#0c0b09",
+          "#27251f",
+          "#454239",
+          "#656157",
+          "#878278",
+          "#a9a59b",
+          "#ccc9c2",
+          "#f0eeeb"
+        ]
+      },
+      "night-pencil": {
+        "role": "neutral",
+        "displayName": "Night Pencil",
+        "canonical": "#8d887c",
+        "oklch": "oklch(62.8% 0.0186 88.0)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-text-muted"
+        ],
+        "tonalRamp": [
+          "#0c0b09",
+          "#27251f",
+          "#464238",
+          "#656156",
+          "#878276",
+          "#a9a59a",
+          "#ccc9c1",
+          "#f0eeea"
+        ]
+      },
+      "night-red": {
+        "role": "primary",
+        "displayName": "Night Red",
+        "canonical": "#ff1e27",
+        "oklch": "oklch(63.7% 0.2485 27.0)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-accent",
+          "--color-focus",
+          "--color-spark",
+          "--color-button-red"
+        ],
+        "tonalRamp": [
+          "#1f0001",
+          "#4b0003",
+          "#810009",
+          "#bc0013",
+          "#f5001c",
+          "#ff7266",
+          "#ffb0a6",
+          "#ffe9e6"
+        ]
+      },
+      "bright-red": {
+        "role": "primary",
+        "displayName": "Bright Red",
+        "canonical": "#ff5d64",
+        "oklch": "oklch(69.3% 0.1969 21.4)",
+        "theme": "dark",
+        "cssVar": [
+          "--color-accent-hover"
+        ],
+        "tonalRamp": [
+          "#1f0002",
+          "#4b000b",
+          "#80001a",
+          "#b90a2c",
+          "#e1404c",
+          "#ff7073",
+          "#ffafac",
+          "#ffe8e7"
+        ]
+      },
+      "gold-foil": {
+        "role": "secondary",
+        "displayName": "Gold Foil",
+        "canonical": "#ffd700",
+        "oklch": "oklch(88.7% 0.1822 95.3)",
+        "cssVar": [
+          "--color-foil"
+        ],
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2300",
+          "#4f4100",
+          "#756200",
+          "#9b8100",
+          "#c1a200",
+          "#eac500",
+          "#ffefb1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "the home hero headline only, sized in container units against the hero text column."
+      },
+      "h1": {
+        "displayName": "H1",
+        "purpose": "page titles for case studies, articles, the writing index and the 404."
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "every home section title, including the About statement and the Contact heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "featured project titles, one step above the ledger rows they lead."
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "ledger rows, capability and credential groups, case-study block headings, word-valued stats, the italic pull quote and the footer tagline."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "numeric figures only, in tabular numerals, always paired with a Caption label no wider than 22ch."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "intros and summaries, one paragraph per page section; never running text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "the default text style, including case-study narrative."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "article bodies (1.75 leading at night), with Fraunces h2 and h3 inside."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "figure captions, fact values, the footer email and links, and the experience company line."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "buttons, navigation links and text actions."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "metadata such as dates, reading time and categories, plus tag chips, form-field labels, definition terms, diagram kind labels and footer column headings."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Studio only: navigation, fields, tabs, ledger rows and notices at 14px. Section headings take 600 and row titles 500, inside the Studio only."
+      },
+      "studio-title": {
+        "displayName": "Studio title",
+        "purpose": "Studio page titles (PageHeader), a fixed 28px rather than the fluid H1."
+      },
+      "manuscript-title": {
+        "displayName": "Manuscript title",
+        "purpose": "The article's title as it is written in the Studio editor: 44px, or 36px below 640px, over a 22px Fraunces subtitle in Faded Ink."
+      }
+    },
+    "shadows": [
+      {
+        "name": "subtle",
+        "value": "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12)",
+        "purpose": "Only for elements that float over content: the project-index hover preview and the CMS sign-in card."
+      }
+    ],
+    "focusRing": {
+      "value": "outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 2px",
+      "purpose": "Applies to every focusable element through :focus-visible."
+    },
+    "backdrops": {
+      "name": "frosted-header",
+      "value": "backdrop-filter: blur(12px)",
+      "purpose": "Applies to the top bar after 24px of scroll, over a 94% paper veil (`.bg-veil`, a color-mix of the page colour) with a hairline bottom border."
+    },
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "The house curve for every transition and entrance (--ease-out and Tailwind ease-out)."
+      },
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Reading-progress bar width changes (--dur-fast)."
+      },
+      {
+        "name": "state-change",
+        "value": "200ms",
+        "purpose": "Colour and border changes on hover and active states."
+      },
+      {
+        "name": "dur-base",
+        "value": "250ms",
+        "purpose": "Theme cross-fade on the body and the mobile-menu fade (--dur-base)."
+      },
+      {
+        "name": "underline-grow",
+        "value": "300ms",
+        "purpose": "Active-link hairline, TextLink underline, arrow nudges and the experience-row icon rotation."
+      },
+      {
+        "name": "accordion",
+        "value": "350ms",
+        "purpose": "Height and opacity changes when an experience row expands or collapses."
+      },
+      {
+        "name": "home-intro",
+        "value": "600ms lightning-rule reveal, a hold until 1.4s, then a 500ms title-leaf lift (1.9s in all)",
+        "purpose": "A decorative title leaf replaces the ordinary hero entrance on the first direct homepage load in a tab. The settled hero renders underneath; input dismisses the leaf and reduced motion skips both entrances."
+      },
+      {
+        "name": "statement-rise",
+        "value": "800ms, 50ms delay, from translateY(calc(100% + 0.2em))",
+        "purpose": "The whole hero statement rises as one balanced block from behind a single mask. Runs only with scripts and motion enabled and without the title leaf."
+      },
+      {
+        "name": "rise-in",
+        "value": "600ms on load, 200–450ms stagger, from translateY(16px)",
+        "purpose": "First-screen entrance for the hero lead, meta row, actions and portrait (`.rise-in`). Runs only with scripts and motion enabled and without the title leaf."
+      },
+      {
+        "name": "scroll-reveal",
+        "value": "600ms, from translateY(16px), once 90% into the viewport",
+        "purpose": "Below-the-fold blocks (`Reveal`). Hidden only once `.js` is set, so content reads without scripts; reduced motion shows it at once."
+      },
+      {
+        "name": "media-zoom",
+        "value": "700ms, scale(1.03)",
+        "purpose": "The featured-project image scale on hover."
+      },
+      {
+        "name": "magnetic-spring",
+        "value": "spring(stiffness 200, damping 18), max 6px",
+        "purpose": "Hero button drift toward the pointer, turned off for reduced motion."
+      },
+      {
+        "name": "menu-stagger",
+        "value": "250ms fade, 40ms between items",
+        "purpose": "The mobile-menu entrance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.001ms, one iteration, scroll-behavior auto",
+        "purpose": "The global prefers-reduced-motion rules in app/globals.css."
+      },
+      {
+        "name": "proof-flash",
+        "value": "Eases into a 28% Gold Foil tint and, from 900ms, settles back to transparent over 1.2s on the house ease (classes cleared at 2.2s)",
+        "purpose": "Marks the field, passage or margin entry a proof mark leads to, after a centred scroll (`.proof-flash`, `.proof-flash-settle`). One highlight, never repeated; under reduced motion the jump is instant and the tint appears and clears without fading."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "rail",
+        "value": "1360px"
+      },
+      {
+        "name": "topbar-cta",
+        "value": "35rem (container, top bar)"
+      },
+      {
+        "name": "topbar-links",
+        "value": "42.5rem (container, top bar)"
+      },
+      {
+        "name": "studio-margin",
+        "value": "80rem (1280px)"
+      }
+    ],
+    "layout": {
+      "containerMax": "75rem",
+      "gutters": {
+        "base": "24px",
+        "sm": "32px",
+        "lg": "48px"
+      },
+      "gridGutter": "32px",
+      "alignmentLines": {
+        "ledgerContent": "column 4",
+        "secondColumn": "column 8"
+      },
+      "measure": "34em",
+      "articleColumn": "44rem",
+      "proseMeasure": "35rem",
+      "headerHeight": "4.5rem",
+      "bannerHeight": "2.5rem",
+      "railFrom": "1360px",
+      "sectionRhythm": {
+        "chapter": {
+          "base": "96px",
+          "lg": "128px"
+        },
+        "continue": {
+          "base": "64px",
+          "lg": "80px"
+        }
+      },
+      "headingToContent": "64px",
+      "anchorLanding": "48px below the top bar",
+      "touchTarget": "44px",
+      "studio": {
+        "railWidth": "15rem (240px), fixed from 1024px; a 288px drawer below",
+        "topBarHeight": "3.5rem (56px)",
+        "pageColumn": "72rem (1152px)",
+        "pagePadding": {
+          "base": "16px",
+          "sm": "24px",
+          "lg": "32px"
+        },
+        "deskGrid": "12 columns from 1024px, split 7/5 with 40px gaps",
+        "manuscriptColumn": "44rem",
+        "margin": "24rem beside the manuscript from 1280px; a dialog sheet up to 28rem wide below",
+        "gutterMark": "12px, 12px clear of the passage, with a 44px hit area"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Button Red (#ff1e27) pill with Lamplit Ink (#eceae3) Label text in both themes, set at weight 500 because the owner-chosen pair measures 3.19:1. 44px tall with 24px side padding; the compact top-bar version is 36px tall with 20px padding, level with the icon buttons. While its action runs it keeps full contrast, shows its progress verb (\"Sending…\") and a progress cursor; it is never dimmed.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#work\">View work</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 24px; border: 1px solid transparent; border-radius: 9999px; background: var(--color-button-red, #ff1e27); color: var(--color-button-label, #eceae3); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; font-weight: 500; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--color-button-red-hover, #dc143c); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-btn-primary[aria-disabled=\"true\"] { cursor: progress; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Hairline pill for a secondary action beside a primary one, in the same 44px box with 24px side padding. Shares its definition with the primary pill (`components/ui/pill.ts`).",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#source\">Source code</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 24px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 9999px; background: transparent; color: var(--color-text, #1a1815); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; text-decoration: none; cursor: pointer; transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-ghost:hover { border-color: var(--color-text-muted, #6f6a5e); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-btn-ghost:active { border-color: var(--color-text, #1a1815); }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "A 36px circle for the theme toggle and menu controls, with a Feather icon.",
+      "html": "<button class=\"ds-icon-btn\" type=\"button\" aria-label=\"Switch to dark theme\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/></svg></button>",
+      "css": ".ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 1px solid var(--color-border, #e4e1d9); border-radius: 9999px; background: transparent; color: var(--color-text-secondary, #575249); cursor: pointer; transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-icon-btn svg { width: 16px; height: 16px; } .ds-icon-btn:hover { color: var(--color-text, #1a1815); border-color: var(--color-text-muted, #6f6a5e); } .ds-icon-btn:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-icon-btn:active { color: var(--color-text, #1a1815); } .ds-icon-btn { position: relative; } .ds-icon-btn::before { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }"
+    },
+    {
+      "name": "Text Action",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "A mono label with a Feather arrow for in-flow actions such as Read case study and All writing; also carries \"Résumé (PDF)\" with a download icon. On hover the arrow moves 4px in its own direction, so back links (\"← All writing\") move left.",
+      "html": "<a class=\"ds-text-action\" href=\"#\">Read case study<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a>",
+      "css": ".ds-text-action { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text, #1a1815); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-text-action svg { width: 16px; height: 16px; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-text-action:hover { color: var(--color-accent, #dc143c); } .ds-text-action:hover svg { transform: translateX(4px); } .ds-text-action:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-text-action:active { color: var(--color-accent-hover, #b20d2e); } .ds-text-action--back:hover svg { transform: translateX(-4px); }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A quiet hairline chip for technologies and topics. It is static, with no fill or hover state.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; white-space: nowrap; padding: 4px 10px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 4px; color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Certification Issuer",
+      "kind": "chip",
+      "refersTo": "certification-issuer",
+      "description": "A Paper Surface chip with a red Feather rosette and the issuer name supplied by the CMS. Neither a link nor an independent verification mark.",
+      "html": "<span class=\"ds-certification-issuer\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"7\"/><path d=\"M8.21 13.89 7 23l5-3 5 3-1.21-9.12\"/></svg>Microsoft</span>",
+      "css": ".ds-certification-issuer { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 4px; background: var(--color-surface, #fbfaf7); color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; overflow-wrap: anywhere; } .ds-certification-issuer svg { width: 1.4em; height: 1.4em; flex: none; color: var(--color-accent, #dc143c); }"
+    },
+    {
+      "name": "Certification Code",
+      "kind": "chip",
+      "refersTo": "certification-code",
+      "description": "An optional, CMS-supplied code in Pitch Black on Gold Foil, distinct from issuer chips.",
+      "html": "<span class=\"ds-certification-code\">AZ-900</span>",
+      "css": ".ds-certification-code { display: inline-flex; align-items: center; max-width: 100%; padding: 4px 10px; border: 1px solid transparent; border-radius: 4px; background: var(--color-foil, #ffd700); color: var(--color-night, #0a0a0a); font-family: var(--font-geist-mono, \"Geist Mono\"), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; overflow-wrap: anywhere; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "An underline-only contact field: a Pencil Grey rule (its only boundary, above 3:1) that turns red when invalid. On focus it thickens to a 2px red underline with a red caret, in place of the focus ring (which forced colours still draw). A red Caption error sits beneath.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email</span><input class=\"ds-field-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; } .ds-field-label { color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; } .ds-field-input { padding: 12px 0; border: 0; border-bottom: 1px solid var(--color-text-muted, #6f6a5e); border-radius: 0; background: transparent; color: var(--color-text, #1a1815); caret-color: var(--color-accent, #dc143c); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.65; transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-field-input::placeholder { color: var(--color-text-muted, #6f6a5e); } .ds-field-input:hover { border-bottom-color: var(--color-text-muted, #6f6a5e); } .ds-field-input:focus { border-bottom-color: var(--color-accent, #dc143c); box-shadow: inset 0 -1px 0 var(--color-accent, #dc143c); outline: 2px solid transparent; outline-offset: 2px; } .ds-field-input[aria-invalid='true'] { border-bottom-color: var(--color-accent, #dc143c); } .ds-field-error { color: var(--color-accent, #dc143c); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.5; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "A name and red dot followed by mono links, which show only while the bar can hold them: a rem-based container query (42.5rem, about 768px at default text size), so larger text hands them to the menu button instead of squeezing the name. The current link turns ink and gains a growing red hairline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-brand\" href=\"#\">Vijay Akash M<span class=\"ds-nav-dot\"></span></a><div class=\"ds-nav-links\"><a class=\"ds-nav-link\" href=\"#about\">About</a><a class=\"ds-nav-link\" href=\"#work\" aria-current=\"true\">Work</a><a class=\"ds-nav-link\" href=\"#experience\">Experience</a><a class=\"ds-nav-link\" href=\"#writing\">Writing</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 72px; padding: 0 48px; border-bottom: 1px solid var(--color-border, #e4e1d9); background: var(--color-bg, #f6f5f1); } .ds-nav-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text, #1a1815); font-family: var(--font-fraunces, 'Fraunces'), Georgia, serif; font-size: 1.125rem; letter-spacing: -0.025em; text-decoration: none; } .ds-nav-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--color-accent, #dc143c); transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-brand:hover .ds-nav-dot { transform: scale(1.25); } .ds-nav-brand:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-nav-links { display: flex; align-items: center; gap: 32px; } .ds-nav-link { position: relative; color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 1px; background: var(--color-accent, #dc143c); transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link:hover, .ds-nav-link[aria-current] { color: var(--color-text, #1a1815); } .ds-nav-link[aria-current]::after { width: 100%; } .ds-nav-link:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-nav-link:active { color: var(--color-text, #1a1815); }"
+    },
+    {
+      "name": "Proof Line",
+      "kind": "custom",
+      "refersTo": "progress-line",
+      "description": "The reading line's twin: 2px of Proof Red along the foot of the top bar that measures the next page's arrival. From 100ms it draws on one curve, an exponential approach to 94% plus a slow crawl, ever slower but never still; as the page lands it runs out to the edge and lifts off the rule over 500ms, and after 15 seconds it fades where it stands. Under reduced motion it waits a third of the way along.",
+      "html": "<div class=\"ds-proofline\"><div class=\"ds-proofline-bar\"><span class=\"ds-proofline-name\">Vijay Akash M<span class=\"ds-proofline-dot\"></span></span></div><span class=\"ds-proofline-line\" aria-hidden=\"true\"></span></div>",
+      "css": ".ds-proofline { position: relative; background: var(--color-bg, #f6f5f1); border-bottom: 1px solid var(--color-border, #e4e1d9); } .ds-proofline-bar { display: flex; align-items: center; height: 72px; padding: 0 48px; } .ds-proofline-name { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text, #1a1815); font-family: var(--font-fraunces, 'Fraunces'), Georgia, serif; font-size: 1.125rem; letter-spacing: -0.025em; } .ds-proofline-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--color-accent, #dc143c); } .ds-proofline-line { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--color-accent, #dc143c); transform: scaleX(0.62); transform-origin: left; } @media (forced-colors: active) { .ds-proofline-line { background: Highlight; } }"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The project-index row: a hairline rule, Fraunces title, mono category and arrow. The title turns red on hover.",
+      "html": "<a class=\"ds-ledger-row\" href=\"#\"><span class=\"ds-ledger-title\">Event Ingestion Pipeline</span><span class=\"ds-ledger-meta\">Backend</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"7\" y1=\"17\" x2=\"17\" y2=\"7\"/><polyline points=\"7 7 17 7 17 17\"/></svg></a>",
+      "css": ".ds-ledger-row { display: flex; align-items: baseline; gap: 32px; padding: 20px 0; border-top: 1px solid var(--color-border, #e4e1d9); border-bottom: 1px solid var(--color-border, #e4e1d9); color: var(--color-text, #1a1815); text-decoration: none; } .ds-ledger-title { flex: 1; color: var(--color-text, #1a1815); font-family: var(--font-fraunces, 'Fraunces'), Georgia, serif; font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem); font-weight: 400; line-height: 1.2; transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-ledger-meta { color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; } .ds-ledger-row svg { align-self: center; width: 20px; height: 20px; color: var(--color-text-muted, #6f6a5e); transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-ledger-row:hover .ds-ledger-title, .ds-ledger-row:hover svg { color: var(--color-accent, #dc143c); } .ds-ledger-row:hover svg { transform: translate(2px, -2px); } .ds-ledger-row:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-ledger-row:active .ds-ledger-title { color: var(--color-accent-hover, #b20d2e); }"
+    },
+    {
+      "name": "Figure Frame",
+      "kind": "card",
+      "refersTo": "figure-frame",
+      "description": "An image plate with 12px corners, a hairline border, a Paper Surface well and a caption with an optional red figure number.",
+      "html": "<figure class=\"ds-figure\"><div class=\"ds-figure-well\" role=\"img\" aria-label=\"Request flow from client to model\"></div><figcaption class=\"ds-figure-caption\"><span class=\"ds-figure-num\">Fig. 01</span><span>Request flow from client to model</span></figcaption></figure>",
+      "css": ".ds-figure { display: flex; flex-direction: column; gap: 12px; margin: 0; } .ds-figure-well { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--color-border, #e4e1d9); border-radius: 12px; background: var(--color-surface, #fbfaf7); } .ds-figure-caption { display: flex; align-items: baseline; gap: 12px; color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.02em; } .ds-figure-num { color: var(--color-accent, #dc143c); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; }"
+    },
+    {
+      "name": "Page Set in Blind",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "A loading page drawn as itself, shown from 300ms: the real container, rules and figure frames, chrome such as the way back as real text, and content as bars 0.62em tall centred in the real text styles (8% ink; figure wells 4%), breathing over 1.8s. Headers travel with their links (title, lead, meta row, topics), set invisibly in their real lines so everything below stands where the page will put it. It dissolves from its current strength as the page lands, as the page's entrance (a sheet that had barely begun to show leaves the page its own), and assistive technology hears what is loading instead of the bars.",
+      "html": "<div class=\"ds-blind\"><p class=\"ds-blind-status\" role=\"status\">Loading the article…</p><div aria-hidden=\"true\"><span class=\"ds-blind-back\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"></line><polyline points=\"12 19 5 12 12 5\"></polyline></svg>All writing</span><div class=\"ds-blind-title\"><span class=\"ds-bone-line\"><span class=\"ds-bone\" style=\"width: 94%\"></span></span><span class=\"ds-bone-line\"><span class=\"ds-bone\" style=\"width: 52%\"></span></span></div><div class=\"ds-blind-meta\"><span class=\"ds-bone-line\"><span class=\"ds-bone\" style=\"width: 13rem\"></span></span></div><div class=\"ds-blind-well\"></div><div class=\"ds-blind-body\"><span class=\"ds-bone-line\"><span class=\"ds-bone\" style=\"width: 100%\"></span></span><span class=\"ds-bone-line\"><span class=\"ds-bone\" style=\"width: 97%\"></span></span><span class=\"ds-bone-line\"><span class=\"ds-bone\" style=\"width: 62%\"></span></span></div></div></div>",
+      "css": ".ds-blind { position: relative; max-width: 44rem; padding: 32px 0; background: var(--color-bg, #f6f5f1); } .ds-blind-status { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .ds-blind-back { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; } .ds-blind-title { margin-top: 40px; font-family: var(--font-fraunces, 'Fraunces'), Georgia, serif; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.08; } .ds-blind-meta { margin-top: 16px; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; } .ds-blind-well { position: relative; margin-top: 48px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--color-border, #e4e1d9); border-radius: 12px; background: var(--color-surface, #fbfaf7); } .ds-blind-well::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--color-text, #1a1815) 4%, transparent); } .ds-blind-body { margin-top: 48px; font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.65; } .ds-bone-line { display: block; } .ds-bone { display: inline-block; max-width: 100%; height: 0.62em; vertical-align: middle; border-radius: 2px; background: color-mix(in srgb, var(--color-text, #1a1815) 8%, transparent); } @media (prefers-reduced-motion: no-preference) { .ds-bone, .ds-blind-well::after { animation: ds-bone-breathe 1.8s ease-in-out infinite; } } @keyframes ds-bone-breathe { 50% { opacity: 0.45; } } @media (forced-colors: active) { .ds-bone, .ds-blind-well::after { forced-color-adjust: none; background: GrayText; } }"
+    },
+    {
+      "name": "Architecture Diagram",
+      "kind": "custom",
+      "refersTo": "diagram-node",
+      "description": "The signature component: a labelled pipeline of nodes on a Paper Surface panel. It stacks by default and runs as a row of equal grid columns, each chevron centred in the gap after its node, only once the panel gives every node about 8.25rem (container queries at 37rem for up to four nodes and 47rem for five).",
+      "html": "<div class=\"ds-diagram\"><ol class=\"ds-diagram-flow\"><li class=\"ds-diagram-step\"><div class=\"ds-diagram-node\"><span class=\"ds-diagram-kind\">Client</span><span class=\"ds-diagram-name\">Web app</span><span class=\"ds-diagram-sub\">React</span></div><span class=\"ds-diagram-arrow\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"9 18 15 12 9 6\"/></svg></span></li><li class=\"ds-diagram-step\"><div class=\"ds-diagram-node\"><span class=\"ds-diagram-kind\">Service</span><span class=\"ds-diagram-name\">API</span><span class=\"ds-diagram-sub\">Node.js</span></div><span class=\"ds-diagram-arrow\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polyline points=\"9 18 15 12 9 6\"/></svg></span></li><li class=\"ds-diagram-step\"><div class=\"ds-diagram-node\"><span class=\"ds-diagram-kind ds-diagram-kind--ai\">Model</span><span class=\"ds-diagram-name\">Answer service</span><span class=\"ds-diagram-sub\">LLM</span></div></li></ol></div>",
+      "css": ".ds-diagram { container-type: inline-size; padding: 32px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 12px; background: var(--color-surface, #fbfaf7); } .ds-diagram-flow { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; } .ds-diagram-step { display: flex; flex-direction: column; min-width: 0; max-width: 24rem; } .ds-diagram-node { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 6px; background: var(--color-bg, #f6f5f1); } .ds-diagram-kind { color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; } .ds-diagram-kind--ai { color: var(--color-accent, #dc143c); } .ds-diagram-name { color: var(--color-text, #1a1815); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 1.0625rem; font-weight: 500; line-height: 1.375; text-wrap: balance; } .ds-diagram-sub { color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; } .ds-diagram-arrow { display: flex; align-items: center; justify-content: center; padding: 4px 0; color: var(--color-text-muted, #6f6a5e); } .ds-diagram-arrow svg { width: 16px; height: 16px; transform: rotate(90deg); } @container (min-width: 37rem) { .ds-diagram-flow { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: 24px; } .ds-diagram-step { position: relative; max-width: none; } .ds-diagram-arrow { position: absolute; top: 50%; left: 100%; width: 24px; padding: 0; transform: translateY(-50%); } .ds-diagram-arrow svg { transform: none; } } @media (max-width: 639px) { .ds-diagram { padding: 24px; } }"
+    },
+    {
+      "name": "Studio Primary Button",
+      "kind": "button",
+      "refersTo": "cms-button-primary",
+      "description": "The one Button Red on a Studio screen: 36px tall with 6px corners and Lamplit Ink Label type at 500, hovering to Proof Red. The owner pinned the pair; its 3.19:1 label contrast is the owner's choice.",
+      "html": "<button class=\"ds-studio-btn-primary\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>New article</button>",
+      "css": ".ds-studio-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 6px; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; border: 0; background: var(--color-button-red, #ff1e27); color: var(--color-button-label, #eceae3); font-weight: 500; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-studio-btn-primary svg { width: 16px; height: 16px; } .ds-studio-btn-primary:hover, .ds-studio-btn-primary:active { background: var(--color-button-red-hover, #dc143c); } .ds-studio-btn-primary:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-studio-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; } .ds-studio-btn-primary[aria-disabled=\"true\"] { cursor: progress; }"
+    },
+    {
+      "name": "Studio Secondary Button",
+      "kind": "button",
+      "refersTo": "cms-button-secondary",
+      "description": "The Studio's default action: a hairline edge and Press Ink Label type; hover darkens the edge to Pencil Grey over a Paper Surface step.",
+      "html": "<button class=\"ds-studio-btn-secondary\" type=\"button\">Schedule</button>",
+      "css": ".ds-studio-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 6px; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; border: 1px solid var(--color-border, #e4e1d9); background: transparent; color: var(--color-text, #1a1815); transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-studio-btn-secondary:hover, .ds-studio-btn-secondary:active { border-color: var(--color-text-muted, #6f6a5e); background: var(--color-surface, #fbfaf7); } .ds-studio-btn-secondary:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-studio-btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Studio Quiet Button",
+      "kind": "button",
+      "refersTo": "cms-button-quiet",
+      "description": "An edgeless action in Faded Ink for tools beside the primary (Preview, Clear, row actions); hover lays Paper Surface and turns the label Press Ink.",
+      "html": "<button class=\"ds-studio-btn-quiet\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>Preview</button>",
+      "css": ".ds-studio-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 6px; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; border: 0; background: transparent; color: var(--color-text-secondary, #575249); transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-studio-btn-quiet svg { width: 16px; height: 16px; } .ds-studio-btn-quiet:hover, .ds-studio-btn-quiet:active { background: var(--color-surface, #fbfaf7); color: var(--color-text, #1a1815); } .ds-studio-btn-quiet:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-studio-btn-quiet:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Studio Danger Button",
+      "kind": "button",
+      "refersTo": "cms-button-danger",
+      "description": "Unpublish, Archive and Delete: a Proof Red label and a 50% red edge, shown here at the 32px small size; hover strengthens the edge and adds a 10% red tint.",
+      "html": "<button class=\"ds-studio-btn-danger\" type=\"button\">Unpublish</button>",
+      "css": ".ds-studio-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 6px; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; cursor: pointer; height: 32px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--color-accent, #dc143c) 50%, transparent); background: transparent; color: var(--color-accent, #dc143c); transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-studio-btn-danger:hover, .ds-studio-btn-danger:active { border-color: var(--color-accent, #dc143c); background: color-mix(in srgb, var(--color-accent, #dc143c) 10%, transparent); } .ds-studio-btn-danger:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-studio-btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Studio Navigation Link",
+      "kind": "nav",
+      "refersTo": "cms-nav-link",
+      "description": "Wayfinding set as words, not buttons (`navLinkClass`): Geist 14px in Faded Ink, turning Press Ink on hover, with a 16px Feather icon. Back links lead with a left arrow; the Desk's Continue carries an edit icon, the article's title and a trailing arrow.",
+      "html": "<div class=\"ds-studio-nav-links\"><a class=\"ds-studio-nav-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"19\" y1=\"12\" x2=\"5\" y2=\"12\"/><polyline points=\"12 19 5 12 12 5\"/></svg>Articles</a><a class=\"ds-studio-nav-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg><span>Continue “Shipping a Next.js app with SQLite on one VPS”</span><svg class=\"ds-trail\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a></div>",
+      "css": ".ds-studio-nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; } .ds-studio-nav-link { display: inline-flex; align-items: center; gap: 6px; max-width: 22rem; border-radius: 4px; color: var(--color-text-secondary, #575249); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; text-decoration: none; transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-studio-nav-link svg { width: 16px; height: 16px; flex: none; } .ds-studio-nav-link svg.ds-trail { width: 14px; height: 14px; } .ds-studio-nav-link span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-studio-nav-link:hover, .ds-studio-nav-link:active { color: var(--color-text, #1a1815); } .ds-studio-nav-link:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Studio Field",
+      "kind": "input",
+      "refersTo": "cms-input",
+      "description": "A boxed Bright Sheet field with an Eyebrow label, an optional mono counter and a hint beneath. Focus turns the edge red and thickens it to 2px in place of the offset ring.",
+      "html": "<div class=\"ds-studio-field\"><div class=\"ds-studio-field-head\"><label class=\"ds-studio-label\" for=\"ds-seo-title\">SEO title</label><span class=\"ds-studio-count\">45 / 60</span></div><input class=\"ds-studio-input\" id=\"ds-seo-title\" placeholder=\"Shipping a Next.js app with SQLite on one VPS\"><p class=\"ds-studio-hint\">Leave empty to use the article title.</p></div>",
+      "css": ".ds-studio-field { display: flex; flex-direction: column; gap: 6px; } .ds-studio-field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .ds-studio-label, .ds-studio-count { color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; } .ds-studio-label { text-transform: uppercase; } .ds-studio-count { font-variant-numeric: tabular-nums; } .ds-studio-input { display: block; width: 100%; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 6px; background: var(--color-elevated, #ffffff); color: var(--color-text, #1a1815); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-studio-input::placeholder { color: var(--color-text-muted, #6f6a5e); } .ds-studio-input:hover { border-color: color-mix(in srgb, var(--color-text-muted, #6f6a5e) 70%, transparent); } .ds-studio-input:focus, .ds-studio-input:focus-visible { border-color: var(--color-accent, #dc143c); box-shadow: 0 0 0 1px var(--color-accent, #dc143c); outline: none; } .ds-studio-input[aria-invalid='true'] { border-color: var(--color-accent, #dc143c); } .ds-studio-hint { margin: 0; color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 0.75rem; line-height: 1rem; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "cms-status-chip",
+      "description": "An article's workflow status: hairline chips for drafts and review, filled chips only for Scheduled (Gold Foil, Pitch Black lettering) and Published (Press Ink, paper lettering).",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-chip\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>Draft</span><span class=\"ds-chip ds-chip--scheduled\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>Scheduled</span><span class=\"ds-chip ds-chip--published\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg>Published</span></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 2px 6px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 4px; color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; } .ds-chip svg { width: 12px; height: 12px; flex: none; } .ds-chip--scheduled { border-color: transparent; background: var(--color-foil, #ffd700); color: var(--color-night, #0a0a0a); } .ds-chip--published { border-color: transparent; background: var(--color-text, #1a1815); color: var(--color-bg, #f6f5f1); }"
+    },
+    {
+      "name": "Proof Marks",
+      "kind": "custom",
+      "refersTo": "cms-proof-mark-blocking",
+      "description": "The Studio's signature: a Proof Red ring blocks, a Gold Foil coin edged in Pitch Black advises. Shown as counted marks, a margin entry and a gutter mark, which is a named button that opens its entry in the margin.",
+      "html": "<div class=\"ds-proofs\"><span class=\"ds-proof-counts\" title=\"2 blocking, 3 suggestions\"><span class=\"ds-sr\">2 blocking, 3 suggestions</span><span class=\"ds-proof-mark ds-proof-mark--error\" aria-hidden=\"true\">2</span><span class=\"ds-proof-mark ds-proof-mark--warning\" aria-hidden=\"true\">3</span></span><button class=\"ds-proof-entry\" type=\"button\"><span class=\"ds-proof-dot ds-proof-mark--error\" aria-hidden=\"true\"></span><span><span class=\"ds-proof-message\">Heading 2 is empty.</span><span class=\"ds-proof-target\">Heading 2 in the body</span></span></button><div class=\"ds-manuscript\"><h2 class=\"ds-passage\"><button class=\"ds-gutter ds-gutter--warning\" type=\"button\" aria-label=\"Suggestion: “Implementation” skips from H2 to H4. Show it in the margin.\"></button>Implementation</h2></div></div>",
+      "css": ".ds-proofs { display: flex; flex-direction: column; gap: 20px; max-width: 24rem; color: var(--color-text, #1a1815); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .ds-proof-counts { display: inline-flex; align-items: center; gap: 4px; } .ds-proof-mark { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3rem; border-radius: 9999px; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; } .ds-proof-mark--error { border: 2px solid var(--color-accent, #dc143c); color: var(--color-accent, #dc143c); } .ds-proof-mark--warning { border: 1px solid var(--color-night, #0a0a0a); background: var(--color-foil, #ffd700); color: var(--color-night, #0a0a0a); } .ds-proof-entry { display: flex; width: 100%; align-items: flex-start; gap: 12px; padding: 10px 4px; border: 0; border-top: 1px solid var(--color-border, #e4e1d9); border-bottom: 1px solid var(--color-border, #e4e1d9); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-proof-entry:hover, .ds-proof-entry:active, .ds-proof-entry:focus-visible { background: var(--color-surface, #fbfaf7); } .ds-proof-entry:focus-visible { outline: 2px solid var(--color-focus, #dc143c); outline-offset: 3px; } .ds-proof-dot { flex: none; box-sizing: border-box; width: 12px; height: 12px; margin-top: 4px; border-radius: 9999px; } .ds-proof-message { display: block; font-size: 0.875rem; line-height: 1.25rem; } .ds-proof-target { display: block; margin-top: 2px; color: var(--color-text-muted, #6f6a5e); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; } .ds-manuscript { padding-left: 40px; } .ds-passage { position: relative; margin: 0; font-family: var(--font-fraunces, 'Fraunces'), Georgia, serif; font-size: 1.5rem; font-weight: 400; line-height: 1.2; } .ds-gutter { position: absolute; left: -1.5rem; width: 0.75rem; height: 0.75rem; margin-top: calc(0.5lh - 0.375rem); box-sizing: border-box; padding: 0; border-radius: 9999px; background: transparent; cursor: pointer; } .ds-gutter::before { content: ''; position: absolute; left: 50%; top: 50%; width: 2.75rem; height: 2.75rem; transform: translate(-50%, -50%); } .ds-gutter--error { border: 2px solid var(--color-accent, #dc143c); } .ds-gutter--warning { border: 1px solid var(--color-night, #0a0a0a); background: var(--color-foil, #ffd700); } .ds-gutter:focus-visible { outline: 2px solid var(--color-accent, #dc143c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Studio Rail",
+      "kind": "nav",
+      "refersTo": "cms-rail",
+      "description": "The Pitch Black rail, a night island in both themes: a Fraunces wordmark with a red dot, Eyebrow group headings and Geist links; the current page sits on Night Sheet with a Night Red icon. Night values are literal here because the build scopes them with the .dark class.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Studio\"><a class=\"ds-rail-brand\" href=\"#\">Studio<span class=\"ds-rail-dot\" aria-hidden=\"true\"></span></a><a class=\"ds-rail-link\" href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>Desk</a><p class=\"ds-rail-group\">Publishing</p><a class=\"ds-rail-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" y1=\"13\" x2=\"8\" y2=\"13\"/><line x1=\"16\" y1=\"17\" x2=\"8\" y2=\"17\"/><polyline points=\"10 9 9 9 8 9\"/></svg>Articles</a><a class=\"ds-rail-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>Calendar</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 2px; width: 240px; box-sizing: border-box; padding: 0 12px 16px; background: #0a0a0a; color: #eceae3; font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; } .ds-rail-brand { display: flex; align-items: center; gap: 8px; height: 56px; margin: 0 -12px 16px; padding: 0 20px; border-bottom: 1px solid rgba(237, 235, 230, 0.12); color: #eceae3; font-family: var(--font-fraunces, 'Fraunces'), Georgia, serif; font-size: 1.25rem; line-height: 1; text-decoration: none; } .ds-rail-dot { width: 6px; height: 6px; border-radius: 9999px; background: #ff1e27; } .ds-rail-group { margin: 20px 0 0; padding: 0 12px 6px; color: #8d887c; font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; font-weight: 450; line-height: 1.4; letter-spacing: 0.05em; text-transform: uppercase; } .ds-rail-link { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 6px; color: #b4afa4; font-size: 0.875rem; line-height: 1.25rem; text-decoration: none; transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-rail-link svg { width: 16px; height: 16px; flex: none; color: #8d887c; } .ds-rail-link:hover { background: #121212; color: #eceae3; } .ds-rail-link:active, .ds-rail-link[aria-current='page'] { background: #181818; color: #eceae3; } .ds-rail-link[aria-current='page'] svg { color: #ff1e27; } .ds-rail-link:focus-visible, .ds-rail-brand:focus-visible { outline: 2px solid #ff1e27; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer's Monograph",
+    "overview": "The site is set like a privately printed monograph about one engineer's work. It uses warm paper, press-black ink, and a serif headline voice in regular weight. Crimson acts like a proof mark; gold foil marks selected entries. Pages read top to bottom as chapters, lists are hairline-ruled ledgers, images are framed figures with captions, and the footer is a colophon that names its typefaces. Structure comes from type, hairlines and generous vertical rhythm.\n\nThe system is built for evaluation, not spectacle. It is calm, exact and literate, giving a technical reader room to judge the work. Body text stays quiet and within a reading measure, Fraunces headlines scale fluidly, and Geist Mono is reserved for things a reader scans or measures. Both themes are first-class: warm paper by day and pitch black at night, chosen by the visitor's system setting or the theme toggle.\n\nMotion is restrained and editorial. On the first direct homepage visit in a tab, a black title leaf draws a crimson rule split by a gold lightning stroke and lifts away from the settled hero. On visits without the leaf, the hero headline rises as one balanced block from behind a mask. A hairline grows under the active link, and transitions ease out on the same curve. Between pages, a 2px red proof line draws along the foot of the top bar while the next page loads, and that page waits beneath it set in blind, so it fills in where it will stand. When a visitor asks for less motion, both entrances are skipped and the proof line waits in place.",
+    "keyCharacteristics": [
+      "Warm paper by day, pitch black at night, crimson for action and gold foil for distinction.",
+      "Fraunces at regular weight speaks, Geist explains, and Geist Mono labels.",
+      "Hairline-ruled ledgers replace cards, and tonal steps replace shadows.",
+      "Actions are pills, figures have 12px corners, and labels have 4px corners.",
+      "Pages use a 75rem (1200px) container on a 12-column grid with one 32px gutter, and a two-step rhythm: 96–128px opens a chapter, 64–80px continues one."
+    ],
+    "rules": [
+      {
+        "name": "The Ink and Foil Rule",
+        "body": "Crimson marks actions, reading position and small proof marks. Gold distinguishes selected credentials and featured writing without competing with actions. Reserve the lightning motif for the title leaf.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pencil Floor Rule",
+        "body": "Pencil Grey is the quietest neutral for text: 4.9:1 on Warm Paper and 5.61:1 on Night Paper. Anything lighter is a rule, not text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Regular Weight Rule",
+        "body": "Fraunces is always set at 400. Hierarchy comes from the fluid size scale and space, never from bold. The only heavier weights are Geist 500 for architecture-diagram node names and Geist 600 for `strong` and `h4` in prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Fraunces speaks, Geist explains and Geist Mono labels. Mono belongs to things a reader scans or measures: controls, dates, counts, tags, code and technology names. Names, emails and places are sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Title-First Rule",
+        "body": "A heading is the first thing in its block. Metadata such as dates, categories and roles follows the title in a meta row, and no label, kicker or number sits above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Ledger Rule",
+        "body": "Projects, roles, posts, capabilities, credentials, facts, where-next links and footer links are ledgers. Each uses full-width rows separated by 1px Hairline Rules and ends with a final rule, never a card grid.",
+        "section": "layout"
+      },
+      {
+        "name": "The Two Lines Rule",
+        "body": "Ledger content starts on column 4 and second columns start on column 8, across one 32px gutter. A new section aligns to these lines instead of inventing its own split.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Surfaces never float. To separate areas, use a hairline or a tonal step. The subtle shadow belongs only to elements that hover over other content.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill-for-Action Rule",
+        "body": "On the public site, anything that can be pressed is a pill. Visual content gets 12px corners, and labels get 4px. CMS controls use 6px corners throughout to stay dense.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Red Rule",
+        "body": "A Studio screen has at most one Button Red. The shell's New article is red only on the Desk, Articles, Calendar and Activity, which have no red action of their own; elsewhere it is secondary, and on New article it hides. A create form is red while the save on each existing row is secondary. In the editor the bar's primary action is the red one, except while a conflict notice offers Keep mine, which takes the red. A modal dialog is its own screen, so its confirm is red.",
+        "section": "components"
+      },
+      {
+        "name": "The Proof Mark Rule",
+        "body": "Red blocks and gold advises, and a mark looks the same wherever it appears: a Proof Red ring for anything that blocks approval, scheduling or publishing, and a Gold Foil coin edged in Pitch Black for advice, each with its meaning also in text. The gold coin always keeps its Pitch Black edge, because the edge is what shows on paper.",
+        "section": "components"
+      },
+      {
+        "name": "The Wayfinding Rule",
+        "body": "In the Studio, navigation is words and actions are labels. A link that takes the owner somewhere is set in Geist with a Feather icon; anything drawn as a button speaks in Label type, including the few links that start a task or change the view (New article, an empty state's way out, the calendar's Today, pagination).",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the tokens (`bg-bg`, `bg-surface`, `text-ink`, `text-ink-secondary`, `text-ink-muted`, `border-border`, `bg-accent`). The same class resolves to the night value in dark theme.",
+      "Do use opacity modifiers on theme colours for tints (`border-accent/40` on the Internship badge; `border-accent/50` and `bg-accent/10` on the Studio's danger buttons). Each token mixes its variable with transparent (`color-mix`), so tints follow the theme.",
+      "Do keep red (#dc143c / #ff1e27) for actions, the current location, focus and small marks. Treat gold foil (#ffd700) as an editorial highlight, not an action.",
+      "Do set Fraunces at 400 and build hierarchy from the fluid display, h1, h2, title and h3 sizes.",
+      "Do keep reading text within 34em (`max-w-measure`), or 35rem in articles (`max-w-prose`), and no lighter than Pencil Grey (#6f6a5e / #8d887c).",
+      "Do separate collections with 1px Hairline Rules and close every ledger with a final rule.",
+      "Do use the house ease, cubic-bezier(0.22, 1, 0.36, 1), for every transition: 150–350ms for state changes and 600–800ms for entrances. The hero statement is the longest at 800ms. Keep the global reduced-motion rules in `app/globals.css` intact.",
+      "Do reveal below-the-fold content with `Reveal` and first-screen content with `.rise-in`, which plays on load. Both hide content only once `.js` is set, so the page reads without scripts. A page that lands under its skeleton skips both: the skeleton's dissolve is its entrance.",
+      "Do give a new page its skeleton in `components/loading`: the page in blind, with its real container, rules and frames, chrome as itself, and content as `Bone` bars inside the real text styles. A link to a page with a header carries it (`pageHeaderData`).",
+      "Do build home sections on `Section` (`chapter` or `continue`) and align their columns to the column-4 and column-8 lines.",
+      "Do give every control a hit area of at least 44×44px at touch widths: use `.tap-target` (with a positioning context) for small marks, `min-h-11` for buttons, or 44px rows for list links.",
+      "Do guard every CMS-optional field before rendering it: an empty image, link or headline must fall back or disappear, never reach `next/image` or an empty `href`.",
+      "Do keep content and core actions in the HTML so they work before or without scripts; let scripts enhance them.",
+      "Do draw icons from Feather (`react-icons/fi`) at 16–20px in the current text colour. The one exception is the Studio manuscript's formatting toolbar and the selection bubble that shares its controls: they draw from Lucide (`react-icons/lu`), Feather's maintained fork on the same 24px grid and 2px stroke, because Feather has no heading-level, ordered-list, quote or strikethrough glyphs. Everything else stays Feather.",
+      "Do give every focusable element the 2px Proof Red focus ring with a 3px offset.",
+      "Do build Studio screens from the kit in `components/studio/ui.tsx` and the proof-mark classes in `app/globals.css` instead of restating their classes on a page."
+    ],
+    "donts": [
+      "Don't add more brand hues, flashing effects or colour gradients. Keep gold foil out of navigation and primary buttons. The Studio has exactly two exceptions: a proof-mark count, shown as the Gold Foil coin on the margin's Proofs tab (and the Margin button that opens it below 1280px) once only advice remains, because a proof mark looks the same wherever it appears; and the pending-work dot before Scheduled on the Desk's status line. Gold goes nowhere else in navigation.",
+      "Don't add shadows to cards, buttons or frames. The subtle shadow is reserved for floating previews.",
+      "Don't add a font-size token to `tailwind.config.ts` without also adding it to the `font-size` group in `cn()` (`lib/utils.ts`). Otherwise tailwind-merge reads `text-<token>` as a colour and drops it when it meets a text-colour class.",
+      "Don't put a label, kicker or number above a heading. Metadata follows the title in a meta row.",
+      "Don't set a measure in `ch`. Geist's `1ch` is about 0.66em, so a 68ch measure runs 90–100 characters; use em.",
+      "Don't give sections bottom padding on top of the next section's top space, and don't add a third spacing step between parts of the home page.",
+      "Don't put first-screen content behind a scroll observer. On short laptop screens, it never crosses the trigger line.",
+      "Don't disable a button while its own action runs: focus drops to the page. Use `aria-disabled` with an in-flight lock, and announce progress in the status line.",
+      "Don't add a `loading.tsx`. Above a page that can 404 or redirect it costs the real status code, and beside a list filtered through the URL it flashes on every change. Use the client skeletons in `components/loading`.",
+      "Don't remove the focus ring with `outline-none` unless an equally visible replacement takes its place."
+    ]
+  }
+}

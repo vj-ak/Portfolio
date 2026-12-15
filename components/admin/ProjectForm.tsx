@@ -1,13 +1,14 @@
 'use client';
 
-import { useActionState, useEffect, useState } from 'react';
+import { useActionState, useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { FiLoader } from 'react-icons/fi';
+import { FiCheckCircle, FiChevronDown } from 'react-icons/fi';
+import { Notice, buttonClass } from '@/components/studio/ui';
 import { StringListField } from './StringListField';
 import { PairListField } from './PairListField';
 import { NodeListField } from './NodeListField';
 import { slugify } from '@/lib/utils';
-import { inputClass, labelClass, btnPrimary } from './ui';
+import { inputClass, labelClass } from './ui';
 
 type State = { error?: string; ok?: boolean } | null;
 
@@ -61,6 +62,18 @@ const EMPTY: Initial = {
   screens: [],
 };
 
+function Disclosure({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group border-t border-border pt-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-ink transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+        {title}
+        <FiChevronDown aria-hidden className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="mt-4 space-y-4">{children}</div>
+    </details>
+  );
+}
+
 export function ProjectForm({
   action,
   initial,
@@ -83,8 +96,7 @@ export function ProjectForm({
 
   return (
     <form action={formAction} className="space-y-6">
-      {state?.error && <p className="text-caption text-red-600 dark:text-red-400">{state.error}</p>}
-      {state?.ok && <p className="text-caption text-green-700 dark:text-green-400">Saved.</p>}
+      {state?.error && <Notice tone="error">{state.error}</Notice>}
 
       <div className="grid gap-3 sm:grid-cols-2">
         <input
@@ -95,6 +107,7 @@ export function ProjectForm({
             if (!slugTouched) setSlug(slugify(e.target.value));
           }}
           placeholder="Title"
+          aria-label="Title"
           className={inputClass}
         />
         <input
@@ -105,115 +118,145 @@ export function ProjectForm({
             setSlug(e.target.value);
           }}
           placeholder="slug"
-          className={inputClass}
+          aria-label="Slug"
+          spellCheck={false}
+          className={`${inputClass} font-mono`}
         />
-        <input name="year" defaultValue={v.year} placeholder="Year" className={inputClass} />
-        <input name="role" defaultValue={v.role} placeholder="Role" className={inputClass} />
-        <input name="category" defaultValue={v.category} placeholder="Category" className={inputClass} />
-        <label className="flex items-center gap-2 text-caption text-ink-secondary">
+        <input name="year" defaultValue={v.year} placeholder="Year" aria-label="Year" className={inputClass} />
+        <input name="role" defaultValue={v.role} placeholder="Role" aria-label="Role" className={inputClass} />
+        <input name="category" defaultValue={v.category} placeholder="Category" aria-label="Category" className={inputClass} />
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
           <input
             type="checkbox"
             name="featured"
             defaultChecked={v.featured}
-            className="h-4 w-4 accent-[var(--color-accent)]"
+            className="h-4 w-4 shrink-0 cursor-pointer rounded-sm"
           />
           Featured on homepage
         </label>
       </div>
 
-      <div>
-        <label className={labelClass}>Summary</label>
-        <textarea name="summary" defaultValue={v.summary} rows={2} className={`mt-1.5 ${inputClass}`} />
+      <div className="space-y-1.5">
+        <label htmlFor="project-summary" className={labelClass}>
+          Summary
+        </label>
+        <textarea id="project-summary" name="summary" defaultValue={v.summary} rows={2} className={inputClass} />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <input name="image" defaultValue={v.image} placeholder="Cover image URL (/media/…)" className={inputClass} />
-        <input name="imageAlt" defaultValue={v.imageAlt} placeholder="Cover image alt text" className={inputClass} />
-        <input name="linksGithub" defaultValue={v.linksGithub} placeholder="GitHub URL" className={inputClass} />
-        <input name="linksLive" defaultValue={v.linksLive} placeholder="Live URL" className={inputClass} />
+        <input
+          name="image"
+          defaultValue={v.image}
+          placeholder="Cover image URL (/media/…)"
+          aria-label="Cover image URL"
+          className={inputClass}
+        />
+        <input
+          name="imageAlt"
+          defaultValue={v.imageAlt}
+          placeholder="Cover image alt text"
+          aria-label="Cover image alt text"
+          className={inputClass}
+        />
+        <input name="linksGithub" defaultValue={v.linksGithub} placeholder="GitHub URL" aria-label="GitHub URL" className={inputClass} />
+        <input name="linksLive" defaultValue={v.linksLive} placeholder="Live URL" aria-label="Live URL" className={inputClass} />
       </div>
 
       <StringListField name="tech" label="Tech" initial={v.tech} placeholder="Technology" />
 
-      <details className="rounded-lg border border-border bg-surface p-4">
-        <summary className={`cursor-pointer ${labelClass}`}>Case study</summary>
-        <div className="mt-4 space-y-4">
-          <div>
-            <label className={labelClass}>Problem</label>
-            <textarea name="problem" defaultValue={v.problem} rows={3} className={`mt-1.5 ${inputClass}`} />
-          </div>
-          <div>
-            <label className={labelClass}>Challenge</label>
-            <textarea name="challenge" defaultValue={v.challenge} rows={3} className={`mt-1.5 ${inputClass}`} />
-          </div>
-          <StringListField name="approach" label="Approach" initial={v.approach} placeholder="Approach point" />
-          <StringListField name="lessons" label="Lessons" initial={v.lessons} placeholder="Lesson learned" />
+      <Disclosure title="Case study">
+        <div className="space-y-1.5">
+          <label htmlFor="project-problem" className={labelClass}>
+            Problem
+          </label>
+          <textarea id="project-problem" name="problem" defaultValue={v.problem} rows={3} className={inputClass} />
         </div>
-      </details>
+        <div className="space-y-1.5">
+          <label htmlFor="project-challenge" className={labelClass}>
+            Challenge
+          </label>
+          <textarea id="project-challenge" name="challenge" defaultValue={v.challenge} rows={3} className={inputClass} />
+        </div>
+        <StringListField name="approach" label="Approach" initial={v.approach} placeholder="Approach point" />
+        <StringListField name="lessons" label="Lessons" initial={v.lessons} placeholder="Lesson learned" />
+      </Disclosure>
 
-      <details className="rounded-lg border border-border bg-surface p-4">
-        <summary className={`cursor-pointer ${labelClass}`}>Architecture</summary>
-        <div className="mt-4 space-y-4">
-          <div>
-            <label className={labelClass}>Summary</label>
-            <textarea
-              name="architectureSummary"
-              defaultValue={v.architectureSummary}
-              rows={2}
-              className={`mt-1.5 ${inputClass}`}
-            />
-          </div>
-          <NodeListField name="pipeline" label="Pipeline nodes" initial={v.pipeline} />
-          <PairListField
-            name="stores"
-            label="Data stores"
-            fields={[
-              { key: 'label', label: 'Label' },
-              { key: 'sub', label: 'Sub-label' },
-            ]}
-            initial={v.stores}
+      <Disclosure title="Architecture">
+        <div className="space-y-1.5">
+          <label htmlFor="project-architecture-summary" className={labelClass}>
+            Summary
+          </label>
+          <textarea
+            id="project-architecture-summary"
+            name="architectureSummary"
+            defaultValue={v.architectureSummary}
+            rows={2}
+            className={inputClass}
           />
         </div>
-      </details>
+        <NodeListField name="pipeline" label="Pipeline nodes" initial={v.pipeline} />
+        <PairListField
+          name="stores"
+          label="Data stores"
+          fields={[
+            { key: 'label', label: 'Label' },
+            { key: 'sub', label: 'Sub-label' },
+          ]}
+          initial={v.stores}
+        />
+      </Disclosure>
 
-      <details className="rounded-lg border border-border bg-surface p-4">
-        <summary className={`cursor-pointer ${labelClass}`}>Impact, timeline & screenshots</summary>
-        <div className="mt-4 space-y-4">
-          <PairListField
-            name="impact"
-            label="Impact metrics"
-            fields={[
-              { key: 'value', label: 'Value' },
-              { key: 'label', label: 'Label' },
-            ]}
-            initial={v.impact}
-          />
-          <PairListField
-            name="timeline"
-            label="Timeline"
-            fields={[
-              { key: 'phase', label: 'Phase' },
-              { key: 'detail', label: 'Detail' },
-            ]}
-            initial={v.timeline}
-          />
-          <PairListField
-            name="screens"
-            label="Screenshots"
-            fields={[
-              { key: 'src', label: 'Image URL' },
-              { key: 'alt', label: 'Alt text' },
-              { key: 'caption', label: 'Caption' },
-            ]}
-            initial={v.screens}
-          />
-        </div>
-      </details>
+      <Disclosure title="Impact, timeline and screenshots">
+        <PairListField
+          name="impact"
+          label="Impact metrics"
+          fields={[
+            { key: 'value', label: 'Value' },
+            { key: 'label', label: 'Label' },
+          ]}
+          initial={v.impact}
+        />
+        <PairListField
+          name="timeline"
+          label="Timeline"
+          fields={[
+            { key: 'phase', label: 'Phase' },
+            { key: 'detail', label: 'Detail' },
+          ]}
+          initial={v.timeline}
+        />
+        <PairListField
+          name="screens"
+          label="Screenshots"
+          fields={[
+            { key: 'src', label: 'Image URL' },
+            { key: 'alt', label: 'Alt text' },
+            { key: 'caption', label: 'Caption' },
+          ]}
+          initial={v.screens}
+        />
+      </Disclosure>
 
-      <button type="submit" disabled={pending} className={btnPrimary}>
-        {pending && <FiLoader className="h-4 w-4 animate-spin" />}
-        {submitLabel}
-      </button>
+      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+        <button
+          type="submit"
+          aria-disabled={pending || undefined}
+          onClick={(event) => {
+            if (pending) event.preventDefault();
+          }}
+          className={buttonClass('primary')}
+        >
+          {pending ? 'Saving…' : submitLabel}
+        </button>
+        <p role="status" className="inline-flex items-center gap-1.5 text-sm text-ink-secondary">
+          {state?.ok && !pending && (
+            <>
+              <FiCheckCircle aria-hidden className="h-4 w-4 shrink-0" />
+              Saved.
+            </>
+          )}
+        </p>
+      </div>
     </form>
   );
 }

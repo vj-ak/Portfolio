@@ -2,7 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Skills marquee: continuous right-to-left loop, paused on hover. */
+/* Skills marquee: continuous right-to-left loop. Pauses on hover, on keyboard focus inside it, or
+   via its toggle (WCAG 2.2.2); under reduced motion it becomes a static, wrapped list. */
 @keyframes skills-marquee {
   from {
     transform: translateX(0);
@@ -17,21 +18,94 @@
   will-change: transform;
 }
 
-.skills-marquee-viewport:hover .skills-marquee-track {
+.skills-marquee-viewport:hover .skills-marquee-track,
+.skills-marquee:focus-within .skills-marquee-track,
+.skills-marquee[data-paused] .skills-marquee-track {
   animation-play-state: paused;
+}
+
+/* A stopped band keeps no compositor layer. */
+.skills-marquee[data-paused] .skills-marquee-track {
+  will-change: auto;
+}
+
+/* Items fade in and out at the band's edges. From 1360px the index rail sits in the left margin,
+   so the fade starts past it (on both edges, keeping the band symmetric) and nothing moves
+   beneath the rail's marks. */
+.skills-marquee-viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (min-width: 1360px) {
+  .skills-marquee-viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 5rem,
+      #000 9rem,
+      #000 calc(100% - 9rem),
+      transparent calc(100% - 5rem)
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 5rem,
+      #000 9rem,
+      #000 calc(100% - 9rem),
+      transparent calc(100% - 5rem)
+    );
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .skills-marquee-track {
     animation: none;
+    will-change: auto;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+    width: auto;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  .skills-marquee-track > [aria-hidden='true'],
+  .skills-marquee-toggle {
+    display: none;
+  }
+  .skills-marquee-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 640px) {
+  .skills-marquee-track {
+    padding-inline: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
+  .skills-marquee-track {
+    padding-inline: 3rem;
   }
 }
 
 /* ============================================================
    Design Tokens — Light (default) & Dark
-   Warm paper + ink. Single restrained clay accent.
+   Warm paper by day, pitch black by night. Crimson actions and gold foil highlights.
+   Type roles live in tailwind.config.ts (fontSize); see DESIGN.md.
    ============================================================ */
 :root {
+  --color-night: #0a0a0a;
+  --color-night-ink: #eceae3;
+  --color-crimson: #dc143c;
+  --color-crimson-deep: #b20d2e;
+  --color-on-crimson: #ffffff;
+  --color-button-red: #ff1e27;
+  --color-button-red-hover: var(--color-crimson);
+  --color-button-label: #eceae3;
+  --color-spark: #ff1e27;
+  --color-foil: #ffd700;
+
   --color-bg: #f6f5f1;
   --color-surface: #fbfaf7;
   --color-elevated: #ffffff;
@@ -39,17 +113,15 @@
   --color-text: #1a1815;
   --color-text-secondary: #575249;
   --color-text-muted: #6f6a5e;
-  --color-accent: #b4482e;
-  --color-accent-hover: #9e3f28;
-  --color-accent-contrast: #ffffff;
-  --color-focus: #b4482e;
+  --color-accent: var(--color-crimson);
+  --color-accent-hover: var(--color-crimson-deep);
+  --color-accent-contrast: var(--color-on-crimson);
+  --color-focus: var(--color-accent);
 
   --dur-fast: 150ms;
   --dur-base: 250ms;
-  --dur-slow: 500ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --rail-width: 4.5rem;
   --header-height: 4.5rem;
   --banner-height: 0rem;
 
@@ -57,19 +129,38 @@
 }
 
 .dark {
-  --color-bg: #15130f;
-  --color-surface: #1c1a15;
-  --color-elevated: #222019;
+  --color-bg: var(--color-night);
+  --color-surface: #121212;
+  --color-elevated: #181818;
   --color-border: rgba(237, 235, 230, 0.12);
-  --color-text: #eceae3;
+  --color-text: var(--color-night-ink);
   --color-text-secondary: #b4afa4;
   --color-text-muted: #8d887c;
-  --color-accent: #d66a4e;
-  --color-accent-hover: #e07a5f;
-  --color-accent-contrast: #15130f;
-  --color-focus: #d66a4e;
+  --color-accent: var(--color-spark);
+  --color-accent-hover: #ff5d64;
+  /* Text on red is never black, by the owner's choice (3.19:1 here). */
+  --color-accent-contrast: var(--color-night-ink);
+  --color-focus: var(--color-accent);
 
   color-scheme: dark;
+}
+
+/* Without scripts next-themes never sets a class, so follow the system preference directly. */
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) {
+    --color-bg: var(--color-night);
+    --color-surface: #121212;
+    --color-elevated: #181818;
+    --color-border: rgba(237, 235, 230, 0.12);
+    --color-text: var(--color-night-ink);
+    --color-text-secondary: #b4afa4;
+    --color-text-muted: #8d887c;
+    --color-accent: var(--color-spark);
+    --color-accent-hover: #ff5d64;
+    --color-accent-contrast: var(--color-night-ink);
+
+    color-scheme: dark;
+  }
 }
 
 @layer base {
@@ -85,6 +176,8 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + var(--banner-height) + 1rem);
+    /* Keeps the layout still when the menu sheet locks scrolling and a classic scrollbar goes. */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -117,21 +210,72 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li,
+  blockquote,
+  figcaption {
     text-wrap: pretty;
+  }
+
+  /* Long unbroken strings (URLs, emails, compound names) wrap instead of widening the page. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: anywhere;
+  }
+
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption {
+    overflow-wrap: break-word;
+  }
+
+  /* Light-on-dark compensation: a touch more tracking for body text, a step more weight for small mono. */
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  .dark .font-mono {
+    font-weight: 450;
+  }
+
+  /* Controls that only work once React is running (the theme toggle) stay out of sight until then. */
+  html:not([data-hydrated]) [data-requires-js] {
+    visibility: hidden;
+  }
+
+  /* Forced colours (Windows High Contrast) drop backgrounds: give filled pills a real edge and
+     keep the current-section cue, which is otherwise a background-coloured tick. */
+  @media (forced-colors: active) {
+    :is(a, button):is(.bg-accent, .rounded-full) {
+      border: 1px solid ButtonText;
+    }
+    [aria-current='true'] {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
   }
 }
 
 @layer components {
-  /* Hairline used across ledgers and indexes */
-  .hairline {
-    border-top: 1px solid var(--color-border);
+  /* Hero statement mask leaves room for the descenders as the balanced block rises. */
+  .statement-mask {
+    display: block;
+    overflow: hidden;
+    /* Descender room that the 1.04 line height alone would clip */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
   }
-
   /* Editorial article body (case studies + writing) */
   .prose-editorial {
     color: var(--color-text-secondary);
     font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .dark .prose-editorial {
     line-height: 1.75;
   }
   .prose-editorial > * + * {
@@ -142,11 +286,20 @@
     color: var(--color-text);
     font-family: var(--font-fraunces), Georgia, serif;
     line-height: 1.2;
+    letter-spacing: -0.01em;
     margin-top: 2.2em;
     margin-bottom: 0.2em;
   }
+  .prose-editorial h2 {
+    font-size: 1.5rem;
+  }
   .prose-editorial h3 {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
+  }
+  .prose-editorial h4 {
+    color: var(--color-text);
+    font-weight: 600;
+    margin-top: 1.8em;
   }
   .prose-editorial a {
     color: var(--color-accent);
@@ -191,6 +344,7 @@
     overflow-x: auto;
     font-family: var(--font-geist-mono), monospace;
     font-size: 0.875rem;
+    line-height: 1.55;
   }
   .prose-editorial :not(pre) > code {
     font-family: var(--font-geist-mono), monospace;
@@ -207,6 +361,71 @@
     color: var(--color-text);
   }
 
+  /* CMS content can carry any direction, wide media or tables: keep each block inside the column. */
+  .prose-editorial :is(p, li, blockquote, h2, h3, h4, figcaption) {
+    unicode-bidi: plaintext;
+  }
+  .prose-editorial :is(img, video, iframe) {
+    max-width: 100%;
+    height: auto !important;
+    border-radius: 12px;
+  }
+  .prose-editorial figure {
+    margin-inline: 0;
+  }
+  .prose-editorial figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+  .prose-editorial table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .prose-editorial :is(th, td) {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: start;
+    vertical-align: top;
+  }
+  .prose-editorial th {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .prose-editorial hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* Experience ledger rows are native <details>, so every role opens without scripts. Where the
+     browser can animate to auto height the panel eases open; elsewhere it toggles instantly. */
+  .ledger-details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .ledger-details > summary::-webkit-details-marker {
+    display: none;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .ledger-details {
+      interpolate-size: allow-keywords;
+    }
+    .ledger-details::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 0.35s var(--ease-out), opacity 0.35s var(--ease-out),
+        content-visibility 0.35s allow-discrete;
+    }
+    .ledger-details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+
   /* Legacy blog-post inline classes (migrated content) */
   .prose-editorial .blog-intro {
     font-size: 1.2rem;
@@ -214,8 +433,8 @@
     line-height: 1.6;
   }
   .prose-editorial .blog-highlight {
-    color: var(--color-accent);
-    font-weight: 500;
+    color: var(--color-text);
+    font-weight: 600;
   }
   .prose-editorial .blog-serial {
     font-family: var(--font-geist-mono), monospace;
@@ -223,6 +442,530 @@
     font-size: 0.75em;
     margin-right: 0.5rem;
     letter-spacing: 0.05em;
+  }
+
+  .home-intro {
+    display: none;
+    background-color: var(--color-night);
+    color: var(--color-night-ink);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-spark) 50%, transparent);
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* The leaf replaces the hero entrance on this load; it lifts off a settled page. */
+    .js:not([data-home-intro]) .statement-mask > span {
+      animation: statement-rise 0.8s var(--ease-out) 0.05s both;
+    }
+    .js:not([data-home-intro]) .rise-in {
+      animation: rise-in 0.6s var(--ease-out) both;
+    }
+    /* The rule draws, the title holds a beat, then the leaf lifts: done by 1.9s. The expiry in
+       app/layout.tsx must stay later than that. */
+    [data-home-intro='active'] .home-intro {
+      display: grid;
+      animation: home-intro-lift 500ms var(--ease-out) 1400ms both;
+    }
+    [data-home-intro='active'] .home-intro-rule {
+      animation: home-intro-rule 600ms var(--ease-out) both;
+    }
+  }
+  @media (forced-colors: active) {
+    [data-home-intro='active'] .home-intro {
+      display: none;
+    }
+  }
+
+  /* Scroll reveal (components/motion/Reveal.tsx) */
+  .js [data-reveal] {
+    transition: opacity 0.6s var(--ease-out) var(--reveal-delay, 0s),
+      transform 0.6s var(--ease-out) var(--reveal-delay, 0s);
+  }
+  .js [data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 16px));
+  }
+
+  /* Hero portrait: from lg it never grows taller than the first screen can hold. */
+  @media (min-width: 1024px) {
+    .hero-portrait {
+      max-width: max(16rem, calc((100svh - var(--header-height) - var(--banner-height) - 15rem) * 0.8));
+    }
+  }
+
+  /* Scrolled top bar: a near-opaque paper veil, so passing images never bleed through the nav. */
+  .bg-veil {
+    background-color: var(--color-bg);
+    background-color: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  }
+
+  /* Top bar: the four section links show only while the bar can hold them beside the name and the
+     actions (about 40rem plus gaps). The query is in rem, so a larger text setting hands the links
+     to the menu button instead of squeezing the name. */
+  .topbar {
+    container-type: inline-size;
+  }
+  .topbar-nav {
+    display: none;
+  }
+  .topbar-menu {
+    display: inline-flex;
+  }
+  @container (min-width: 42.5rem) {
+    .topbar-nav {
+      display: flex;
+    }
+    .topbar-menu {
+      display: none;
+    }
+  }
+  /* The compact "Get in touch" shows once the bar has room for it (from about 640px at default
+     text size); the menu sheet carries the same action. Narrower still (large text on a phone),
+     the theme toggle steps into the sheet and the red dot drops, so the name keeps its room. */
+  .topbar .topbar-cta {
+    display: none;
+  }
+  @container (min-width: 35rem) {
+    .topbar .topbar-cta {
+      display: inline-flex;
+    }
+  }
+  @container (max-width: 15rem) {
+    .topbar .topbar-theme,
+    .topbar .topbar-dot {
+      display: none;
+    }
+  }
+
+  /* Reading progress under the top bar. Where the browser has scroll timelines, the scroll position
+     drives it directly; elsewhere TopBar writes the same transform once per frame. */
+  .reading-progress {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  /* The proof line (components/loading/NavigationProgress.tsx): the reading line's twin, 2px of red
+     on the same rule at the foot of the header, measuring the next page's arrival. The Studio's
+     bars, and the rail's head beside them, are 56px tall. While it runs, the reading line steps aside. */
+  .nav-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: calc(var(--banner-height) + var(--header-height) - 2px);
+    z-index: 60;
+    height: 2px;
+    pointer-events: none;
+  }
+  .nav-progress--studio {
+    top: calc(3.5rem - 2px);
+  }
+  .nav-progress > span {
+    display: block;
+    height: 100%;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+  }
+  [data-navigating] .reading-progress {
+    opacity: 0;
+  }
+  @media (forced-colors: active) {
+    .nav-progress > span {
+      background-color: Highlight;
+    }
+  }
+
+  /* A page set in blind while it loads (components/loading): its own rules, frames and fields in
+     place, with type as quiet bars that breathe. Once the app runs, a skeleton replaces the page just
+     left at once; on a first load that is still streaming it waits a beat, so a quick page never
+     flashes one. */
+  .skeleton {
+    animation: skeleton-in var(--dur-base) var(--ease-out) both;
+  }
+  html:not([data-hydrated]) .skeleton {
+    animation-delay: 400ms;
+  }
+  .bone,
+  .bone-box {
+    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+  /* Large frames (figures, covers) take half the tone, so a 16:9 well reads as an empty frame. */
+  .bone-well {
+    background-color: color-mix(in srgb, var(--color-text) 4%, transparent);
+  }
+  /* A line of type: a bar 0.62em tall, centred in the line box of the text style around it, so a
+     skeleton paragraph stands exactly as tall as the real one (Bone in components/loading). */
+  .bone {
+    display: inline-block;
+    max-width: 100%;
+    height: 0.62em;
+    vertical-align: middle;
+    border-radius: 2px;
+  }
+  /* Known text in its real lines (TextBone): transparent ink over a bar centred in each line. */
+  .bone-text {
+    --bone-tone: color-mix(in srgb, var(--color-text) 8%, transparent);
+    color: transparent;
+    background-image: linear-gradient(var(--bone-tone), var(--bone-tone));
+    background-repeat: no-repeat;
+    background-position: 0 50%;
+    background-size: 100% 0.62em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton .bone,
+    .skeleton .bone-box,
+    .skeleton .bone-well,
+    .skeleton .bone-text,
+    .bone-wait {
+      animation: bone-breathe 1.8s ease-in-out infinite;
+    }
+  }
+  @media (forced-colors: active) {
+    .bone,
+    .bone-box,
+    .bone-well {
+      forced-color-adjust: none;
+      background-color: GrayText;
+    }
+    .bone-text {
+      forced-color-adjust: none;
+      --bone-tone: GrayText;
+    }
+  }
+  @media print {
+    .nav-progress,
+    .pending-page {
+      display: none;
+    }
+  }
+
+  /* Pictures that load after their page (components/ui/RevealImage.tsx): the frame breathes while
+     the picture is on its way, then the picture fades in over it. */
+  .image-reveal {
+    transition: opacity 500ms var(--ease-out);
+  }
+  .js .image-reveal[data-image='waiting'] {
+    opacity: 0;
+  }
+  .js .image-well:has(> .image-reveal[data-image='waiting'])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--color-text) 4%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .image-well:has(> .image-reveal[data-image='waiting'])::after {
+      animation: bone-breathe 1.8s ease-in-out infinite;
+    }
+  }
+
+  /* When the proof line has drawn a while toward another page, that page's skeleton covers the one
+     being left (components/loading/PendingPage.tsx): on the site under the bars, in the Studio beside
+     the rail and under the shell's bar unless the editor's own bar is involved. It dissolves from
+     wherever its fade-in has got to as the new page lands beneath it, so the page fills in where its
+     skeleton stood. */
+  .pending-page {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    user-select: none;
+    animation: skeleton-in var(--dur-base) var(--ease-out) both;
+  }
+  .pending-page[data-leaving] {
+    pointer-events: none;
+  }
+  .pending-page .skeleton {
+    animation: none;
+  }
+  /* The page lands where its skeleton stood, so what comes into view under one shows at once: the
+     dissolve is its entrance (settleEntrances in components/motion/Reveal.tsx). A sheet that had
+     barely begun to show (data-faint) leaves the page its own entrance. */
+  .js:has(.pending-page:not([data-faint])) [data-reveal] {
+    transition: none;
+  }
+  .pending-page--studio {
+    top: 3.5rem;
+    z-index: 35;
+  }
+  .pending-page--studio.pending-page--bar {
+    top: 0;
+  }
+  @media (min-width: 1024px) {
+    .pending-page--studio {
+      left: 15rem;
+    }
+  }
+
+  /* The italic face serves only the About pull quote, always below the fold, so it is fetched once
+     the page has settled (DeferredItalic); until then the quote borrows the roman face. Scoped to
+     `.js`: without scripts the italic simply loads. */
+  .js:not([data-italic-ready]) .font-display-italic {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+
+  /* Architecture pipeline: stacked by default; a row only once the panel gives every node about
+     8.25rem plus a 1.5rem connector gap. In a row, nodes share equal grid columns and each
+     connector sits centred in the gap after its node, so the last node is no wider than the rest.
+     Container queries can't read a node count, so the component picks the threshold class. */
+  .arch-diagram {
+    container-type: inline-size;
+  }
+  .arch-pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .arch-step {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 24rem;
+  }
+  .arch-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0;
+  }
+  .arch-link > svg {
+    transform: rotate(90deg);
+  }
+  @container (min-width: 37rem) {
+    .arch-pipeline--fit-4 {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+    .arch-pipeline--fit-4 > .arch-step {
+      position: relative;
+      max-width: none;
+    }
+    .arch-pipeline--fit-4 .arch-link {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      width: 1.5rem;
+      padding: 0;
+      transform: translateY(-50%);
+    }
+    .arch-pipeline--fit-4 .arch-link > svg {
+      transform: none;
+    }
+  }
+  @container (min-width: 47rem) {
+    .arch-pipeline--fit-5 {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      column-gap: 1.5rem;
+    }
+    .arch-pipeline--fit-5 > .arch-step {
+      position: relative;
+      max-width: none;
+    }
+    .arch-pipeline--fit-5 .arch-link {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      width: 1.5rem;
+      padding: 0;
+      transform: translateY(-50%);
+    }
+    .arch-pipeline--fit-5 .arch-link > svg {
+      transform: none;
+    }
+  }
+
+  /* Printing or saving as PDF must not depend on having scrolled: show every revealed block. */
+  @media print {
+    .js [data-reveal],
+    .js .rise-in,
+    .js .statement-mask > span {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Studio proof marks (the Studio's signature): a red circle for a blocking problem, Gold Foil
+     edged in Pitch Black for advice. Counts sit inside; shape and text carry the meaning too. */
+  .proof-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 9999px;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .proof-mark--error {
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+  }
+  .proof-mark--warning {
+    border: 1px solid var(--color-night);
+    background-color: var(--color-foil);
+    color: var(--color-night);
+  }
+
+  /* The same marks in the manuscript's left margin, beside the passage they concern. Each is a
+     real button, named by its findings, that opens the margin on the matching entry. */
+  .manuscript .ProseMirror > *,
+  .manuscript .proof-anchor {
+    position: relative;
+  }
+  .manuscript .proof-gutter {
+    position: absolute;
+    left: -1.5rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    /* Centred on the first line of the passage it sits beside. */
+    margin-top: calc(0.5lh - 0.375rem);
+    padding: 0;
+    border-radius: 9999px;
+    font: inherit;
+    cursor: pointer;
+  }
+  /* A 44px hit area around the 12px mark. */
+  .manuscript .proof-gutter::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    transform: translate(-50%, -50%);
+  }
+  .manuscript .proof-gutter:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .manuscript .proof-gutter--error {
+    border: 2px solid var(--color-accent);
+    background-color: transparent;
+  }
+  .manuscript .proof-gutter--warning {
+    border: 1px solid var(--color-night);
+    background-color: var(--color-foil);
+  }
+  /* A flagged link also carries its mark in the line: a red wave, or a Gold Foil underlay. */
+  .manuscript .ProseMirror span[data-proof='error'] {
+    text-decoration: underline wavy var(--color-accent);
+    text-underline-offset: 4px;
+  }
+  .manuscript .ProseMirror span[data-proof='warning'] {
+    box-shadow: inset 0 -0.3em color-mix(in srgb, var(--color-foil) 55%, transparent);
+  }
+  /* An empty paragraph says, in Pencil Grey, what its section is for until the writer starts. */
+  .manuscript .ProseMirror p.is-empty::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--color-text-muted);
+  }
+  /* Choosing a mark lights the passage or field it concerns, then lets it settle. */
+  .proof-flash {
+    background-color: color-mix(in srgb, var(--color-foil) 28%, transparent);
+    transition: background-color 1.2s var(--ease-out);
+  }
+  .proof-flash-settle {
+    background-color: transparent;
+  }
+  @media (forced-colors: active) {
+    .proof-mark--error,
+    .proof-mark--warning,
+    .manuscript .proof-gutter {
+      border: 2px solid CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+@layer utilities {
+  /* Grows a small control's hit area to at least 44×44px without changing how it looks.
+     The control needs a positioning context (relative, absolute or fixed). */
+  .tap-target::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-y, 16px));
+  }
+}
+
+@keyframes home-intro-rule {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes home-intro-lift {
+  from {
+    visibility: visible;
+    transform: translateY(0);
+  }
+  to {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes statement-rise {
+  from {
+    transform: translateY(calc(100% + 0.2em));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes skeleton-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bone-breathe {
+  50% {
+    opacity: 0.45;
   }
 }
 
@@ -237,5 +980,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  /* The progress line follows the scroll position rather than time, so it keeps tracking. */
+  .reading-progress {
+    animation-duration: auto !important;
   }
 }

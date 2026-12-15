@@ -3,6 +3,7 @@
 import { useActionState, useState } from 'react';
 import { FiEye, FiEyeOff, FiLoader } from 'react-icons/fi';
 import { login, type LoginState } from '@/app/admin/login/actions';
+import { buttonRed } from '@/components/ui/pill';
 
 const inputClass =
   'w-full rounded-md border border-border bg-elevated px-3 py-2 text-body text-ink outline-none transition-colors focus:border-accent';
@@ -71,7 +72,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-caption font-mono uppercase tracking-wider text-accent-contrast transition-colors hover:bg-accent-hover disabled:opacity-60"
+        className={`flex w-full items-center justify-center gap-2 rounded-md px-4 py-2.5 text-caption font-mono uppercase tracking-wider transition-colors disabled:opacity-60 ${buttonRed}`}
       >
         {pending && <FiLoader className="h-4 w-4 animate-spin" />}
         {pending ? 'Signing in…' : 'Sign in'}

@@ -1,6 +1,6 @@
 // Asset generator: bespoke editorial "plates" for project + blog covers.
 // Pure vector (no text) so results are crisp and font-independent, matching
-// the site's paper/ink/clay design tokens.
+// the site's paper, ink and red accent.
 import sharp from 'sharp';
 import path from 'path';
 
@@ -14,8 +14,8 @@ const C = {
   body: '#CFCBC2',
   neutral: '#C7C2B8',
   line: '#D8D3CA',
-  accent: '#B4482E',
-  accentSoft: '#EAD3CA',
+  accent: '#DC143C',
+  accentSoft: '#F0D1D7',
   card: '#FFFFFF',
   alt: '#FBFAF7',
   border: '#E4E1D9',

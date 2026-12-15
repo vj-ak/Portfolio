@@ -1,4 +1,6 @@
 import { listSkills } from '@/lib/repositories/skills';
+import { Container } from '@/components/ui/Container';
+import { MarqueeToggle } from '@/components/ui/MarqueeToggle';
 
 export async function SkillsMarquee() {
   const skills = await listSkills();
@@ -8,13 +10,17 @@ export async function SkillsMarquee() {
   const loop = [...skills, ...skills];
 
   return (
-    <section aria-label="Skills and technologies" className="border-y border-border bg-surface/40 py-12">
-      <div className="mb-8 text-center">
+    <section
+      aria-label="Skills and technologies"
+      className="skills-marquee mt-16 border-y border-border bg-surface py-12 lg:mt-20"
+    >
+      <Container className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
           Tools &amp; technologies
         </span>
-      </div>
-      <div className="skills-marquee-viewport relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+        <MarqueeToggle />
+      </Container>
+      <div className="skills-marquee-viewport relative overflow-hidden">
         <ul className="skills-marquee-track flex w-max items-center">
           {loop.map((s, i) => (
             <li

@@ -2,8 +2,8 @@
 
 import { useActionState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { FiLoader } from 'react-icons/fi';
-import { inputClass, btnPrimary } from './ui';
+import { Notice, buttonClass } from '@/components/studio/ui';
+import { inputClass } from './ui';
 
 type State = { error?: string; ok?: boolean } | null;
 type Values = { name: string; category: string };
@@ -30,29 +30,39 @@ export function SkillForm({
   return (
     <form action={formAction} className="flex flex-wrap items-center gap-2">
       {state?.error && (
-        <p className="w-full text-caption text-red-600 dark:text-red-400">{state.error}</p>
+        <div className="w-full">
+          <Notice tone="error">{state.error}</Notice>
+        </div>
       )}
       <input
         name="name"
         defaultValue={v.name}
         placeholder="Skill / technology"
-        className={`${inputClass} flex-1`}
+        aria-label="Skill or technology"
+        className={`${inputClass} min-w-[10rem] flex-1`}
       />
       <input
         name="category"
         defaultValue={v.category}
         placeholder="Category (optional)"
+        aria-label="Category"
         list="skill-categories"
-        className={`${inputClass} flex-1`}
+        className={`${inputClass} min-w-[10rem] flex-1`}
       />
       <datalist id="skill-categories">
         {categories.map((c) => (
           <option key={c} value={c} />
         ))}
       </datalist>
-      <button type="submit" disabled={pending} className={btnPrimary}>
-        {pending && <FiLoader className="h-4 w-4 animate-spin" />}
-        {submitLabel}
+      <button
+        type="submit"
+        aria-disabled={pending || undefined}
+        onClick={(event) => {
+          if (pending) event.preventDefault();
+        }}
+        className={buttonClass(initial ? 'secondary' : 'primary')}
+      >
+        {pending ? 'Saving…' : submitLabel}
       </button>
     </form>
   );

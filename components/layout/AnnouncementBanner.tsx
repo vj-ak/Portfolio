@@ -63,7 +63,7 @@ export function AnnouncementBanner({ announcement }: { announcement: Announcemen
     <div
       role="region"
       aria-label="Site announcement"
-      className={`fixed inset-x-0 top-0 z-[60] flex h-[var(--banner-height)] items-center justify-center gap-3 px-10 text-caption ${variantClass[variant]}`}
+      className={`fixed inset-x-0 top-0 z-50 flex h-[var(--banner-height)] items-center justify-center gap-3 px-10 text-caption ${variantClass[variant]}`}
     >
       <p className="truncate text-center">{message}</p>
       {hasCta &&
@@ -81,7 +81,7 @@ export function AnnouncementBanner({ announcement }: { announcement: Announcemen
           type="button"
           onClick={dismiss}
           aria-label="Dismiss announcement"
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 transition-opacity hover:opacity-70"
+          className="tap-target absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 transition-opacity hover:opacity-70"
         >
           <FiX className="h-4 w-4" />
         </button>

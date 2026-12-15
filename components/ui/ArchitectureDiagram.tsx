@@ -16,18 +16,22 @@ export function ArchitectureDiagram({
   diagram: Diagram;
   className?: string;
 }) {
+  const nodes = diagram.pipeline.length;
+  // The flow runs as a row only at the panel width that fits this many nodes (globals.css);
+  // longer pipelines always stack.
+  const fit = nodes <= 4 ? 'arch-pipeline--fit-4' : nodes === 5 ? 'arch-pipeline--fit-5' : '';
   return (
     // Described in full by the preceding summary paragraph; decorative here.
     <div
       aria-hidden="true"
-      className={cn('rounded-lg border border-border bg-surface/50 p-6 sm:p-8', className)}
+      className={cn('arch-diagram rounded-lg border border-border bg-surface p-6 sm:p-8', className)}
     >
-      <ol className="flex flex-col gap-3 md:flex-row md:items-stretch md:gap-0">
+      <ol className={cn('arch-pipeline', fit)}>
         {diagram.pipeline.map((node, i) => {
           const isAi = node.kind === 'ai';
           return (
-            <li key={i} className="flex flex-col md:flex-1 md:flex-row md:items-stretch">
-              <div className="flex flex-1 flex-col gap-1.5 rounded-md border border-border bg-bg px-4 py-4">
+            <li key={i} className="arch-step">
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5 rounded-md border border-border bg-bg px-4 py-4">
                 {node.kind && (
                   <span
                     className={cn(
@@ -38,14 +42,14 @@ export function ArchitectureDiagram({
                     {kindLabel[node.kind]}
                   </span>
                 )}
-                <span className="text-body font-medium leading-snug text-ink">{node.label}</span>
+                <span className="text-body font-medium leading-snug text-ink [text-wrap:balance]">{node.label}</span>
                 {node.sub && (
                   <span className="font-mono text-caption text-ink-secondary">{node.sub}</span>
                 )}
               </div>
               {i < diagram.pipeline.length - 1 && (
-                <span className="flex items-center justify-center py-1 text-ink-muted md:px-2">
-                  <FiChevronRight className="h-4 w-4 rotate-90 md:rotate-0" />
+                <span className="arch-link text-ink-muted">
+                  <FiChevronRight className="h-4 w-4" />
                 </span>
               )}
             </li>
@@ -62,11 +66,11 @@ export function ArchitectureDiagram({
             {diagram.stores.map((store, i) => (
               <li
                 key={i}
-                className="flex flex-col gap-0.5 rounded-md border border-border bg-bg px-3 py-2"
+                className="flex min-w-0 max-w-full flex-col gap-0.5 rounded-md border border-border bg-bg px-3 py-2"
               >
-                <span className="text-caption text-ink">{store.label}</span>
+                <span className="text-caption text-ink [overflow-wrap:anywhere]">{store.label}</span>
                 {store.sub && (
-                  <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
+                  <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted [overflow-wrap:anywhere]">
                     {store.sub}
                   </span>
                 )}

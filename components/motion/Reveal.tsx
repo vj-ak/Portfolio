@@ -1,9 +1,6 @@
 'use client';
 
-import { m } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 type RevealProps = {
   children: ReactNode;
@@ -15,8 +12,10 @@ type RevealProps = {
 
 /**
  * Scroll reveal built on IntersectionObserver so it never depends on a lazy
- * motion feature bundle. Content stays in the DOM (SEO-safe); reduced-motion
- * users see it appear instantly.
+ * motion feature bundle. Content stays in the DOM (SEO-safe) and is only hidden
+ * once scripts run (`.js [data-reveal]` in globals.css), so it reads without
+ * JavaScript; reduced-motion users see it appear instantly. Content on the first
+ * screen should use `.rise-in` instead, which plays on load.
  */
 export function Reveal({ children, className, delay = 0, y = 16, once = true }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -52,47 +51,39 @@ export function Reveal({ children, className, delay = 0, y = 16, once = true }: 
   return (
     <div
       ref={ref}
+      data-reveal={shown ? 'shown' : 'hidden'}
       className={className}
-      style={{
-        opacity: shown ? 1 : 0,
-        transform: shown ? 'translateY(0)' : `translateY(${y}px)`,
-        transition: `opacity 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s, transform 0.6s cubic-bezier(0.22,1,0.36,1) ${delay}s`,
-        willChange: 'opacity, transform',
-      }}
+      style={{ '--reveal-delay': `${delay}s`, '--reveal-y': `${y}px` } as CSSProperties}
     >
       {children}
     </div>
   );
 }
 
-/** Line-by-line mask reveal used for editorial headlines. */
-export function MaskLines({
-  lines,
-  className,
-  lineClassName,
-  delayStep = 0.08,
-  startDelay = 0.05,
-}: {
-  lines: string[];
-  className?: string;
-  lineClassName?: string;
-  delayStep?: number;
-  startDelay?: number;
-}) {
+const ENTRANCES = new Set(['rise-in', 'statement-rise']);
+
+/**
+ * A page that lands under its skeleton (components/loading) is already where the skeleton stood,
+ * so its first-screen entrances end at once rather than arriving a second time. Scroll reveals
+ * do the same in CSS while a skeleton is on screen (`.js:has(.pending-page)` in globals.css).
+ */
+export function settleEntrances() {
+  document.getAnimations().forEach((animation) => {
+    if (animation instanceof CSSAnimation && ENTRANCES.has(animation.animationName)) animation.finish();
+  });
+}
+
+/**
+ * Hero statement: the authored lines flow as one balanced block that rises from behind
+ * a mask. The motion is CSS (`.statement-mask` in globals.css), so the text paints
+ * without waiting for hydration and stays visible when scripts are off.
+ */
+export function MaskStatement({ lines, className }: { lines: string[]; className?: string }) {
+  // A dash never starts a line: bind it to the word before with a no-break space.
+  const text = lines.join(' ').replace(/ ([—–])/g, '\u00a0$1');
   return (
-    <span className={className}>
-      {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden">
-          <m.span
-            className={'block ' + (lineClassName ?? '')}
-            initial={{ y: '110%' }}
-            animate={{ y: '0%' }}
-            transition={{ duration: 0.7, ease: EASE, delay: startDelay + i * delayStep }}
-          >
-            {line}
-          </m.span>
-        </span>
-      ))}
+    <span className={className ? `statement-mask ${className}` : 'statement-mask'}>
+      <span className="block">{text}</span>
     </span>
   );
 }

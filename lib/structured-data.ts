@@ -37,6 +37,13 @@ export function websiteSchema(site: SiteSettings) {
   };
 }
 
+// BCP 47 tags as the Studio stores them ("en", "ta", "pt-BR").
+const LANGUAGE_TAG = /^[a-z]{2,3}(?:-[A-Z]{2})?$/;
+
+/**
+ * Optional fields are added only when they carry a value, and only as the scalars schema.org
+ * expects; no stored object is passed through.
+ */
 export function articleSchema(site: SiteSettings, post: Post) {
   return {
     '@context': 'https://schema.org',
@@ -45,9 +52,13 @@ export function articleSchema(site: SiteSettings, post: Post) {
     description: post.excerpt,
     datePublished: post.isoDate,
     dateModified: post.updatedIso ?? post.isoDate,
-    image: post.image.startsWith('http') ? post.image : `${site.url}${post.image}`,
+    ...(post.image
+      ? { image: post.image.startsWith('http') ? post.image : `${site.url}${post.image}` }
+      : {}),
     url: `${site.url}/writing/${post.slug}`,
-    keywords: post.tags.join(', '),
+    ...(post.tags.length > 0 ? { keywords: post.tags.join(', ') } : {}),
+    ...(Number.isInteger(post.wordCount) && (post.wordCount ?? 0) > 0 ? { wordCount: post.wordCount } : {}),
+    ...(post.language && LANGUAGE_TAG.test(post.language) ? { inLanguage: post.language } : {}),
     author: { '@type': 'Person', name: site.name, url: site.url },
     publisher: { '@type': 'Person', name: site.name, url: site.url },
     mainEntityOfPage: `${site.url}/writing/${post.slug}`,

@@ -1,5 +1,15 @@
 import type { Config } from 'tailwindcss';
 
+// Theme colours are CSS variables (they switch with the theme), so Tailwind can't split them
+// into channels. An opacity modifier (`bg-accent/10`) mixes the variable with transparent instead;
+// plain utilities stay a bare `var()`.
+const themeColor =
+  (variable: string) =>
+  ({ opacityValue }: { opacityValue?: string }) =>
+    opacityValue === undefined || opacityValue.startsWith('var(')
+      ? `var(${variable})`
+      : `color-mix(in srgb, var(${variable}) calc(${opacityValue} * 100%), transparent)`;
+
 const config: Config = {
   darkMode: 'class',
   content: [
@@ -11,48 +21,52 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: 'var(--color-bg)',
-        surface: 'var(--color-surface)',
-        elevated: 'var(--color-elevated)',
-        border: 'var(--color-border)',
+        bg: themeColor('--color-bg'),
+        surface: themeColor('--color-surface'),
+        elevated: themeColor('--color-elevated'),
+        border: themeColor('--color-border'),
         ink: {
-          DEFAULT: 'var(--color-text)',
-          secondary: 'var(--color-text-secondary)',
-          muted: 'var(--color-text-muted)',
+          DEFAULT: themeColor('--color-text'),
+          secondary: themeColor('--color-text-secondary'),
+          muted: themeColor('--color-text-muted'),
         },
         accent: {
-          DEFAULT: 'var(--color-accent)',
-          hover: 'var(--color-accent-hover)',
-          contrast: 'var(--color-accent-contrast)',
+          DEFAULT: themeColor('--color-accent'),
+          hover: themeColor('--color-accent-hover'),
+          contrast: themeColor('--color-accent-contrast'),
         },
-      },
+        foil: {
+          DEFAULT: themeColor('--color-foil'),
+          contrast: themeColor('--color-night'),
+        },
+      } as unknown as Record<string, string>,
       fontFamily: {
         display: ['var(--font-fraunces)', 'Georgia', 'serif'],
+        'display-italic': ['var(--font-fraunces-italic)', 'Georgia', 'serif'],
         sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        // Fluid editorial scale
-        display: ['clamp(2.75rem, 1.6rem + 5.6vw, 5.5rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
-        h1: ['clamp(2rem, 1.3rem + 3.4vw, 3.5rem)', { lineHeight: '1.06', letterSpacing: '-0.015em' }],
-        h2: ['clamp(1.5rem, 1.15rem + 1.75vw, 2.25rem)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
+        // Fluid editorial scale. Register new keys in lib/utils.ts too, or cn() drops them.
+        display: ['clamp(2rem, 1.65rem + 2.4vw, 3.75rem)', { lineHeight: '1.04', letterSpacing: '-0.01em' }],
+        h1: ['clamp(2rem, 1.4rem + 2.6vw, 3.25rem)', { lineHeight: '1.08', letterSpacing: '-0.015em' }],
+        h2: ['clamp(1.5rem, 1.15rem + 1.75vw, 2.25rem)', { lineHeight: '1.12', letterSpacing: '-0.01em' }],
+        title: ['clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem)', { lineHeight: '1.16', letterSpacing: '-0.005em' }],
         h3: ['clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem)', { lineHeight: '1.2' }],
-        lead: ['clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)', { lineHeight: '1.6' }],
+        stat: ['clamp(1.75rem, 1.2rem + 2vw, 2.75rem)', { lineHeight: '1' }],
+        lead: ['clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)', { lineHeight: '1.55' }],
         body: ['1.0625rem', { lineHeight: '1.65' }],
         caption: ['0.8125rem', { lineHeight: '1.5', letterSpacing: '0.02em' }],
-        eyebrow: ['0.75rem', { lineHeight: '1', letterSpacing: '0.08em' }],
+        eyebrow: ['0.75rem', { lineHeight: '1.4', letterSpacing: '0.05em' }],
       },
       spacing: {
-        '18': '4.5rem',
-        '22': '5.5rem',
         '30': '7.5rem',
-        '38': '9.5rem',
-        '45': '11.25rem',
       },
       maxWidth: {
-        measure: '68ch',
+        // em-based so every text size lands near 70 characters a line (Geist's 1ch is ~0.66em).
+        measure: '34em',
         content: '75rem',
-        prose: '42rem',
+        prose: '35rem',
       },
       borderRadius: {
         sm: '4px',
@@ -69,20 +83,6 @@ const config: Config = {
       },
       screens: {
         '3xl': '1920px',
-      },
-      keyframes: {
-        'reveal-up': {
-          from: { opacity: '0', transform: 'translateY(16px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
-        },
-      },
-      animation: {
-        'reveal-up': 'reveal-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
-        marquee: 'marquee 40s linear infinite',
       },
     },
   },

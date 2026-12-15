@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { FiAlertTriangle, FiX } from 'react-icons/fi';
+import { buttonRed } from '@/components/ui/pill';
 
 type ConfirmOptions = {
   title: string;
@@ -114,8 +115,8 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           >
             <div className="flex items-start gap-3">
               {dialog.danger && (
-                <span className="mt-0.5 shrink-0 text-red-600 dark:text-red-400">
-                  <FiAlertTriangle className="h-5 w-5" />
+                <span className="mt-0.5 shrink-0 text-accent">
+                  <FiAlertTriangle aria-hidden className="h-5 w-5" />
                 </span>
               )}
               <div className="min-w-0 flex-1">
@@ -146,7 +147,8 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   }
                 }}
                 placeholder={dialog.placeholder}
-                className="mt-4 w-full rounded-md border border-border bg-elevated px-3 py-2 text-body text-ink outline-none transition-colors focus:border-accent"
+                aria-label={dialog.title}
+                className="mt-4 w-full rounded-md border border-border bg-elevated px-3 py-2 text-body text-ink transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
               />
             )}
 
@@ -162,11 +164,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={accept}
                 autoFocus={dialog.kind === 'confirm'}
-                className={`rounded-md px-4 py-2 text-caption font-mono uppercase tracking-wider text-accent-contrast transition-colors ${
-                  dialog.danger
-                    ? 'bg-red-600 hover:bg-red-700'
-                    : 'bg-accent hover:bg-accent-hover'
-                }`}
+                className={`rounded-md px-4 py-2 text-caption font-mono uppercase tracking-wider transition-colors ${buttonRed}`}
               >
                 {dialog.confirmLabel ?? (dialog.kind === 'prompt' ? 'Save' : 'Confirm')}
               </button>

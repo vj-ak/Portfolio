@@ -1,45 +1,80 @@
-import { FiTrash2 } from 'react-icons/fi';
+import { FiPlus } from 'react-icons/fi';
 import { countPostsPerCategory, listCategories } from '@/lib/repositories/categories';
-import { CategoryCreateForm } from '@/components/admin/CategoryCreateForm';
-import { createCategoryAction, deleteCategoryAction } from './actions';
+import { CategoryForm, CategoryLedger, type CategoryRowData } from '@/components/admin/CategoryManager';
+import { Notice, PageHeader, Section, buttonClass } from '@/components/studio/ui';
+import { createCategoryAction, deleteCategoryAction, updateCategoryAction } from './actions';
+import { categoryTree } from './tree';
+
+export const metadata = { title: 'Categories' };
 
 export const dynamic = 'force-dynamic';
 
-export default async function CategoriesPage() {
-  const [cats, counts] = await Promise.all([listCategories(), countPostsPerCategory()]);
+type Params = Record<string, string | string[] | undefined>;
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
+
+function count(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+export default async function CategoriesPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const [params, categories, counts] = await Promise.all([searchParams, listCategories(), countPostsPerCategory()]);
+
+  const rows: CategoryRowData[] = categoryTree(categories).map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: c.slug,
+    description: c.description,
+    parentId: c.parentId,
+    parentName: c.parentName,
+    sortOrder: c.sortOrder,
+    isActive: c.isActive,
+    depth: c.depth,
+    articles: counts[c.id] ?? 0,
+    children: c.childCount,
+  }));
+
+  const inactive = rows.filter((r) => !r.isActive).length;
+  const filed = rows.reduce((n, r) => n + r.articles, 0);
+  const notice = first(params.notice);
 
   return (
-    <div className="max-w-2xl space-y-8">
-      <div>
-        <h1 className="font-display text-h2 text-ink">Categories</h1>
-        <p className="mt-1 text-body text-ink-secondary">Organize posts into sections.</p>
-      </div>
+    <div className="space-y-8">
+      <PageHeader
+        title="Categories"
+        description={
+          rows.length
+            ? `${count(rows.length, 'category', 'categories')}${inactive ? `, ${inactive} inactive` : ''} · ${count(filed, 'article')} filed`
+            : 'Sort articles into sections, and nest sections where it helps.'
+        }
+        actions={
+          rows.length > 0 && (
+            <a href="#new-category" className={buttonClass('secondary', 'sm', 'lg:hidden')}>
+              <FiPlus aria-hidden className="h-4 w-4" />
+              New category
+            </a>
+          )
+        }
+      />
 
-      <CategoryCreateForm action={createCategoryAction} />
+      {notice && (
+        <Notice tone={first(params.tone) === 'error' ? 'error' : 'ok'} dismissHref="/admin/categories">
+          {notice}
+        </Notice>
+      )}
 
-      <div className="divide-y divide-border rounded-lg border border-border bg-surface">
-        {cats.length === 0 && (
-          <p className="px-5 py-6 text-body text-ink-secondary">No categories yet.</p>
-        )}
-        {cats.map((c) => (
-          <div key={c.id} className="flex items-center justify-between gap-4 px-5 py-4">
-            <div className="min-w-0">
-              <div className="truncate text-body text-ink">{c.name}</div>
-              <div className="mt-0.5 text-caption text-ink-muted">
-                /{c.slug} · {counts[c.id] ?? 0} {(counts[c.id] ?? 0) === 1 ? 'post' : 'posts'}
-              </div>
+      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
+        <div className="min-w-0">
+          <CategoryLedger rows={rows} update={updateCategoryAction} remove={deleteCategoryAction} />
+        </div>
+
+        <div id="new-category" className="scroll-mt-20 lg:sticky lg:top-20">
+          <Section id="new-category" title="New category">
+            <div className="pt-4">
+              <CategoryForm mode="create" rows={rows} action={createCategoryAction} />
             </div>
-            <form action={deleteCategoryAction.bind(null, c.id)}>
-              <button
-                type="submit"
-                aria-label={`Delete ${c.name}`}
-                className="rounded border border-border p-1.5 text-red-600 transition-colors hover:bg-red-500/10 dark:text-red-400"
-              >
-                <FiTrash2 className="h-4 w-4" />
-              </button>
-            </form>
-          </div>
-        ))}
+          </Section>
+        </div>
       </div>
     </div>
   );

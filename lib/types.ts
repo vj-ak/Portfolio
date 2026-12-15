@@ -61,6 +61,18 @@ export type CapabilityGroup = {
 export type Credential = { title: string; issuer: string; badge?: string };
 export type Award = { title: string; org: string; year: string; detail: string };
 
+export type PostSeo = {
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  canonicalUrl: string;
+  noIndex: boolean;
+  noFollow: boolean;
+  twitterCard: 'summary_large_image' | 'summary';
+};
+
 export type Post = {
   id: number;
   slug: string;
@@ -74,4 +86,14 @@ export type Post = {
   pinned: boolean;
   updatedDate?: string;
   updatedIso?: string;
+  subtitle?: string;
+  readingTime?: number;
+  wordCount?: number;
+  contentType?: string;
+  difficulty?: 'beginner' | 'intermediate' | 'advanced' | null;
+  language?: string;
+  references?: { title: string; url: string; description: string }[];
+  seriesId?: number | null;
+  seriesPosition?: number | null;
+  seo?: PostSeo;
 };

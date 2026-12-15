@@ -283,8 +283,8 @@ export const work: WorkItem[] = [
     year: '2026',
     role: 'Design & Engineering',
     category: 'Personal',
-    summary: 'An editorial, statically-exported portfolio built for speed and clarity.',
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    summary: 'An editorial portfolio with its own small CMS, built for speed and clarity.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'SQLite', 'Drizzle ORM', 'Framer Motion'],
     featured: false,
     image: '/images/projects/portfolio-monograph.webp',
     imageAlt: 'Editorial monograph-style portfolio homepage',
@@ -296,24 +296,24 @@ export const work: WorkItem[] = [
       'A previous version leaned on trends — gradients, glass, and motion — that said little about the work.',
     challenge: 'Design something calm and editorial that loads instantly and reads like a monograph.',
     approach: [
-      'Rebuilt on Next.js with a static export for near-instant loads.',
+      'Rebuilt on Next.js with a small SQLite-backed CMS, so projects and posts are edited in the browser and go live on save.',
       'Set a typographic system and a restrained, warm palette with light and dark modes.',
       'Kept motion purposeful and fully respectful of reduced-motion preferences.',
     ],
     architecture: {
       summary:
-        'Next.js App Router with static export, a token-driven Tailwind system, and Framer Motion loaded lazily.',
+        "Next.js App Router on a standalone Node server, rendering each page from SQLite through Drizzle, with a token-driven Tailwind system and Framer Motion's animation code loaded on demand.",
       diagram: {
         pipeline: [
-          { kind: 'client', label: 'Next.js App Router', sub: 'Static export' },
-          { kind: 'service', label: 'Design tokens', sub: 'Tailwind system' },
-          { kind: 'data', label: 'Content modules', sub: 'Typed data' },
+          { kind: 'client', label: 'Next.js App Router', sub: 'Rendered per request' },
+          { kind: 'service', label: 'Admin CMS', sub: 'Projects, posts, media' },
+          { kind: 'data', label: 'SQLite', sub: 'Drizzle ORM' },
         ],
-        stores: [{ label: 'Framer Motion', sub: 'Lazy-loaded' }],
+        stores: [{ label: 'Media library', sub: 'Uploaded images' }],
       },
     },
     impact: [
-      { value: 'Static HTML', label: 'Fast, crawlable, resilient' },
+      { value: 'Live on save', label: 'Edits publish without a rebuild' },
       { value: 'Light & dark', label: 'Accessible in both themes' },
     ],
     lessons: ['Restraint reads as confidence.'],

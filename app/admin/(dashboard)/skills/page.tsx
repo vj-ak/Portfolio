@@ -1,13 +1,17 @@
-import { FiChevronDown, FiChevronUp, FiTrash2 } from 'react-icons/fi';
+import { FiChevronDown, FiChevronUp, FiPlus, FiTrash2 } from 'react-icons/fi';
 import { listSkills } from '@/lib/repositories/skills';
 import { SkillForm } from '@/components/admin/SkillForm';
-import { iconBtn, iconBtnDanger, labelClass } from '@/components/admin/ui';
+import { EmptyState, PageHeader } from '@/components/studio/ui';
+import { iconBtn, iconBtnDanger } from '@/components/admin/ui';
+import { ConfirmSubmit } from '@/components/studio/ConfirmSubmit';
 import {
   createSkillAction,
   deleteSkillAction,
   moveSkillAction,
   updateSkillAction,
 } from './actions';
+
+export const metadata = { title: 'Skills' };
 
 export const dynamic = 'force-dynamic';
 
@@ -17,30 +21,28 @@ export default async function SkillsPage() {
 
   return (
     <div className="max-w-3xl space-y-8">
-      <div>
-        <h1 className="font-display text-h2 text-ink">Skills</h1>
-        <p className="mt-1 text-body text-ink-secondary">
-          The scrolling tech marquee on the home page. {items.length}{' '}
-          {items.length === 1 ? 'item' : 'items'}.
-        </p>
-      </div>
+      <PageHeader
+        title="Skills"
+        description={`The scrolling tech marquee on the home page. ${items.length} ${items.length === 1 ? 'item' : 'items'}.`}
+      />
 
-      <details className="rounded-lg border border-border bg-surface p-5">
-        <summary className={`cursor-pointer ${labelClass}`}>Add a skill</summary>
+      <details className="group border-y border-border py-4">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+          <FiPlus aria-hidden className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" />
+          Add a skill
+        </summary>
         <div className="mt-4">
           <SkillForm action={createSkillAction} submitLabel="Add skill" categories={categories} />
         </div>
       </details>
 
       {items.length === 0 ? (
-        <p className="rounded-lg border border-border bg-surface px-5 py-8 text-body text-ink-secondary">
-          No skills yet. Add your first above.
-        </p>
+        <EmptyState title="No skills yet">Open Add a skill to start the marquee.</EmptyState>
       ) : (
-        <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
+        <ul className="border-t border-border">
           {items.map((it, i) => (
-            <li key={it.id} className="flex items-center gap-2 px-4 py-3">
-              <div className="flex-1">
+            <li key={it.id} className="flex items-center gap-2 border-b border-border py-3">
+              <div className="min-w-0 flex-1">
                 <SkillForm
                   action={updateSkillAction.bind(null, it.id)}
                   submitLabel="Save"
@@ -50,8 +52,8 @@ export default async function SkillsPage() {
               </div>
               <div className="flex items-center gap-1">
                 <form action={moveSkillAction.bind(null, it.id, -1)}>
-                  <button type="submit" disabled={i === 0} className={iconBtn} aria-label="Move up">
-                    <FiChevronUp className="h-4 w-4" />
+                  <button type="submit" disabled={i === 0} className={iconBtn} aria-label={`Move ${it.name} up`}>
+                    <FiChevronUp aria-hidden className="h-4 w-4" />
                   </button>
                 </form>
                 <form action={moveSkillAction.bind(null, it.id, 1)}>
@@ -59,15 +61,22 @@ export default async function SkillsPage() {
                     type="submit"
                     disabled={i === items.length - 1}
                     className={iconBtn}
-                    aria-label="Move down"
+                    aria-label={`Move ${it.name} down`}
                   >
-                    <FiChevronDown className="h-4 w-4" />
+                    <FiChevronDown aria-hidden className="h-4 w-4" />
                   </button>
                 </form>
                 <form action={deleteSkillAction.bind(null, it.id)}>
-                  <button type="submit" className={iconBtnDanger} aria-label="Delete">
-                    <FiTrash2 className="h-4 w-4" />
-                  </button>
+                  <ConfirmSubmit
+                    title={`Delete “${it.name}”?`}
+                    message="The skill leaves the site. This can’t be undone."
+                    confirmLabel="Delete"
+                    danger
+                    className={iconBtnDanger}
+                    aria-label={`Delete ${it.name}`}
+                  >
+                    <FiTrash2 aria-hidden className="h-4 w-4" />
+                  </ConfirmSubmit>
                 </form>
               </div>
             </li>

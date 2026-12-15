@@ -1,9 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FiArrowLeft } from 'react-icons/fi';
+import { FiArrowLeft, FiTrash2 } from 'react-icons/fi';
 import { getProjectById } from '@/lib/repositories/projects';
 import { ProjectForm } from '@/components/admin/ProjectForm';
+import { PageHeader, buttonClass, navLinkClass } from '@/components/studio/ui';
+import { ConfirmSubmit } from '@/components/studio/ConfirmSubmit';
 import { deleteProjectAction, updateProjectAction } from '../actions';
+
+export const metadata = { title: 'Edit project' };
 
 export const dynamic = 'force-dynamic';
 
@@ -15,26 +19,30 @@ export default async function EditProjectPage({ params }: { params: Promise<{ id
 
   return (
     <div className="max-w-3xl space-y-8">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <Link
-            href="/admin/projects"
-            className="inline-flex items-center gap-2 text-caption font-mono uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
-          >
-            <FiArrowLeft className="h-4 w-4" />
-            Projects
-          </Link>
-          <h1 className="mt-4 font-display text-h2 text-ink">Edit project</h1>
-        </div>
-        <form action={deleteProjectAction.bind(null, p.id)}>
-          <button
-            type="submit"
-            className="text-caption text-red-600 transition-colors hover:underline dark:text-red-400"
-          >
-            Delete
-          </button>
-        </form>
-      </div>
+      <PageHeader
+        title="Edit project"
+        description={p.title}
+        actions={
+          <>
+            <Link href="/admin/projects" className={navLinkClass}>
+              <FiArrowLeft aria-hidden className="h-4 w-4" />
+              All projects
+            </Link>
+            <form action={deleteProjectAction.bind(null, p.id)}>
+              <ConfirmSubmit
+                title={`Delete “${p.title}”?`}
+                message="The project and its case study leave the site. This can’t be undone."
+                confirmLabel="Delete"
+                danger
+                className={buttonClass('danger', 'sm')}
+              >
+                <FiTrash2 aria-hidden className="h-4 w-4" />
+                Delete
+              </ConfirmSubmit>
+            </form>
+          </>
+        }
+      />
       <ProjectForm
         action={updateProjectAction.bind(null, p.id)}
         submitLabel="Save changes"

@@ -1,45 +1,44 @@
 import { listCapabilities } from '@/lib/repositories/capabilities';
 import { Container } from '@/components/ui/Container';
+import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { Reveal } from '@/components/motion/Reveal';
 
 export async function Capabilities() {
   const capabilities = await listCapabilities();
+  if (capabilities.length === 0) return null;
   return (
-    <section id="capabilities" className="scroll-mt-24 py-24 lg:py-32">
+    <Section id="capabilities" rhythm="continue">
       <Container>
         <SectionHeader
-          num="04"
           title="How I work"
           intro="Not a tool checklist — the areas I reach for, and what I use them to do."
         />
 
-        <div className="mt-16 grid gap-x-16 gap-y-12 md:grid-cols-2">
+        <div className="mt-16">
           {capabilities.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.05}>
-              <div className="border-t border-border pt-6">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-caption text-accent">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-display text-h3 text-ink">{group.title}</h3>
+              <div className="grid gap-x-4 gap-y-3 border-t border-border py-6 md:grid-cols-12 lg:gap-x-8">
+                <h3 className="font-display text-h3 text-ink md:col-span-3">{group.title}</h3>
+                <div className="min-w-0 md:col-span-9">
+                  <p className="max-w-measure text-body text-ink-secondary">{group.blurb}</p>
+                  <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="min-w-0 font-mono text-caption text-ink-muted [overflow-wrap:anywhere]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="mt-3 max-w-measure text-body text-ink-secondary">{group.blurb}</p>
-                <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="font-mono text-caption text-ink-muted transition-colors hover:text-ink"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </Reveal>
           ))}
+          <div className="border-t border-border" />
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

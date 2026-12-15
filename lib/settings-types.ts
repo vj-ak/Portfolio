@@ -1,3 +1,22 @@
+import type { ContentType } from '@/lib/studio/enums';
+
+/** Blog Studio defaults and publishing policy (SRS 21), stored under the `blog` settings key. */
+export type BlogSettings = {
+  /** Words per minute used for estimated reading time. */
+  readingSpeed: number;
+  defaultContentType: ContentType;
+  defaultCategoryId: number | null;
+  /** Publishing policy: a missing cover or excerpt blocks publication when true. */
+  requireCover: boolean;
+  requireExcerpt: boolean;
+  /** Pause before the editor autosaves, in milliseconds. */
+  autosaveDelayMs: number;
+  /** Revisions kept per article; older ones are pruned. */
+  revisionLimit: number;
+  /** Articles per page in the Studio's article list. */
+  pageSize: number;
+};
+
 export type SiteSettings = {
   name: string;
   shortName: string;

@@ -1,15 +1,12 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { useActionState, useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { FiLoader } from 'react-icons/fi';
+import { FiCheckCircle } from 'react-icons/fi';
 import type { SiteSettings } from '@/lib/settings-types';
+import { Notice, buttonClass, inputClass, labelText, selectClass } from '@/components/studio/ui';
 
 type SettingsActionState = { error?: string; ok?: boolean } | null;
-
-const inputClass =
-  'w-full rounded-md border border-border bg-elevated px-3 py-2 text-body text-ink outline-none transition-colors focus:border-accent';
-const labelClass = 'text-caption font-mono uppercase tracking-wider text-ink-muted';
 
 type Props = {
   action: (state: SettingsActionState, formData: FormData) => Promise<SettingsActionState>;
@@ -25,13 +22,8 @@ export function SettingsForm({ action, initial }: Props) {
   }, [state, router]);
 
   return (
-    <form action={formAction} className="max-w-2xl space-y-6">
-      {state?.error && (
-        <p role="alert" className="text-caption text-red-600 dark:text-red-400">
-          {state.error}
-        </p>
-      )}
-      {state?.ok && <p className="text-caption text-green-700 dark:text-green-400">Saved.</p>}
+    <form action={formAction} className="space-y-10">
+      {state?.error && <Notice tone="error">{state.error}</Notice>}
 
       <Section title="Identity">
         <Field label="Name" name="name" defaultValue={initial.name} />
@@ -78,12 +70,12 @@ export function SettingsForm({ action, initial }: Props) {
       </Section>
 
       <Section title="Announcement banner">
-        <label className="flex items-center gap-2.5 text-caption text-ink">
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
           <input
             type="checkbox"
             name="annEnabled"
             defaultChecked={initial.announcement.enabled}
-            className="h-4 w-4 rounded border-border accent-[var(--color-accent)]"
+            className="h-4 w-4 shrink-0 cursor-pointer rounded-sm"
           />
           Show the announcement banner
         </label>
@@ -92,34 +84,29 @@ export function SettingsForm({ action, initial }: Props) {
           <Field label="Link label (optional)" name="annLinkLabel" defaultValue={initial.announcement.linkLabel} />
           <Field label="Link URL (optional)" name="annLinkHref" defaultValue={initial.announcement.linkHref} />
         </div>
-        <div>
-          <label htmlFor="annVariant" className={labelClass}>
+        <div className="space-y-1.5">
+          <label htmlFor="annVariant" className={labelText}>
             Style
           </label>
-          <select
-            id="annVariant"
-            name="annVariant"
-            defaultValue={initial.announcement.variant}
-            className={`mt-1.5 ${inputClass}`}
-          >
+          <select id="annVariant" name="annVariant" defaultValue={initial.announcement.variant} className={selectClass}>
             <option value="accent">Accent</option>
             <option value="info">Info (blue)</option>
             <option value="success">Success (green)</option>
             <option value="warning">Warning (amber)</option>
           </select>
         </div>
-        <label className="flex items-center gap-2.5 text-caption text-ink">
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
           <input
             type="checkbox"
             name="annDismissible"
             defaultChecked={initial.announcement.dismissible}
-            className="h-4 w-4 rounded border-border accent-[var(--color-accent)]"
+            className="h-4 w-4 shrink-0 cursor-pointer rounded-sm"
           />
           Let visitors dismiss it
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="annStartsAt" className={labelClass}>
+          <div className="space-y-1.5">
+            <label htmlFor="annStartsAt" className={labelText}>
               Show from (optional)
             </label>
             <input
@@ -127,11 +114,11 @@ export function SettingsForm({ action, initial }: Props) {
               name="annStartsAt"
               type="datetime-local"
               defaultValue={initial.announcement.startsAt}
-              className={`mt-1.5 ${inputClass}`}
+              className={inputClass}
             />
           </div>
-          <div>
-            <label htmlFor="annEndsAt" className={labelClass}>
+          <div className="space-y-1.5">
+            <label htmlFor="annEndsAt" className={labelText}>
               Show until (optional)
             </label>
             <input
@@ -139,30 +126,40 @@ export function SettingsForm({ action, initial }: Props) {
               name="annEndsAt"
               type="datetime-local"
               defaultValue={initial.announcement.endsAt}
-              className={`mt-1.5 ${inputClass}`}
+              className={inputClass}
             />
           </div>
         </div>
       </Section>
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-caption font-mono uppercase tracking-wider text-accent-contrast transition-colors hover:bg-accent-hover disabled:opacity-60"
-      >
-        {pending && <FiLoader className="h-4 w-4 animate-spin" />}
-        Save settings
-      </button>
+      <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+        <button
+          type="submit"
+          aria-disabled={pending || undefined}
+          onClick={(event) => {
+            if (pending) event.preventDefault();
+          }}
+          className={buttonClass('primary')}
+        >
+          {pending ? 'Saving…' : 'Save settings'}
+        </button>
+        <p role="status" className="inline-flex items-center gap-1.5 text-sm text-ink-secondary">
+          {state?.ok && !pending && (
+            <>
+              <FiCheckCircle aria-hidden className="h-4 w-4 shrink-0" />
+              Saved.
+            </>
+          )}
+        </p>
+      </div>
     </form>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="space-y-4 rounded-lg border border-border bg-surface p-5">
-      <legend className="px-1 text-caption font-mono uppercase tracking-wider text-ink-muted">
-        {title}
-      </legend>
+    <fieldset className="space-y-4">
+      <legend className="w-full border-b border-border pb-2 text-sm font-semibold text-ink">{title}</legend>
       {children}
     </fieldset>
   );
@@ -182,20 +179,14 @@ function Field({
   rows?: number;
 }) {
   return (
-    <div>
-      <label htmlFor={name} className={labelClass}>
+    <div className="space-y-1.5">
+      <label htmlFor={name} className={labelText}>
         {label}
       </label>
       {textarea ? (
-        <textarea
-          id={name}
-          name={name}
-          defaultValue={defaultValue}
-          rows={rows ?? 3}
-          className={`mt-1.5 ${inputClass}`}
-        />
+        <textarea id={name} name={name} defaultValue={defaultValue} rows={rows ?? 3} className={inputClass} />
       ) : (
-        <input id={name} name={name} defaultValue={defaultValue} className={`mt-1.5 ${inputClass}`} />
+        <input id={name} name={name} defaultValue={defaultValue} className={inputClass} />
       )}
     </div>
   );

@@ -10,7 +10,7 @@ const c = {
   paper: '#F6F5F1',
   ink: '#1A1815',
   body: '#CFCBC2',
-  accent: '#B4482E',
+  accent: '#DC143C',
   border: '#E4E1D9',
   portrait: '#ECE8E1',
   portraitBorder: '#DAD6CC',

@@ -18,7 +18,6 @@ export default async function HomePage() {
     <>
       <Hero />
       <TrustStrip />
-      <About />
       <SelectedWork />
       <ExperienceLedger
         items={experience.map((e) => ({
@@ -31,6 +30,7 @@ export default async function HomePage() {
           outcomes: e.outcomes,
         }))}
       />
+      <About />
       <Capabilities />
       <SkillsMarquee />
       <Credentials />

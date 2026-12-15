@@ -21,12 +21,14 @@ export const site = {
   },
 };
 
+// Matches the home page's section order; the rail, mobile menu and footer index read from it.
 export const chapters: NavChapter[] = [
   { num: '00', id: 'top', label: 'Top' },
-  { num: '01', id: 'about', label: 'About' },
-  { num: '02', id: 'work', label: 'Work' },
-  { num: '03', id: 'experience', label: 'Experience' },
-  { num: '04', id: 'capabilities', label: 'Capabilities' },
-  { num: '05', id: 'writing', label: 'Writing' },
-  { num: '06', id: 'contact', label: 'Contact' },
+  { num: '01', id: 'work', label: 'Work' },
+  { num: '02', id: 'experience', label: 'Experience' },
+  { num: '03', id: 'about', label: 'About' },
+  { num: '04', id: 'capabilities', label: 'How I work' },
+  { num: '05', id: 'credentials', label: 'Credentials' },
+  { num: '06', id: 'writing', label: 'Writing' },
+  { num: '07', id: 'contact', label: 'Contact' },
 ];

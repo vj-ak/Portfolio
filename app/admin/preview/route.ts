@@ -9,7 +9,7 @@ export async function GET(request: Request) {
 
   if (searchParams.get('exit')) {
     dm.disable();
-    redirect('/admin/blogs');
+    redirect('/admin/articles');
   }
 
   const session = await getSession();

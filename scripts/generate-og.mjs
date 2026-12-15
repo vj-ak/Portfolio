@@ -9,7 +9,7 @@ const C = {
   paper: '#F6F5F1',
   ink: '#1A1815',
   ink2: '#575249',
-  accent: '#B4482E',
+  accent: '#DC143C',
   border: '#E4E1D9',
 };
 const photoW = 470;

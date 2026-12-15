@@ -2,27 +2,39 @@ import { getSettings } from '@/lib/settings';
 import { SettingsForm } from '@/components/admin/SettingsForm';
 import { ResumeUploader } from '@/components/admin/ResumeUploader';
 import { ProfileStatsForm } from '@/components/admin/ProfileStatsForm';
+import { Notice, PageHeader } from '@/components/studio/ui';
+import { SettingsTabs } from './SettingsTabs';
 import { saveProfileStatsAction, saveSettingsAction, uploadResumeAction } from './actions';
+
+export const metadata = { title: 'Site settings' };
 
 export const dynamic = 'force-dynamic';
 
-export default async function SettingsPage() {
-  const settings = await getSettings();
+type Params = Record<string, string | string[] | undefined>;
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
+
+export default async function SettingsPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const [params, settings] = await Promise.all([searchParams, getSettings()]);
+  const notice = first(params.notice);
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-display text-h2 text-ink">Site settings</h1>
-        <p className="mt-1 text-body text-ink-secondary">
-          Edit your public site content, contact details, and SEO defaults.
-        </p>
+      <PageHeader title="Settings" description="Your public site’s content, contact details and search defaults." />
+      <SettingsTabs active="site" />
+      {notice && (
+        <Notice tone={first(params.tone) === 'error' ? 'error' : 'ok'} dismissHref="/admin/settings">
+          {notice}
+        </Notice>
+      )}
+      <div className="max-w-2xl space-y-12">
+        <ResumeUploader action={uploadResumeAction} currentUrl={settings.resume} />
+        <SettingsForm action={saveSettingsAction} initial={settings} />
+        <ProfileStatsForm
+          action={saveProfileStatsAction}
+          initial={{ metrics: settings.metrics, heroMeta: settings.heroMeta, aboutFacts: settings.aboutFacts }}
+        />
       </div>
-      <ResumeUploader action={uploadResumeAction} currentUrl={settings.resume} />
-      <SettingsForm action={saveSettingsAction} initial={settings} />
-      <ProfileStatsForm
-        action={saveProfileStatsAction}
-        initial={{ metrics: settings.metrics, heroMeta: settings.heroMeta, aboutFacts: settings.aboutFacts }}
-      />
     </div>
   );
 }

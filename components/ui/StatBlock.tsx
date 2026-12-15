@@ -1,5 +1,8 @@
 import { cn } from '@/lib/utils';
 
+// Figure type is for numbers; word values ("Deduplicated") overflow their column at that size.
+const FIGURE = /^[~<>]?\d[\d.,]*\s?(?:%|\+|x|×|k|m)?$/i;
+
 export function StatBlock({
   value,
   label,
@@ -9,12 +12,22 @@ export function StatBlock({
   label: string;
   className?: string;
 }) {
+  const trimmed = value.trim();
+  // Short figures get the Stat size; long ones ("1,250,000+") drop to H3 so they fit a quarter column.
+  const isFigure = FIGURE.test(trimmed) && trimmed.length <= 6;
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
-      <span className="font-display text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-none text-ink">
+    <div className={cn('flex min-w-0 flex-col gap-2', className)}>
+      <span
+        className={cn(
+          'font-display text-ink',
+          isFigure ? 'text-stat tabular-nums' : 'text-h3 tabular-nums [overflow-wrap:anywhere]',
+        )}
+      >
         {value}
       </span>
-      <span className="max-w-[22ch] text-caption text-ink-secondary">{label}</span>
+      <span className="max-w-[22ch] text-caption text-ink-secondary [overflow-wrap:anywhere]">
+        {label}
+      </span>
     </div>
   );
 }

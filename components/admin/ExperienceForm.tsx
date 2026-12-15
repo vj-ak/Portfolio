@@ -2,9 +2,10 @@
 
 import { useActionState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { FiLoader } from 'react-icons/fi';
+import { FiCheckCircle } from 'react-icons/fi';
+import { Notice, buttonClass } from '@/components/studio/ui';
 import { StringListField } from './StringListField';
-import { inputClass, btnPrimary } from './ui';
+import { inputClass } from './ui';
 
 type State = { error?: string; ok?: boolean } | null;
 type Values = {
@@ -45,29 +46,56 @@ export function ExperienceForm({
 
   return (
     <form action={formAction} className="space-y-3">
-      {state?.error && <p className="text-caption text-red-600 dark:text-red-400">{state.error}</p>}
-      {state?.ok && <p className="text-caption text-green-700 dark:text-green-400">Saved.</p>}
+      {state?.error && <Notice tone="error">{state.error}</Notice>}
       <div className="grid gap-3 sm:grid-cols-2">
-        <input name="company" defaultValue={v.company} placeholder="Company" className={inputClass} />
-        <input name="role" defaultValue={v.role} placeholder="Role" className={inputClass} />
-        <input name="period" defaultValue={v.period} placeholder="Period (e.g. 2025 — Present)" className={inputClass} />
-        <input name="location" defaultValue={v.location} placeholder="Location" className={inputClass} />
-        <input name="type" defaultValue={v.type} placeholder="Type (Full-time, Internship…)" className={inputClass} />
-        <label className="flex items-center gap-2 text-caption text-ink-secondary">
+        <input name="company" defaultValue={v.company} placeholder="Company" aria-label="Company" className={inputClass} />
+        <input name="role" defaultValue={v.role} placeholder="Role" aria-label="Role" className={inputClass} />
+        <input
+          name="period"
+          defaultValue={v.period}
+          placeholder="Period (e.g. 2025 — Present)"
+          aria-label="Period"
+          className={inputClass}
+        />
+        <input name="location" defaultValue={v.location} placeholder="Location" aria-label="Location" className={inputClass} />
+        <input
+          name="type"
+          defaultValue={v.type}
+          placeholder="Type (Full-time, Internship…)"
+          aria-label="Type"
+          className={inputClass}
+        />
+        <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
           <input
             type="checkbox"
             name="current"
             defaultChecked={v.current}
-            className="h-4 w-4 accent-[var(--color-accent)]"
+            className="h-4 w-4 shrink-0 cursor-pointer rounded-sm"
           />
           Current role
         </label>
       </div>
       <StringListField name="outcomes" label="Outcomes" initial={v.outcomes} placeholder="Achievement / outcome" />
-      <button type="submit" disabled={pending} className={btnPrimary}>
-        {pending && <FiLoader className="h-4 w-4 animate-spin" />}
-        {submitLabel}
-      </button>
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        <button
+          type="submit"
+          aria-disabled={pending || undefined}
+          onClick={(event) => {
+            if (pending) event.preventDefault();
+          }}
+          className={buttonClass(initial ? 'secondary' : 'primary')}
+        >
+          {pending ? 'Saving…' : submitLabel}
+        </button>
+        <p role="status" className="inline-flex items-center gap-1.5 text-sm text-ink-secondary">
+          {state?.ok && !pending && (
+            <>
+              <FiCheckCircle aria-hidden className="h-4 w-4 shrink-0" />
+              Saved.
+            </>
+          )}
+        </p>
+      </div>
     </form>
   );
 }

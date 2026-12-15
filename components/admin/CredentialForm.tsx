@@ -2,8 +2,9 @@
 
 import { useActionState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { FiLoader } from 'react-icons/fi';
-import { inputClass, btnPrimary } from './ui';
+import { FiCheckCircle } from 'react-icons/fi';
+import { Notice, buttonClass, selectClass } from '@/components/studio/ui';
+import { inputClass } from './ui';
 
 type State = { error?: string; ok?: boolean } | null;
 type Values = {
@@ -44,24 +45,58 @@ export function CredentialForm({
 
   return (
     <form action={formAction} className="space-y-3">
-      {state?.error && <p className="text-caption text-red-600 dark:text-red-400">{state.error}</p>}
-      {state?.ok && <p className="text-caption text-green-700 dark:text-green-400">Saved.</p>}
+      {state?.error && <Notice tone="error">{state.error}</Notice>}
       <div className="grid gap-3 sm:grid-cols-2">
-        <select name="kind" defaultValue={v.kind} className={inputClass}>
+        <select name="kind" defaultValue={v.kind} aria-label="Kind" className={selectClass}>
           <option value="certification">Certification</option>
           <option value="award">Award</option>
         </select>
-        <input name="title" defaultValue={v.title} placeholder="Title" className={inputClass} />
-        <input name="issuer" defaultValue={v.issuer} placeholder="Issuer (certification)" className={inputClass} />
-        <input name="badge" defaultValue={v.badge} placeholder="Badge (e.g. AZ-900)" className={inputClass} />
-        <input name="org" defaultValue={v.org} placeholder="Org (award)" className={inputClass} />
-        <input name="year" defaultValue={v.year} placeholder="Year (award)" className={inputClass} />
+        <input name="title" defaultValue={v.title} placeholder="Title" aria-label="Title" className={inputClass} />
+        <input
+          name="issuer"
+          defaultValue={v.issuer}
+          placeholder="Issuer (certification)"
+          aria-label="Issuer (certification)"
+          className={inputClass}
+        />
+        <input
+          name="badge"
+          defaultValue={v.badge}
+          placeholder="Badge (e.g. AZ-900)"
+          aria-label="Badge (certification)"
+          className={inputClass}
+        />
+        <input name="org" defaultValue={v.org} placeholder="Org (award)" aria-label="Organisation (award)" className={inputClass} />
+        <input name="year" defaultValue={v.year} placeholder="Year (award)" aria-label="Year (award)" className={inputClass} />
       </div>
-      <textarea name="detail" defaultValue={v.detail} rows={2} placeholder="Detail (award)" className={inputClass} />
-      <button type="submit" disabled={pending} className={btnPrimary}>
-        {pending && <FiLoader className="h-4 w-4 animate-spin" />}
-        {submitLabel}
-      </button>
+      <textarea
+        name="detail"
+        defaultValue={v.detail}
+        rows={2}
+        placeholder="Detail (award)"
+        aria-label="Detail (award)"
+        className={inputClass}
+      />
+      <div className="flex flex-wrap items-center gap-3 pt-1">
+        <button
+          type="submit"
+          aria-disabled={pending || undefined}
+          onClick={(event) => {
+            if (pending) event.preventDefault();
+          }}
+          className={buttonClass(initial ? 'secondary' : 'primary')}
+        >
+          {pending ? 'Saving…' : submitLabel}
+        </button>
+        <p role="status" className="inline-flex items-center gap-1.5 text-sm text-ink-secondary">
+          {state?.ok && !pending && (
+            <>
+              <FiCheckCircle aria-hidden className="h-4 w-4 shrink-0" />
+              Saved.
+            </>
+          )}
+        </p>
+      </div>
     </form>
   );
 }

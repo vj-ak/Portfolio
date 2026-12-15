@@ -8,14 +8,17 @@ import { TopBar } from '@/components/layout/TopBar';
 import { AnnouncementBanner } from '@/components/layout/AnnouncementBanner';
 import { IndexRail } from '@/components/layout/IndexRail';
 import { Colophon } from '@/components/layout/Colophon';
+import { SitePending } from '@/components/loading/PendingPage';
 import { JsonLd } from '@/components/ui/JsonLd';
+import { buttonRed } from '@/components/ui/pill';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSettings();
   return {
-    title: { default: site.title, template: `%s — ${site.name}` },
+    // `absolute`: the root layout's template would otherwise append the name a second time.
+    title: { absolute: site.title, template: `%s — ${site.name}` },
     description: site.description,
     openGraph: {
       type: 'website',
@@ -60,12 +63,13 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         )}
         <a
           href="#main"
-          className="sr-only z-[100] rounded bg-accent px-4 py-2 font-mono text-caption uppercase tracking-wider text-accent-contrast focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className={`sr-only z-[100] rounded-full px-4 py-2 font-mono text-caption uppercase tracking-wider focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-4 focus:py-2 ${buttonRed}`}
         >
           Skip to content
         </a>
         <TopBar />
         <IndexRail />
+        <SitePending />
         <main id="main">{children}</main>
         <Colophon />
         <JsonLd data={personSchema(settings)} />

@@ -2,12 +2,8 @@
 
 import { useState } from 'react';
 import { FiChevronDown, FiChevronUp, FiPlus, FiTrash2 } from 'react-icons/fi';
-
-const inputClass =
-  'w-full rounded-md border border-border bg-elevated px-3 py-2 text-body text-ink outline-none transition-colors focus:border-accent';
-const labelClass = 'text-caption font-mono uppercase tracking-wider text-ink-muted';
-const iconBtn =
-  'rounded border border-border p-1.5 text-ink-muted transition-colors hover:text-ink disabled:opacity-40';
+import { buttonClass } from '@/components/studio/ui';
+import { inputClass, labelClass, iconBtn } from './ui';
 
 // Submits a JSON string[] under `name`; parent server action JSON-parses it.
 export function StringListField({
@@ -37,7 +33,7 @@ export function StringListField({
     });
 
   return (
-    <div>
+    <div role="group" aria-label={label}>
       <span className={labelClass}>{label}</span>
       <input type="hidden" name={name} value={JSON.stringify(clean)} />
       <div className="mt-1.5 space-y-2">
@@ -47,31 +43,28 @@ export function StringListField({
               value={v}
               onChange={(e) => update(i, e.target.value)}
               placeholder={placeholder}
+              aria-label={`${label} ${i + 1}`}
               className={inputClass}
             />
-            <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className={iconBtn} aria-label="Move up">
-              <FiChevronUp className="h-4 w-4" />
+            <button type="button" onClick={() => move(i, -1)} disabled={i === 0} className={iconBtn} aria-label={`Move ${label} ${i + 1} up`}>
+              <FiChevronUp aria-hidden className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => move(i, 1)}
               disabled={i === items.length - 1}
               className={iconBtn}
-              aria-label="Move down"
+              aria-label={`Move ${label} ${i + 1} down`}
             >
-              <FiChevronDown className="h-4 w-4" />
+              <FiChevronDown aria-hidden className="h-4 w-4" />
             </button>
-            <button type="button" onClick={() => remove(i)} className={iconBtn} aria-label="Remove">
-              <FiTrash2 className="h-4 w-4" />
+            <button type="button" onClick={() => remove(i)} className={iconBtn} aria-label={`Remove ${label} ${i + 1}`}>
+              <FiTrash2 aria-hidden className="h-4 w-4" />
             </button>
           </div>
         ))}
-        <button
-          type="button"
-          onClick={add}
-          className="inline-flex items-center gap-1.5 text-caption font-mono uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
-        >
-          <FiPlus className="h-4 w-4" />
+        <button type="button" onClick={add} className={buttonClass('quiet', 'sm', '-ml-2.5')}>
+          <FiPlus aria-hidden className="h-4 w-4" />
           Add
         </button>
       </div>

@@ -1,17 +1,58 @@
 import type { Metadata, Viewport } from 'next';
-import type { ReactNode } from 'react';
-import { Fraunces } from 'next/font/google';
-import { GeistSans } from 'geist/font/sans';
-import { GeistMono } from 'geist/font/mono';
+import { Suspense, type ReactNode } from 'react';
+import localFont from 'next/font/local';
 import { site } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { NavigationProgress } from '@/components/loading/NavigationProgress';
 import './globals.css';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
+// Self-hosted, trimmed copies (OFL; licences beside them in app/fonts). Each keeps only what the
+// site sets: the latin range (plus arrows and math signs for Geist), Fraunces pinned to weight 400
+// with its optical-size axis kept, and Geist and Geist Mono narrowed to weights 400–600.
+const fraunces = localFont({
+  src: './fonts/Fraunces-opsz-400.woff2',
   variable: '--font-fraunces',
+  weight: '400',
   display: 'swap',
-  style: ['normal', 'italic'],
+  adjustFontFallback: 'Times New Roman',
+});
+
+// Only the About pull quote is italic, and it sits below the fold: this face isn't preloaded and is
+// fetched once the page has settled (DeferredItalic).
+const frauncesItalic = localFont({
+  src: './fonts/Fraunces-Italic-opsz-400.woff2',
+  variable: '--font-fraunces-italic',
+  weight: '400',
+  style: 'italic',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: 'Times New Roman',
+});
+
+const geistSans = localFont({
+  src: './fonts/Geist-wght-400-600.woff2',
+  variable: '--font-geist-sans',
+  weight: '400 600',
+  display: 'swap',
+});
+
+const geistMono = localFont({
+  src: './fonts/GeistMono-wght-400-600.woff2',
+  variable: '--font-geist-mono',
+  weight: '400 600',
+  display: 'swap',
+  adjustFontFallback: false,
+  fallback: [
+    'ui-monospace',
+    'SFMono-Regular',
+    'Roboto Mono',
+    'Menlo',
+    'Monaco',
+    'Liberation Mono',
+    'DejaVu Sans Mono',
+    'Courier New',
+    'monospace',
+  ],
 });
 
 export const metadata: Metadata = {
@@ -50,25 +91,67 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-touch-icon.png',
   },
-  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#f6f5f1' },
-    { media: '(prefers-color-scheme: dark)', color: '#15130f' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 };
+
+// Arm the decorative title leaf before paint, not after hydration. Its CSS has its own exit, done by
+// 1.9s (globals.css); the expiry only tidies up after it, so it must stay later.
+const homeIntroScript = `(() => {
+  if (location.pathname !== '/' || location.hash ||
+      !matchMedia('screen and (prefers-reduced-motion: no-preference)').matches ||
+      matchMedia('(forced-colors: active)').matches) return;
+  try {
+    if (sessionStorage.getItem('portfolio:intro-seen')) return;
+    sessionStorage.setItem('portfolio:intro-seen', '1');
+  } catch (error) {
+    if (!(error instanceof DOMException)) throw error;
+    return;
+  }
+  const root = document.documentElement;
+  const events = ['keydown', 'pointerdown', 'wheel', 'focusin', 'hashchange', 'pagehide'];
+  const dismiss = () => {
+    root.setAttribute('data-home-intro', 'done');
+    for (const event of events) removeEventListener(event, dismiss, true);
+    clearTimeout(expiry);
+  };
+  const expiry = setTimeout(dismiss, 3500);
+  for (const event of events) addEventListener(event, dismiss, { capture: true, passive: true });
+  root.setAttribute('data-home-intro', 'active');
+})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${GeistSans.variable} ${GeistMono.variable}`}
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${frauncesItalic.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
+      <head>
+        {/* Marks the page before first paint; CSS entrance motion keys off `.js`, so without scripts text simply renders.
+            Failsafe: if the app hasn't hydrated within 3s (a blocked or stalled bundle), drop `.js` so nothing stays hidden. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.hasAttribute('data-hydrated'))d.classList.remove('js')},3000)",
+          }}
+        />
+        <script dangerouslySetInnerHTML={{ __html: homeIntroScript }} />
+      </head>
       <body className="font-sans text-body antialiased">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {/* Reads the search params, so it renders outside any static shell. */}
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

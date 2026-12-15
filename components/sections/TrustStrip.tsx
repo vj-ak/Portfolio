@@ -6,7 +6,7 @@ import { Reveal } from '@/components/motion/Reveal';
 export async function TrustStrip() {
   const settings = await getSettings();
   return (
-    <section aria-label="At a glance" className="border-y border-border bg-surface/50">
+    <section aria-label="At a glance" className="border-y border-border bg-surface">
       <Container className="py-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-4">

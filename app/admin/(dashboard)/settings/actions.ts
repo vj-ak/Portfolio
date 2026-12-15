@@ -4,9 +4,17 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { revalidatePath } from 'next/cache';
 import { getSession } from '@/lib/auth/session';
+import { requireStudioUser } from '@/lib/auth/studio-user';
+import { getBlogSettings, normalizeBlogSettings, saveBlogSettings } from '@/lib/blog-settings';
 import { getSettings, saveSettings } from '@/lib/settings';
 import { storeResume } from '@/lib/media/process';
 import { MEDIA_DIR } from '@/lib/media/storage';
+import { recordActivity } from '@/lib/repositories/activity';
+import { getCategory } from '@/lib/repositories/categories';
+import { CONTENT_TYPE_LABELS } from '@/lib/studio/content-types';
+import { contentTypes, type ContentType } from '@/lib/studio/enums';
+import type { BlogSettings } from '@/lib/settings-types';
+import type { BlogSettingsActionState, BlogSettingsField } from '@/components/admin/BlogSettingsForm';
 
 export type SettingsActionState = { error?: string; ok?: boolean } | null;
 export type ResumeActionState = { error?: string; ok?: boolean; url?: string } | null;
@@ -142,4 +150,99 @@ export async function saveProfileStatsAction(
   await saveSettings({ metrics, heroMeta, aboutFacts });
   revalidatePath('/', 'layout');
   return { ok: true };
+}
+
+// ---------------------------------------------------------------- blog settings (SRS 21)
+
+// The editor's autosave pauses on offer (components/admin/BlogSettingsForm.tsx shows the same list).
+const AUTOSAVE_CHOICES = [1000, 1500, 2000, 3000];
+
+const BLOG_SETTING_LABELS: Record<keyof BlogSettings, string> = {
+  readingSpeed: 'Reading speed',
+  defaultContentType: 'Default content type',
+  defaultCategoryId: 'Default category',
+  requireCover: 'Cover required',
+  requireExcerpt: 'Excerpt required',
+  autosaveDelayMs: 'Autosave pause',
+  revisionLimit: 'Revisions kept',
+  pageSize: 'Articles per page',
+};
+
+function describeBlogSetting(key: keyof BlogSettings, value: BlogSettings[keyof BlogSettings]): string {
+  if (typeof value === 'boolean') return value ? 'on' : 'off';
+  if (value === null) return 'none';
+  if (key === 'defaultContentType') return CONTENT_TYPE_LABELS[value as ContentType] ?? String(value);
+  if (key === 'autosaveDelayMs') return `${Number(value) / 1000} s`;
+  return String(value);
+}
+
+export async function saveBlogSettingsAction(
+  _prev: BlogSettingsActionState,
+  formData: FormData,
+): Promise<BlogSettingsActionState> {
+  const user = await requireStudioUser('settings.manage');
+  const current = await getBlogSettings();
+  const fieldErrors: Partial<Record<BlogSettingsField, string>> = {};
+
+  const whole = (key: 'readingSpeed' | 'revisionLimit' | 'pageSize', min: number, max: number): number => {
+    const raw = String(formData.get(key) ?? '').trim();
+    const n = Number(raw);
+    if (raw === '' || !Number.isInteger(n) || n < min || n > max) {
+      fieldErrors[key] = `Use a whole number from ${min} to ${max}.`;
+      return current[key];
+    }
+    return n;
+  };
+  const readingSpeed = whole('readingSpeed', 100, 500);
+  const revisionLimit = whole('revisionLimit', 10, 200);
+  const pageSize = whole('pageSize', 10, 100);
+
+  const autosaveDelayMs = Number(formData.get('autosaveDelayMs'));
+  if (!AUTOSAVE_CHOICES.includes(autosaveDelayMs) && autosaveDelayMs !== current.autosaveDelayMs) {
+    fieldErrors.autosaveDelayMs = 'Choose one of the listed pauses.';
+  }
+
+  const defaultContentType = String(formData.get('defaultContentType') ?? '');
+  if (!(contentTypes as readonly string[]).includes(defaultContentType)) {
+    fieldErrors.defaultContentType = 'Choose a content type.';
+  }
+
+  const rawCategory = String(formData.get('defaultCategoryId') ?? '').trim();
+  let defaultCategoryId: number | null = null;
+  if (rawCategory) {
+    const id = Number(rawCategory);
+    if (Number.isInteger(id) && (await getCategory(id))) defaultCategoryId = id;
+    else fieldErrors.defaultCategoryId = 'That category no longer exists. Choose another, or None.';
+  }
+
+  if (Object.keys(fieldErrors).length) {
+    return { ok: false, error: 'Some settings need attention. Nothing was saved.', fieldErrors };
+  }
+
+  const next = normalizeBlogSettings({
+    readingSpeed,
+    defaultContentType,
+    defaultCategoryId,
+    requireCover: formData.get('requireCover') === 'on',
+    requireExcerpt: formData.get('requireExcerpt') === 'on',
+    autosaveDelayMs,
+    revisionLimit,
+    pageSize,
+  });
+  const changed = (Object.keys(BLOG_SETTING_LABELS) as (keyof BlogSettings)[]).filter((key) => next[key] !== current[key]);
+  if (!changed.length) return { ok: true, message: 'Nothing had changed.' };
+
+  await saveBlogSettings(next);
+  recordActivity({
+    actor: user.name,
+    action: 'updated',
+    entityType: 'settings',
+    entityLabel: 'Blog settings',
+    detail: changed
+      .map((key) => `${BLOG_SETTING_LABELS[key]} ${describeBlogSetting(key, current[key])} → ${describeBlogSetting(key, next[key])}`)
+      .join('; '),
+  });
+  revalidatePath('/admin/settings/blog');
+  revalidatePath('/admin/articles');
+  return { ok: true, message: 'Blog settings saved.' };
 }
