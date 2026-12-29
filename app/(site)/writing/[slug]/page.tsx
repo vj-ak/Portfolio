@@ -104,7 +104,7 @@ export default async function WritingPostPage({
   return (
     <article className="pt-[calc(var(--header-height)+var(--banner-height))]">
       {isPreview && (
-        <div className="fixed inset-x-0 top-0 z-[70] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-accent px-4 py-2 text-center font-mono text-caption uppercase tracking-wider text-accent-contrast">
+        <div className="fixed inset-x-0 top-0 z-[70] flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-accent px-4 py-2 text-center font-mono text-label uppercase tracking-wider text-accent-contrast">
           <span>Preview mode</span>
           {autosave && <span>Showing pending edits</span>}
           <a href="/admin/preview?exit=1" className="underline underline-offset-2">
@@ -112,81 +112,83 @@ export default async function WritingPostPage({
           </a>
         </div>
       )}
-      <Container className="py-16 lg:py-20">
-        <div className="mx-auto max-w-[44rem]">
-          <Reveal>
-            <Link
-              href="/writing"
-              className="tap-target group relative inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
-            >
-              <FiArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
-              All writing
-            </Link>
-          </Reveal>
-
-          <header className="mt-10">
-            <hgroup lang={lang}>
-              <h1 className="font-display text-h1 text-ink">{post.title}</h1>
-              {subtitle && <p className="mt-4 max-w-measure text-lead text-ink-secondary">{subtitle}</p>}
-            </hgroup>
-            <MetaList
-              className={cn('mt-4 font-mono text-eyebrow uppercase text-ink-muted', subtitle && 'mt-6')}
-            >
-              {articleMeta(post).map((item) => (
-                <span key={item.text}>
-                  {item.label && <span className="sr-only">{item.label}</span>}
-                  {item.text}
-                </span>
-              ))}
-            </MetaList>
-            {place && <SeriesLine place={place} className="mt-3" />}
-            {post.tags.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <Tag key={tag}>{tag}</Tag>
-                ))}
-              </div>
-            )}
-          </header>
-
-          {post.image && (
-            <Reveal className="mt-12" y={24}>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-border bg-surface">
-                {/* Decorative: the title above already names it, so the alt text stays empty.
-                    Eager and high priority, not `priority`: see FigureFrame for why. */}
-                <Image
-                  src={post.image}
-                  alt=""
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(max-width: 768px) calc(100vw - 3rem), 704px"
-                  className="object-cover dark:brightness-90"
-                />
-              </div>
+      <Container className="py-12">
+        <div className="site-grid">
+          <div className="min-w-0 lg:col-span-8">
+            <Reveal>
+              <Link
+                href="/writing"
+                className="tap-target group relative inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink"
+              >
+                <FiArrowLeft className="h-4 w-4 arrow arrow--back" />
+                All writing
+              </Link>
             </Reveal>
-          )}
 
-          {/* Sanitized again at render: the CMS cleans on save, but seeded or older posts never passed through it. */}
-          <div
-            lang={lang}
-            className="prose-editorial mt-12 max-w-prose"
-            dangerouslySetInnerHTML={{
-              __html: labelCodeBlocks(normalizeHeadings(sanitizePostHtml(post.content))),
-            }}
-          />
+            <header className="mt-12">
+              <hgroup lang={lang}>
+                <h1 className="max-w-[24ch] text-balance font-display text-heading text-ink [overflow-wrap:anywhere]">{post.title}</h1>
+                {subtitle && <p className="mt-4 max-w-measure text-body text-ink-secondary">{subtitle}</p>}
+              </hgroup>
+              <MetaList
+                className={cn('mt-4 font-mono text-label uppercase tracking-wider text-ink-muted', subtitle && 'mt-6')}
+              >
+                {articleMeta(post).map((item) => (
+                  <span key={item.text}>
+                    {item.label && <span className="sr-only">{item.label}</span>}
+                    {item.text}
+                  </span>
+                ))}
+              </MetaList>
+              {place && <SeriesLine place={place} className="mt-2" />}
+              {post.tags.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
+                </div>
+              )}
+            </header>
 
-          {post.references && post.references.length > 0 && (
-            <ReferencesList
-              references={post.references}
-              siteUrl={settings.url}
-              className="mt-12 max-w-prose"
+            {post.image && (
+              <Reveal className="mt-12" y={24}>
+                <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-border bg-surface">
+                  {/* Decorative: the title above already names it, so the alt text stays empty.
+                      Eager and high priority, not `priority`: see FigureFrame for why. */}
+                  <Image
+                    src={post.image}
+                    alt=""
+                    fill
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(max-width: 1023px) calc(100vw - 2.5rem), 856px"
+                    className="object-cover dark:brightness-90"
+                  />
+                </div>
+              </Reveal>
+            )}
+
+            {/* Sanitized again at render: the CMS cleans on save, but seeded or older posts never passed through it. */}
+            <div
+              lang={lang}
+              className="prose-editorial mt-12 max-w-prose"
+              dangerouslySetInnerHTML={{
+                __html: labelCodeBlocks(normalizeHeadings(sanitizePostHtml(post.content))),
+              }}
             />
-          )}
 
-          {place && <SeriesNav place={place} className="mt-20" />}
+            {post.references && post.references.length > 0 && (
+              <ReferencesList
+                references={post.references}
+                siteUrl={settings.url}
+                className="mt-12 max-w-prose"
+              />
+            )}
+          </div>
 
-          <nav aria-label="Keep reading" className="mt-20">
+          {place && <SeriesNav place={place} className="mt-24" />}
+
+          <nav aria-label="Keep reading" className="mt-24">
             {caseStudy && (
               <NextRow
                 href={`/work/${caseStudy.slug}`}

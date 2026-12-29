@@ -28,6 +28,10 @@ export function ProfileStatsForm({ action, initial }: Props) {
     <form action={formAction}>
       <fieldset className="space-y-6">
         <legend className="w-full border-b border-border pb-2 text-sm font-semibold text-ink">Profile stats</legend>
+        <p className="text-sm text-ink-secondary">
+          In a value, {'{years}'} shows completed years of experience and {'{experience}'} shows years and months. A
+          metric whose value is {'{live}'} runs as a live counter. All of them update on their own.
+        </p>
         {state?.error && <Notice tone="error">{state.error}</Notice>}
         <PairListField
           name="metrics"

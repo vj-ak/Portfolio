@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import { Suspense, type ReactNode } from 'react';
 import localFont from 'next/font/local';
-import { site } from '@/lib/site';
+import { SCROLL_MOTION, site } from '@/lib/site';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
 import { NavigationProgress } from '@/components/loading/NavigationProgress';
 import './globals.css';
 
-// Self-hosted, trimmed copies (OFL; licences beside them in app/fonts). Each keeps only what the
-// site sets: the latin range (plus arrows and math signs for Geist), Fraunces pinned to weight 400
-// with its optical-size axis kept, and Geist and Geist Mono narrowed to weights 400–600.
+// Self-hosted, trimmed copies (OFL; licences beside them in app/fonts): Fraunces for headings, Geist
+// for text, Geist Mono for labels, numbers and code. The italic serves only the About pull quote,
+// below the fold, so it isn't preloaded.
 const fraunces = localFont({
   src: './fonts/Fraunces-opsz-400.woff2',
   variable: '--font-fraunces',
@@ -17,8 +17,6 @@ const fraunces = localFont({
   adjustFontFallback: 'Times New Roman',
 });
 
-// Only the About pull quote is italic, and it sits below the fold: this face isn't preloaded and is
-// fetched once the page has settled (DeferredItalic).
 const frauncesItalic = localFont({
   src: './fonts/Fraunces-Italic-opsz-400.woff2',
   variable: '--font-fraunces-italic',
@@ -125,6 +123,13 @@ const homeIntroScript = `(() => {
   root.setAttribute('data-home-intro', 'active');
 })();`;
 
+// The home page opens on night ground (light theme) with its next section ready to pin, from the first
+// paint; ScrollStage takes over from here.
+const scrollStageScript = `if (location.pathname === '/' && matchMedia('${SCROLL_MOTION}').matches) {
+  document.documentElement.setAttribute('data-scroll-motion', '');
+  document.documentElement.setAttribute('data-ground', 'night');
+}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -143,6 +148,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: homeIntroScript }} />
+        <script dangerouslySetInnerHTML={{ __html: scrollStageScript }} />
       </head>
       <body className="font-sans text-body antialiased">
         <ThemeProvider>

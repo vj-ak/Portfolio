@@ -1,8 +1,9 @@
 'use client';
 
 import { FiArrowLeft } from 'react-icons/fi';
+import { fillExperience } from '@/lib/career';
 import type { PageHeader } from '@/lib/page-header';
-import { cn } from '@/lib/utils';
+import { cn, statementText } from '@/lib/utils';
 import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { Container } from '@/components/ui/Container';
 import { MetaList } from '@/components/ui/MetaList';
@@ -20,7 +21,7 @@ const page = 'pt-[calc(var(--header-height)+var(--banner-height))]';
 function BackLink({ label }: { label: string }) {
   return (
     <div>
-      <span className="inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary">
+      <span className="inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary">
         <FiArrowLeft aria-hidden className="h-4 w-4" />
         {label}
       </span>
@@ -42,9 +43,9 @@ function Frame({ aspect, className }: { aspect: string; className?: string }) {
  * stands where it will; otherwise it waits as bars.
  */
 function Title({ title, widths }: { title: string | undefined; widths: string[] }) {
-  if (!title) return <Lines widths={widths} className="font-display text-h1" />;
+  if (!title) return <Lines widths={widths} className="font-display text-heading" />;
   return (
-    <div className="text-balance font-display text-h1 [overflow-wrap:anywhere]">
+    <div className="text-balance font-display text-heading [overflow-wrap:anywhere]">
       <TextBone>{title}</TextBone>
     </div>
   );
@@ -53,7 +54,7 @@ function Title({ title, widths }: { title: string | undefined; widths: string[] 
 /** A meta row in the real MetaList, its items set invisibly over bars so it wraps as the page's does. */
 function MetaRow({ items, className }: { items: string[]; className: string }) {
   return (
-    <MetaList className={cn('font-mono text-eyebrow uppercase text-transparent', className)}>
+    <MetaList className={cn('font-mono text-label uppercase tracking-wider text-transparent', className)}>
       {items.map((item, i) => (
         <TextBone key={i}>{item}</TextBone>
       ))}
@@ -70,16 +71,16 @@ const TYPICAL_PROJECT_META = ['2024', 'Platform engineering', 'Lead engineer'];
 /** A ledger row as WritingRow and SeriesPartRow set it: meta in columns 1–3, the rest from column 4. */
 function LedgerRow({ title, excerpt, tags = true }: { title: string; excerpt: string[]; tags?: boolean }) {
   return (
-    <div className="grid gap-y-3 border-t border-border py-6 lg:grid-cols-12 lg:gap-x-8">
-      <div className="min-w-0 font-display text-h3 lg:col-span-9 lg:col-start-4">
+    <div className="site-grid gap-y-2 border-t border-border py-6">
+      <div className="min-w-0 font-display text-subheading lg:col-span-9 lg:col-start-4">
         <Bone w={title} />
       </div>
-      <div className="min-w-0 font-mono text-eyebrow lg:col-span-3 lg:col-start-1 lg:row-span-3 lg:row-start-1">
+      <div className="min-w-0 font-mono text-label lg:col-span-3 lg:col-start-1 lg:row-span-3 lg:row-start-1">
         <Bone w="9rem" />
       </div>
       <Lines widths={excerpt} className="min-w-0 max-w-measure text-body lg:col-span-9 lg:col-start-4" />
       {tags && (
-        <div className="flex flex-wrap gap-x-4 font-mono text-eyebrow lg:col-span-9 lg:col-start-4 lg:mt-1">
+        <div className="flex flex-wrap gap-x-4 font-mono text-label lg:col-span-9 lg:col-start-4 lg:mt-1">
           <Bone w="4rem" />
           <Bone w="5.5rem" />
           <Bone w="3.5rem" />
@@ -92,59 +93,54 @@ function LedgerRow({ title, excerpt, tags = true }: { title: string; excerpt: st
 function HomeSkeleton() {
   const settings = useSiteSettings();
   const headline = settings.hero.headline.filter((line) => line.trim());
-  // As MaskStatement sets it: one balanced block, a dash bound to the word before it.
-  const statement = (headline.length > 0 ? headline : [settings.name]).join(' ').replace(/ ([—–])/g, '\u00a0$1');
+  const statement = statementText(headline.length > 0 ? headline : [settings.name]);
   return (
     <Skeleton label="Loading the home page…">
-      <section className="relative flex min-h-[calc(100svh-var(--header-height)-var(--banner-height))] items-center pt-[calc(var(--header-height)+var(--banner-height))]">
-        <Container className="py-12 lg:py-16">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="min-w-0 lg:col-span-7">
-              <div className="text-balance font-display text-display">
-                <TextBone>{statement}</TextBone>
+      <section className="relative">
+        <div className="flex min-h-svh items-center pt-[calc(var(--header-height)+var(--banner-height))]">
+          <Container className="py-12">
+            <div className="site-grid gap-y-6 lg:items-start lg:gap-y-12">
+              <div className="relative z-10 min-w-0 text-balance font-display text-headline lg:row-start-1">
+                <TextBone>
+                  {statement}
+                </TextBone>
               </div>
-              <div className="mt-8 max-w-measure">
-                <p className="text-lead">
+              <div className="relative z-10 min-w-0 lg:col-span-6">
+                <p className="max-w-measure text-body">
                   <TextBone>{settings.hero.intro}</TextBone>
                 </p>
-              </div>
-              <MetaList separator="rule" className="mt-6 font-mono text-eyebrow uppercase">
-                <TextBone>{settings.role}</TextBone>
-                <span className="inline-flex items-center gap-2">
-                  <span className="bone-box h-1.5 w-1.5 rounded-full" />
-                  <TextBone>{settings.hero.availability}</TextBone>
-                </span>
-              </MetaList>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                {['View work', 'Get in touch'].map((label) => (
-                  <span key={label} className={cn(pill.ghost, 'bone-box border-transparent font-medium text-transparent')}>
-                    {label}
-                  </span>
-                ))}
-                {settings.resume && (
-                  <span className="inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider">
-                    <TextBone>Résumé (PDF)</TextBone>
-                    <span className="h-3.5 w-3.5" />
-                  </span>
-                )}
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="hero-portrait grid gap-4 sm:grid-cols-[5fr_7fr] sm:items-end sm:gap-x-8 lg:block">
-                <Frame aspect="aspect-[4/5]" />
-                <div className="grid grid-cols-2 gap-x-6 gap-y-3 lg:mt-4">
-                  {settings.heroMeta.map((fact) => (
-                    <div key={fact.label} className="flex min-w-0 flex-col gap-0.5">
-                      <span className="font-mono text-eyebrow uppercase tracking-wider">
-                        <TextBone>{fact.label}</TextBone>
-                      </span>
-                      <span className="text-caption">
-                        <TextBone>{fact.value}</TextBone>
-                      </span>
-                    </div>
-                  ))}
+                <div className="mt-6 flex flex-col items-start gap-6 sm:flex-row sm:flex-wrap sm:items-center lg:mt-12">
+                  <span className={cn(pill.ghost, 'bone-box font-medium text-transparent')}>View work</span>
+                  <div className="flex flex-wrap items-center gap-6 font-mono text-label uppercase tracking-wider">
+                    <TextBone>Get in touch</TextBone>
+                    {settings.resume && <TextBone>Résumé (PDF)</TextBone>}
+                  </div>
                 </div>
               </div>
+              <div className="hero-portrait bone-well lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center" />
+            </div>
+          </Container>
+        </div>
+        <Container className="pb-12">
+          <div className="border-t border-border pt-6">
+            <MetaList separator="rule" className="font-mono text-label uppercase tracking-wider">
+              <TextBone>{settings.role}</TextBone>
+              <span className="inline-flex items-center gap-2">
+                <span className="bone-box h-1.5 w-1.5 rounded-full" />
+                <TextBone>{settings.hero.availability}</TextBone>
+              </span>
+            </MetaList>
+            <div className="site-grid mt-6 gap-y-4">
+              {settings.heroMeta.map((fact) => (
+                <div key={fact.label} className="col-span-2 flex min-w-0 flex-col gap-1 sm:col-span-1 lg:col-span-3">
+                  <span className="font-mono text-label uppercase tracking-wider">
+                    <TextBone>{fact.label}</TextBone>
+                  </span>
+                  <span className="text-label">
+                    <TextBone>{fillExperience(fact.value)}</TextBone>
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </Container>
@@ -156,15 +152,15 @@ function HomeSkeleton() {
 function WritingIndexSkeleton() {
   return (
     <Skeleton label="Loading the writing index…" className={page}>
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <BackLink label="Home" />
-        <header className="mt-10 max-w-3xl">
-          <div className="font-display text-h1 text-ink">Writing</div>
-          <div className="mt-4 max-w-measure text-lead">
+        <header className="mt-12">
+          <div className="font-display text-heading text-ink">Writing</div>
+          <div className="mt-4 max-w-measure text-body">
             <Bone w="80%" />
           </div>
         </header>
-        <div className="mt-16">
+        <div className="mt-12">
           <LedgerRow title="72%" excerpt={['100%', '64%']} />
           <LedgerRow title="58%" excerpt={['100%', '82%']} />
           <LedgerRow title="66%" excerpt={['100%', '48%']} />
@@ -180,48 +176,50 @@ function ArticleSkeleton({ header }: { header: PageHeader | null }) {
   const topics = header?.tags ?? TYPICAL_TOPICS;
   return (
     <Skeleton label="Loading the article…" className={page}>
-      <Container className="py-16 lg:py-20">
-        <div className="mx-auto max-w-[44rem]">
-          <BackLink label="All writing" />
-          <header className="mt-10">
-            <Title title={header?.title} widths={['94%', '52%']} />
-            {header?.lead && (
-              <p className="mt-4 max-w-measure text-lead">
-                <TextBone>{header.lead}</TextBone>
+      <Container className="py-12">
+        <div className="site-grid">
+          <div className="min-w-0 lg:col-span-8">
+            <BackLink label="All writing" />
+            <header className="mt-12">
+              <Title title={header?.title} widths={['94%', '52%']} />
+              {header?.lead && (
+                <p className="mt-4 max-w-measure text-body">
+                  <TextBone>{header.lead}</TextBone>
+                </p>
+              )}
+              <MetaRow items={header?.meta ?? TYPICAL_ARTICLE_META} className={header?.lead ? 'mt-6' : 'mt-4'} />
+              {topics.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {topics.map((topic, i) => (
+                    <Tag key={i} className="bone-box border-transparent text-transparent">
+                      {topic}
+                    </Tag>
+                  ))}
+                </div>
+              )}
+            </header>
+            <Frame aspect="aspect-[16/9]" className="mt-12" />
+            <div className="prose-editorial mt-12 max-w-prose">
+              <p>
+                <Bone />
+                <Bone w="97%" />
+                <Bone w="99%" />
+                <Bone w="62%" />
               </p>
-            )}
-            <MetaRow items={header?.meta ?? TYPICAL_ARTICLE_META} className={header?.lead ? 'mt-6' : 'mt-4'} />
-            {topics.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {topics.map((topic, i) => (
-                  <Tag key={i} className="bone-box border-transparent text-transparent">
-                    {topic}
-                  </Tag>
-                ))}
-              </div>
-            )}
-          </header>
-          <Frame aspect="aspect-[16/9]" className="mt-12" />
-          <div className="prose-editorial mt-12 max-w-prose">
-            <p>
-              <Bone />
-              <Bone w="97%" />
-              <Bone w="99%" />
-              <Bone w="62%" />
-            </p>
-            <p>
-              <Bone />
-              <Bone w="95%" />
-              <Bone w="40%" />
-            </p>
-            <h2>
-              <Bone w="58%" />
-            </h2>
-            <p>
-              <Bone w="98%" />
-              <Bone />
-              <Bone w="73%" />
-            </p>
+              <p>
+                <Bone />
+                <Bone w="95%" />
+                <Bone w="40%" />
+              </p>
+              <h2>
+                <Bone w="58%" />
+              </h2>
+              <p>
+                <Bone w="98%" />
+                <Bone />
+                <Bone w="73%" />
+              </p>
+            </div>
           </div>
         </div>
       </Container>
@@ -233,22 +231,22 @@ function CaseStudySkeleton({ header }: { header: PageHeader | null }) {
   const actions = header?.actions ?? [];
   return (
     <Skeleton label="Loading the case study…" className={page}>
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <BackLink label="Selected work" />
-        <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-x-8">
+        <header className="site-grid mt-12 gap-y-6">
           <div className="min-w-0 lg:col-span-8">
             <Title title={header?.title} widths={['88%', '42%']} />
-            <MetaRow items={header?.meta ?? TYPICAL_PROJECT_META} className="mt-4" />
             {header ? (
-              <p className="mt-5 max-w-measure text-lead">
+              <p className="mt-4 max-w-measure text-body">
                 <TextBone>{header.lead ?? ''}</TextBone>
               </p>
             ) : (
-              <Lines widths={['100%', '96%', '54%']} className="mt-5 max-w-measure text-lead" />
+              <Lines widths={['100%', '96%', '54%']} className="mt-4 max-w-measure text-body" />
             )}
+            <MetaRow items={header?.meta ?? TYPICAL_PROJECT_META} className="mt-4" />
           </div>
           {actions.length > 0 && (
-            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:items-end lg:justify-end">
+            <div className="flex flex-wrap gap-4 lg:col-span-4 lg:items-end lg:justify-end">
               {actions.map((action) => (
                 <span key={action} className={cn(pill.ghost, 'bone-box border-transparent text-transparent')}>
                   <span className="h-4 w-4" />
@@ -259,13 +257,13 @@ function CaseStudySkeleton({ header }: { header: PageHeader | null }) {
           )}
         </header>
         <Frame aspect="aspect-[16/9]" className="mt-12" />
-        <div className="mt-16">
+        <div className="mt-12">
           {[
             { label: '7rem', lines: ['100%', '97%', '58%'] },
             { label: '8.5rem', lines: ['100%', '92%', '99%', '44%'] },
           ].map(({ label, lines }) => (
-            <div key={label} className="grid gap-4 border-t border-border py-10 lg:grid-cols-12 lg:gap-x-8">
-              <div className="font-display text-h3 lg:col-span-3">
+            <div key={label} className="site-grid gap-y-4 border-t border-border py-12">
+              <div className="font-display text-subheading lg:col-span-3">
                 <Bone w={label} />
               </div>
               <Lines widths={lines} className="min-w-0 max-w-measure text-body lg:col-span-9" />
@@ -281,15 +279,15 @@ function CaseStudySkeleton({ header }: { header: PageHeader | null }) {
 function SeriesSkeleton({ header }: { header: PageHeader | null }) {
   return (
     <Skeleton label="Loading the series…" className={page}>
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <BackLink label="All writing" />
-        <header className="mt-10 max-w-3xl">
+        <header className="mt-12">
           <Title title={header?.title} widths={['62%']} />
-          <div className="mt-4 font-mono text-eyebrow">
+          <div className="mt-4 font-mono text-label">
             <Bone w="9rem" />
           </div>
         </header>
-        <div className="mt-16">
+        <div className="mt-12">
           <LedgerRow title="70%" excerpt={['100%', '56%']} tags={false} />
           <LedgerRow title="56%" excerpt={['100%', '78%']} tags={false} />
           <LedgerRow title="64%" excerpt={['100%', '44%']} tags={false} />
@@ -303,13 +301,13 @@ function SeriesSkeleton({ header }: { header: PageHeader | null }) {
 function PageSkeleton() {
   return (
     <Skeleton label="Loading the page…" className={page}>
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <BackLink label="Home" />
-        <header className="mt-10 max-w-3xl">
-          <div className="font-display text-h1">
+        <header className="mt-12">
+          <div className="font-display text-heading">
             <Bone w="60%" />
           </div>
-          <Lines widths={['100%', '70%']} className="mt-4 max-w-measure text-lead" />
+          <Lines widths={['100%', '70%']} className="mt-4 max-w-measure text-body" />
         </header>
       </Container>
     </Skeleton>

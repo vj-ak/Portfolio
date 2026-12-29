@@ -22,7 +22,7 @@ export function FigureFrame({
   sizes?: string;
 }) {
   return (
-    <figure className={cn('flex flex-col gap-3', className)}>
+    <figure className={cn('flex flex-col gap-2', className)}>
       <div
         className={cn(
           'image-well relative overflow-hidden rounded-lg border border-border bg-surface',
@@ -51,9 +51,9 @@ export function FigureFrame({
           ))}
       </div>
       {(caption || figure) && (
-        <figcaption className="flex items-baseline gap-3 text-caption text-ink-muted">
+        <figcaption className="flex items-baseline gap-4 text-label text-ink-muted">
           {figure && <span className="shrink-0 whitespace-nowrap font-mono text-accent">{figure}</span>}
-          {caption && <span>{caption}</span>}
+          {caption && <span className="max-w-measure">{caption}</span>}
         </figcaption>
       )}
     </figure>

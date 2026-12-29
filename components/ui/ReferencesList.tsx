@@ -1,5 +1,4 @@
 import type { Post } from '@/lib/types';
-import { cn } from '@/lib/utils';
 
 type Reference = NonNullable<Post['references']>[number];
 
@@ -89,17 +88,17 @@ export function ReferencesList({
 
   return (
     <section aria-labelledby="article-references" className={className}>
-      <h2 id="article-references" className="font-display text-h3 text-ink">
+      <h2 id="article-references" className="font-display text-subheading text-ink">
         References
       </h2>
-      <ol className="mt-5 list-decimal space-y-5 ps-8 text-body text-ink-secondary marker:font-mono marker:text-caption marker:text-ink-muted">
+      <ol className="mt-4 list-decimal space-y-4 ps-6 text-body text-ink-secondary marker:font-mono marker:text-label marker:text-ink-muted">
         {items.map((item, i) => (
-          <li key={i} className="ps-1">
+          <li key={i} className="ps-2">
             {item.href ? (
               <a
                 href={item.href}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                className="text-accent underline decoration-1 underline-offset-[3px] [overflow-wrap:anywhere] hover:decoration-2"
+                className="text-accent underline decoration-1 underline-offset-[3px] [overflow-wrap:anywhere] pointer:text-accent-hover"
               >
                 {item.text}
               </a>
@@ -107,13 +106,13 @@ export function ReferencesList({
               <span className="text-ink [overflow-wrap:anywhere]">{item.text}</span>
             )}
             {item.host && (
-              <p className="mt-1 font-mono text-eyebrow text-ink-muted [overflow-wrap:anywhere]">
+              <p className="mt-1 font-mono text-label text-ink-muted [overflow-wrap:anywhere]">
                 <span className="print:hidden">{item.host}</span>
                 <span className="hidden print:inline">{item.address}</span>
               </p>
             )}
             {item.description && (
-              <p className={cn('max-w-measure text-caption text-ink-secondary', item.host ? 'mt-1.5' : 'mt-1')}>
+              <p className={"mt-1 max-w-measure text-label text-ink-secondary"}>
                 {item.description}
               </p>
             )}

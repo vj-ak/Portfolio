@@ -2,7 +2,7 @@ import { Children, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 const GUTTER = {
-  dot: { row: '-ms-[2.5em]', item: 'ps-[2.5em]' },
+  dot: { row: '-ms-6', item: 'ps-6' },
   rule: { row: '-ms-12', item: 'ps-12' },
 };
 
@@ -31,11 +31,11 @@ export function MetaList({
         {items.map((item, i) => (
           <span key={i} className={cn('relative max-w-full [overflow-wrap:anywhere]', gutter.item)}>
             {separator === 'dot' ? (
-              <span aria-hidden className="absolute start-0 top-0 w-[2.5em] text-center">
+              <span aria-hidden className="absolute start-0 top-0 w-6 text-center">
                 ·
               </span>
             ) : (
-              <span aria-hidden className="absolute start-3 top-1/2 h-px w-6 bg-border" />
+              <span aria-hidden className="absolute start-2 top-1/2 h-px w-8 bg-border" />
             )}
             {item}
           </span>

@@ -8,7 +8,7 @@ const twMerge = extendTailwindMerge({
     classGroups: {
       'font-size': [
         {
-          text: ['display', 'h1', 'h2', 'title', 'h3', 'stat', 'lead', 'body', 'caption', 'eyebrow'],
+          text: ['headline', 'heading', 'subheading', 'body', 'label', 'h3', 'caption', 'eyebrow'],
         },
       ],
     },
@@ -17,6 +17,15 @@ const twMerge = extendTailwindMerge({
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+export function technologyLabel(name: string): string {
+  return name.trim().toLowerCase() === 'c#' ? 'C Sharp' : name;
+}
+
+/** The headline as one run of text. No line starts with a dash or ends on "a", "an" or "the". */
+export function statementText(lines: string[]): string {
+  return lines.join(' ').replace(/ ([—–])/g, '\u00a0$1').replace(/\b(an?|the) /gi, '$1\u00a0');
 }
 
 export function readingTime(html: string): number {

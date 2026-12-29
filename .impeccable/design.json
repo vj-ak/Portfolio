@@ -691,11 +691,11 @@
     },
     {
       "name": "Certification Issuer",
-      "kind": "chip",
+      "kind": "label",
       "refersTo": "certification-issuer",
-      "description": "A Paper Surface chip with a red Feather rosette and the issuer name supplied by the CMS. Neither a link nor an independent verification mark.",
-      "html": "<span class=\"ds-certification-issuer\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"7\"/><path d=\"M8.21 13.89 7 23l5-3 5 3-1.21-9.12\"/></svg>Microsoft</span>",
-      "css": ".ds-certification-issuer { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--color-border, #e4e1d9); border-radius: 4px; background: var(--color-surface, #fbfaf7); color: var(--color-text-secondary, #575249); font-family: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace; font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.05em; overflow-wrap: anywhere; } .ds-certification-issuer svg { width: 1.4em; height: 1.4em; flex: none; color: var(--color-accent, #dc143c); }"
+      "description": "Plain issuer text beside a 16px issuer logo; issuers without a logo get a Pencil Grey rosette. Neither a link nor a verification mark.",
+      "html": "<span class=\"ds-certification-issuer\"><svg viewBox=\"0 0 21 21\" aria-hidden=\"true\"><path fill=\"#F25022\" d=\"M0 0h10v10H0z\"/><path fill=\"#7FBA00\" d=\"M11 0h10v10H11z\"/><path fill=\"#00A4EF\" d=\"M0 11h10v10H0z\"/><path fill=\"#FFB900\" d=\"M11 11h10v10H11z\"/></svg>Microsoft</span>",
+      "css": ".ds-certification-issuer { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; color: var(--color-text-secondary, #575249); font-family: var(--font-geist-sans, 'Geist'), system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; } .ds-certification-issuer svg { width: 16px; height: 16px; flex: none; }"
     },
     {
       "name": "Certification Code",

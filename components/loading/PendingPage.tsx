@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { SCROLL_MOTION } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import { settleEntrances } from '@/components/motion/Reveal';
 import { decodedPath, noPendingPage, onPendingPage, pendingPage, type PendingPage } from './progress';
@@ -88,8 +89,10 @@ function Cover({ leaving, className, children }: { leaving: boolean; className: 
 export function SitePending() {
   const shown = usePendingPage((path) => !path.startsWith('/admin'), usePathname());
   if (!shown) return null;
+  // The home page opens on night ground when its scroll motion runs, so its sheet does too.
+  const night = shown.page.path === '/' && window.matchMedia(SCROLL_MOTION).matches;
   return (
-    <Cover className="pending-page" leaving={shown.leaving}>
+    <Cover className={cn('pending-page', night && 'pending-page--night')} leaving={shown.leaving}>
       <SiteSkeletonFor path={shown.page.path} header={shown.page.header} />
     </Cover>
   );

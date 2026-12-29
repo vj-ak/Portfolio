@@ -1,6 +1,8 @@
 import type { Credential, Award } from '../types';
 
 export const certifications: Credential[] = [
+  { title: 'Azure AI Cloud Developer Associate', issuer: 'Microsoft', badge: 'AI-200' },
+  { title: 'GitHub Copilot', issuer: 'GitHub', badge: 'GH-300' },
   { title: 'Foundational C#', issuer: 'freeCodeCamp · Microsoft' },
   { title: 'Azure Fundamentals', issuer: 'Microsoft', badge: 'AZ-900' },
   { title: 'Full-Stack .NET Architecture with C#', issuer: 'Udemy' },

@@ -22,23 +22,23 @@ export default async function WritingIndexPage() {
   const settings = await getSettings();
   return (
     <div className="pt-[calc(var(--header-height)+var(--banner-height))]">
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <Reveal>
           <Link
             href="/"
-            className="tap-target group relative inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+            className="tap-target group relative inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink"
           >
-            <FiArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+            <FiArrowLeft className="h-4 w-4 arrow arrow--back" />
             Home
           </Link>
         </Reveal>
 
-        <header className="mt-10 max-w-3xl">
+        <header className="mt-12">
           <Reveal>
-            <h1 className="font-display text-h1 text-ink">Writing</h1>
+            <h1 className="font-display text-heading text-ink">Writing</h1>
           </Reveal>
           <Reveal delay={0.05}>
-            <p className="mt-4 max-w-measure text-lead text-ink-secondary">
+            <p className="mt-4 max-w-measure text-body text-ink-secondary">
               Notes on building, and on the craft itself.
             </p>
           </Reveal>
@@ -46,7 +46,7 @@ export default async function WritingIndexPage() {
 
         {posts.length > 0 ? (
           <>
-            <ul className="mt-16">
+            <ul className="mt-12">
               {posts.map((post, i) => (
                 <li key={post.slug}>
                   <Reveal delay={i * 0.05}>
@@ -58,7 +58,7 @@ export default async function WritingIndexPage() {
             <div className="border-t border-border" />
           </>
         ) : (
-          <p className="mt-16 border-y border-border py-8 text-body text-ink-secondary">
+          <p className="mt-12 border-y border-border py-6 text-body text-ink-secondary">
             No articles are published yet.
           </p>
         )}

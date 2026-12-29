@@ -2,50 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Skills marquee: continuous right-to-left loop. Pauses on hover, on keyboard focus inside it, or
-   via its toggle (WCAG 2.2.2); under reduced motion it becomes a static, wrapped list. */
 @keyframes skills-marquee {
-  from {
-    transform: translateX(0);
-  }
   to {
     transform: translateX(-50%);
   }
 }
 
-.skills-marquee-track {
-  animation: skills-marquee 60s linear infinite;
-  will-change: transform;
+.skills-marquee-copy {
+  display: none;
 }
 
-.skills-marquee-viewport:hover .skills-marquee-track,
-.skills-marquee:focus-within .skills-marquee-track,
-.skills-marquee[data-paused] .skills-marquee-track {
-  animation-play-state: paused;
+@media (prefers-reduced-motion: no-preference) {
+  .skills-marquee[data-enhanced] .skills-marquee-viewport {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .skills-marquee[data-enhanced] .skills-marquee-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: 0;
+    animation: skills-marquee 75s linear infinite paused;
+  }
+
+  .skills-marquee[data-enhanced] .skills-marquee-list {
+    flex-wrap: nowrap;
+    padding-inline-end: 1.5rem;
+  }
+
+  .skills-marquee[data-enhanced] .skills-marquee-copy {
+    display: flex;
+  }
+
+  .skills-marquee:not([data-paused]) .skills-marquee-viewport[data-playing] .skills-marquee-track {
+    animation-play-state: running;
+  }
 }
 
-/* A stopped band keeps no compositor layer. */
-.skills-marquee[data-paused] .skills-marquee-track {
-  will-change: auto;
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .skills-marquee .skills-marquee-viewport[data-playing]:hover .skills-marquee-track {
+    animation-play-state: paused;
+  }
 }
 
-/* Items fade in and out at the band's edges. From 1360px the index rail sits in the left margin,
-   so the fade starts past it (on both edges, keeping the band symmetric) and nothing moves
-   beneath the rail's marks. */
-.skills-marquee-viewport {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-@media (min-width: 1360px) {
-  .skills-marquee-viewport {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 5rem,
-      #000 9rem,
-      #000 calc(100% - 9rem),
-      transparent calc(100% - 5rem)
-    );
+/* Keep the moving labels clear of the index rail on wide screens. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1360px) {
+  .skills-marquee[data-enhanced] .skills-marquee-viewport {
     mask-image: linear-gradient(
       to right,
       transparent 5rem,
@@ -56,43 +60,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skills-marquee-track {
-    animation: none;
-    will-change: auto;
-    flex-wrap: wrap;
-    row-gap: 0.75rem;
-    width: auto;
-    max-width: 75rem;
-    margin-inline: auto;
-    padding-inline: 1.5rem;
-  }
-  .skills-marquee-track > [aria-hidden='true'],
-  .skills-marquee-toggle {
-    display: none;
-  }
-  .skills-marquee-viewport {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) and (min-width: 640px) {
-  .skills-marquee-track {
-    padding-inline: 2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) and (min-width: 1024px) {
-  .skills-marquee-track {
-    padding-inline: 3rem;
-  }
-}
-
 /* ============================================================
    Design Tokens — Light (default) & Dark
    Warm paper by day, pitch black by night. Crimson actions and gold foil highlights.
-   Type roles live in tailwind.config.ts (fontSize); see DESIGN.md.
+   Type sizes are the --text-* variables; their line height and tracking sit beside them in
+   tailwind.config.ts (fontSize). See DESIGN.md.
    ============================================================ */
 :root {
   --color-night: #0a0a0a;
@@ -106,7 +78,40 @@
   --color-spark: #ff1e27;
   --color-foil: #ffd700;
 
-  --color-bg: #f6f5f1;
+  --color-paper: #f6f5f1;
+
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Buttons, links and cards: one time and one curve for every state, a softer time to let go of a press. */
+  --interact-time: 150ms;
+  --release-time: 300ms;
+  --interact-ease: var(--ease-out);
+  --arrow-shift: 2px;
+  --press-scale: 0.97;
+
+  --header-height: 4.5rem;
+  --banner-height: 0rem;
+
+  /* Every type size on the site. The first screen uses only headline, body and label. */
+  --text-headline: clamp(2.5rem, 1.9rem + 4.6vw, 6rem);
+  --text-heading: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-body: 1.125rem;
+  --text-label: 0.8125rem;
+
+  /* The page grid, defined once: 4 columns on phones and tablets, 12 from 1024px (below). */
+  --grid-columns: 4;
+  --grid-gap: 24px;
+  --grid-margin: 20px;
+  --grid-max: 1440px;
+}
+
+/* A page loading over the home page's night ground still waits on its own daylight paper. */
+:root,
+.js.light[data-ground] .pending-page:not(.pending-page--night) {
+  --color-bg: var(--color-paper);
   --color-surface: #fbfaf7;
   --color-elevated: #ffffff;
   --color-border: #e4e1d9;
@@ -118,17 +123,22 @@
   --color-accent-contrast: var(--color-on-crimson);
   --color-focus: var(--color-accent);
 
-  --dur-fast: 150ms;
-  --dur-base: 250ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --header-height: 4.5rem;
-  --banner-height: 0rem;
-
   color-scheme: light;
 }
 
-.dark {
+@media (min-width: 1024px) {
+  :root {
+    --grid-columns: 12;
+    --grid-margin: 72px;
+  }
+}
+
+/* The night theme, and in the light one the home page's first screen (see "Scroll stage") and the sheet
+   that stands in for it while it loads, with the bar above it. */
+.dark,
+.js.light[data-ground^='night'] body,
+.js.light .pending-page--night,
+.js.light:has(.pending-page--night) .site-bar {
   --color-bg: var(--color-night);
   --color-surface: #121212;
   --color-elevated: #181818;
@@ -175,7 +185,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-height) + var(--banner-height) + 1rem);
+    scroll-padding-top: calc(var(--header-height) + var(--banner-height) + 3rem);
     /* Keeps the layout still when the menu sheet locks scrolling and a classic scrollbar goes. */
     scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
@@ -261,25 +271,39 @@
 }
 
 @layer components {
-  /* Hero statement mask leaves room for the descenders as the balanced block rises. */
-  .statement-mask {
-    display: block;
-    overflow: hidden;
-    /* Descender room that the 1.04 line height alone would clip */
-    padding-bottom: 0.14em;
-    margin-bottom: -0.14em;
+  /* The page grid. A container sets the side margins; a grid lays its children on the columns, each
+     spanning the full width until it says otherwise; a subgrid hands the same lines to a nested block. */
+  .site-container {
+    width: 100%;
+    max-width: var(--grid-max);
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+  }
+  .site-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+  .site-subgrid {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  :is(.site-grid, .site-subgrid) > * {
+    grid-column: 1 / -1;
+  }
+
+  /* A letter of the hero headline (HeadlineLetters in components/motion/Reveal.tsx). */
+  .headline-letter {
+    display: inline-block;
   }
   /* Editorial article body (case studies + writing) */
   .prose-editorial {
     color: var(--color-text-secondary);
-    font-size: 1.0625rem;
-    line-height: 1.7;
-  }
-  .dark .prose-editorial {
-    line-height: 1.75;
+    font-size: var(--text-body);
+    line-height: 1.5;
   }
   .prose-editorial > * + * {
-    margin-top: 1.4em;
+    margin-top: 1.5rem;
   }
   .prose-editorial h2,
   .prose-editorial h3 {
@@ -287,19 +311,17 @@
     font-family: var(--font-fraunces), Georgia, serif;
     line-height: 1.2;
     letter-spacing: -0.01em;
-    margin-top: 2.2em;
-    margin-bottom: 0.2em;
+    margin-top: 3rem;
   }
   .prose-editorial h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-subheading);
   }
   .prose-editorial h3 {
-    font-size: 1.25rem;
+    font-size: var(--text-body);
   }
   .prose-editorial h4 {
     color: var(--color-text);
-    font-weight: 600;
-    margin-top: 1.8em;
+    font-weight: 500;
   }
   .prose-editorial a {
     color: var(--color-accent);
@@ -309,11 +331,11 @@
   }
   .prose-editorial strong {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: 500;
   }
   .prose-editorial ul,
   .prose-editorial ol {
-    padding-left: 1.25rem;
+    padding-left: 1.5rem;
   }
   .prose-editorial ul {
     list-style: none;
@@ -324,7 +346,7 @@
   .prose-editorial ul li::before {
     content: '';
     position: absolute;
-    left: -1.1rem;
+    left: -1.5rem;
     top: 0.7em;
     width: 6px;
     height: 1px;
@@ -334,30 +356,32 @@
     list-style: decimal;
   }
   .prose-editorial li + li {
-    margin-top: 0.5em;
+    margin-top: 0.5rem;
   }
   .prose-editorial pre {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 8px;
-    padding: 1rem 1.25rem;
+    padding: 1rem 1.5rem;
     overflow-x: auto;
     font-family: var(--font-geist-mono), monospace;
-    font-size: 0.875rem;
-    line-height: 1.55;
+    font-size: var(--text-label);
+    line-height: 1.5;
+  }
+  .prose-editorial pre code {
+    font: inherit;
   }
   .prose-editorial :not(pre) > code {
     font-family: var(--font-geist-mono), monospace;
-    font-size: 0.85em;
+    font-size: inherit;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    padding: 0.1em 0.35em;
+    padding: 0 0.25rem;
     border-radius: 4px;
   }
   .prose-editorial blockquote {
     border-left: 2px solid var(--color-accent);
-    padding-left: 1.25rem;
-    font-style: italic;
+    padding-left: 1.5rem;
     color: var(--color-text);
   }
 
@@ -375,7 +399,7 @@
   }
   .prose-editorial figcaption {
     margin-top: 0.5rem;
-    font-size: 0.8125rem;
+    font-size: var(--text-label);
     color: var(--color-text-muted);
   }
   .prose-editorial table {
@@ -383,17 +407,17 @@
     max-width: 100%;
     overflow-x: auto;
     border-collapse: collapse;
-    font-size: 0.9375rem;
+    font-size: var(--text-body);
   }
   .prose-editorial :is(th, td) {
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 1rem;
     border-bottom: 1px solid var(--color-border);
     text-align: start;
     vertical-align: top;
   }
   .prose-editorial th {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: 500;
   }
   .prose-editorial hr {
     border: 0;
@@ -428,18 +452,16 @@
 
   /* Legacy blog-post inline classes (migrated content) */
   .prose-editorial .blog-intro {
-    font-size: 1.2rem;
     color: var(--color-text);
-    line-height: 1.6;
   }
   .prose-editorial .blog-highlight {
     color: var(--color-text);
-    font-weight: 600;
+    font-weight: 500;
   }
   .prose-editorial .blog-serial {
     font-family: var(--font-geist-mono), monospace;
     color: var(--color-accent);
-    font-size: 0.75em;
+    font-size: var(--text-label);
     margin-right: 0.5rem;
     letter-spacing: 0.05em;
   }
@@ -451,12 +473,17 @@
     border-bottom: 1px solid color-mix(in srgb, var(--color-spark) 50%, transparent);
   }
   @media screen and (prefers-reduced-motion: no-preference) {
-    /* The leaf replaces the hero entrance on this load; it lifts off a settled page. */
-    .js:not([data-home-intro]) .statement-mask > span {
-      animation: statement-rise 0.8s var(--ease-out) 0.05s both;
+    /* The hero's one entrance: the headline letter by letter, the sentence, then the buttons, done
+       1.2s after it starts. On a first visit it waits for the title leaf to lift; dismissing the leaf
+       early drops the wait. `data-entered` keeps it to once per page load. */
+    .js:not([data-entered]) .headline-letter {
+      animation: letter-in 280ms var(--ease-out) calc(var(--entrance-wait, 0ms) + var(--wait, 0ms)) both;
     }
-    .js:not([data-home-intro]) .rise-in {
-      animation: rise-in 0.6s var(--ease-out) both;
+    .js:not([data-entered]) .rise-in {
+      animation: rise-in 280ms var(--ease-out) calc(var(--entrance-wait, 0ms) + var(--wait, 0ms)) both;
+    }
+    [data-home-intro='active'] {
+      --entrance-wait: 1450ms;
     }
     /* The rule draws, the title holds a beat, then the leaf lifts: done by 1.9s. The expiry in
        app/layout.tsx must stay later than that. */
@@ -484,10 +511,276 @@
     transform: translateY(var(--reveal-y, 16px));
   }
 
-  /* Hero portrait: from lg it never grows taller than the first screen can hold. */
+  /* The photo has clear space around the figure (12% on the left, 3% on the right), so each layout
+     offsets the box to align the visible figure rather than the file's edge. */
+  .hero-portrait {
+    --portrait-width: min(86vw, 26rem);
+    position: relative;
+    left: calc(var(--portrait-width) * -0.048);
+    width: var(--portrait-width);
+    aspect-ratio: 892 / 950;
+    justify-self: center;
+    /* Room above for the cards that rise behind the figure. */
+    margin: 3rem 0 -3rem;
+  }
+  /* The sleeve ends on the page's right margin. The block margins keep the portrait from stretching
+     the text rows, and their difference centres the figure on the headline-to-button block. `90vw - 36rem` narrows it
+     quickly toward 1024px, where the headline reaches furthest across. */
   @media (min-width: 1024px) {
     .hero-portrait {
-      max-width: max(16rem, calc((100svh - var(--header-height) - var(--banner-height) - 15rem) * 0.8));
+      --portrait-width: min(41vw, 90vw - 36rem, 37rem, max(28rem, (100svh - var(--header-height) - var(--banner-height)) * 0.73));
+      left: 0;
+      justify-self: end;
+      margin: -4.5rem calc(var(--portrait-width) * -0.028) -7.5rem 0;
+    }
+  }
+
+  .portrait-photo,
+  .portrait-particles {
+    pointer-events: none;
+    filter: brightness(1.2);
+  }
+
+  /* Interaction (public site): hover is a change of colour, with a nudge of the arrow where there is one;
+     a press gives at once and comes back softly; focus is the ring in the base styles. */
+  .site :is(a, button, summary) {
+    -webkit-tap-highlight-color: transparent;
+    transition-property: color, background-color, border-color, text-decoration-color, opacity, transform, scale;
+    transition-duration: var(--interact-time), var(--interact-time), var(--interact-time), var(--interact-time),
+      var(--interact-time), var(--interact-time), var(--release-time);
+    transition-timing-function: var(--interact-ease);
+  }
+  .site .arrow {
+    --go: var(--arrow-shift) 0;
+    transition: translate var(--interact-time) var(--interact-ease), color var(--interact-time) var(--interact-ease);
+  }
+  .site .arrow--back {
+    --go: calc(var(--arrow-shift) * -1) 0;
+  }
+  .site .arrow--out {
+    --go: var(--arrow-shift) calc(var(--arrow-shift) * -1);
+  }
+  .site .arrow--down {
+    --go: 0 var(--arrow-shift);
+  }
+  .site .arrow--up {
+    --go: 0 calc(var(--arrow-shift) * -1);
+  }
+  /* A card answers as one when the pointer is on any of its links. */
+  @media (hover: hover) {
+    .site .card:has(a:hover) .card-frame {
+      border-color: var(--color-text-muted);
+    }
+    .site .card:has(a:hover) .card-title,
+    .site .card-title:hover {
+      color: var(--color-accent);
+    }
+    .site .prose-editorial a:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site :is(a, button, summary):active:not([aria-disabled='true']) {
+      scale: var(--press-scale);
+      transition-duration: var(--interact-time), var(--interact-time), var(--interact-time), var(--interact-time),
+        var(--interact-time), var(--interact-time), 0s;
+    }
+    .site :is(a, button):focus-visible .arrow {
+      translate: var(--go);
+    }
+    @media (hover: hover) {
+      .site :is(a, button):hover .arrow,
+      .site .card:has(a:hover) .arrow {
+        translate: var(--go);
+      }
+    }
+  }
+  /* On a coloured band the red ring would vanish. */
+  .on-colour :focus-visible {
+    outline-color: currentColor;
+  }
+
+  /* A button that reports on its own work (components/ui/ActionButton.tsx). Its faces share one cell. */
+  button.action-button {
+    display: inline-grid;
+  }
+  .action-face {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .action-face[data-shown] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--interact-time) var(--interact-ease);
+  }
+  .action-button[data-state='loading'] {
+    cursor: progress;
+  }
+  .action-button[data-state='success'],
+  .action-button[data-state='success']:hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+  .action-button[data-state='error'],
+  .action-button[data-state='error']:hover {
+    border-color: currentColor;
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+  .action-button[data-state='error']:hover {
+    color: var(--color-accent-hover);
+  }
+  .action-spinner {
+    animation: action-spin 900ms linear infinite;
+  }
+
+  /* Scroll stage (components/motion/ScrollStage.tsx): the home page's scroll-linked motion. It writes only
+     opacity and transform. `data-scroll-motion` and `data-ground` are set where motion is welcome; without
+     them, or without scripts, every section simply stands in place. */
+  .scroll-ground,
+  .bar-ground,
+  .glance-line {
+    display: none;
+  }
+  .scroll-ground {
+    position: fixed;
+  }
+  .bar-ground {
+    position: absolute;
+  }
+  .js.light[data-ground] .scroll-ground,
+  .js.light[data-ground] .site-bar[data-scrolled] .bar-ground,
+  .js.light[data-ground]:has(.pending-page) .bar-ground {
+    display: block;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-paper);
+  }
+  .scroll-ground > span,
+  .bar-ground > span {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-night);
+  }
+  /* While the ground is between the two, quiet greys and red would fall below 4.5:1, so all text is full ink. */
+  .js.light[data-scroll-motion][data-ground$='mix'] body {
+    --color-text-secondary: var(--color-text);
+    --color-text-muted: var(--color-text);
+    --color-focus: var(--color-text);
+  }
+  .js.light[data-ground$='mix'] .text-accent {
+    color: var(--color-text);
+  }
+  [data-ground-turning] *,
+  [data-ground-turning] *::before,
+  [data-ground-turning] *::after {
+    transition: none !important;
+  }
+
+  .js[data-scroll-motion] [data-drift] {
+    will-change: transform;
+  }
+
+  /* "At a glance" holds for one screen of scrolling while its figures take turns in one place. */
+  .js[data-scroll-motion] .glance {
+    height: 200svh;
+    border: 0;
+    background: none;
+  }
+  .js[data-scroll-motion] .glance-pin {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-items: center;
+    height: 100svh;
+  }
+  .js[data-scroll-motion] .glance [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js[data-scroll-motion] .glance-now {
+    max-width: 20ch;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: var(--text-heading);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .js[data-scroll-motion] .glance-steps {
+    grid-template-rows: auto auto;
+  }
+  .js[data-scroll-motion] .glance-steps > [data-reveal] {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  .js[data-scroll-motion] .glance-step > :first-child {
+    font-size: var(--text-headline);
+    line-height: 1.04;
+  }
+  .js[data-scroll-motion] .glance-step > :last-child {
+    max-width: none;
+    font-size: var(--text-body);
+  }
+  .js[data-scroll-motion] .glance [data-reveal] ~ [data-reveal] > .glance-step {
+    opacity: 0;
+  }
+  .js[data-scroll-motion] .glance-line {
+    display: block;
+    height: 1px;
+    background-color: var(--color-border);
+  }
+  .glance-line > span {
+    display: block;
+    height: 100%;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (min-width: 1024px) {
+    .js[data-scroll-motion] .glance .site-grid > :first-child {
+      grid-column: 1 / span 6;
+    }
+    .js[data-scroll-motion] .glance-steps {
+      grid-column: 8 / -1;
+    }
+  }
+
+  /* The 3D cards behind the figure. The box matches STAGE in components/sections/work-fan.ts. */
+  .work-fan {
+    position: absolute;
+    left: calc(var(--portrait-width) * 0.02);
+    top: calc(var(--portrait-width) * -0.32);
+    width: calc(var(--portrait-width) * 1.2);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .work-fan > :is(canvas, img),
+  .work-fan > noscript > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .portrait-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  .dark :is(.portrait-photo, .portrait-particles) {
+    /* Brighter at night: the dark jacket sinks into the page, so the face has to carry it. */
+    filter: brightness(1.22);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not(.light) :is(.portrait-photo, .portrait-particles) {
+      filter: brightness(1.22);
     }
   }
 
@@ -705,13 +998,6 @@
     }
   }
 
-  /* The italic face serves only the About pull quote, always below the fold, so it is fetched once
-     the page has settled (DeferredItalic); until then the quote borrows the roman face. Scoped to
-     `.js`: without scripts the italic simply loads. */
-  .js:not([data-italic-ready]) .font-display-italic {
-    font-family: var(--font-fraunces), Georgia, serif;
-  }
-
   /* Architecture pipeline: stacked by default; a row only once the panel gives every node about
      8.25rem plus a 1.5rem connector gap. In a row, nodes share equal grid columns and each
      connector sits centred in the gap after its node, so the last node is no wider than the rest.
@@ -722,7 +1008,7 @@
   .arch-pipeline {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
   .arch-step {
     display: flex;
@@ -790,9 +1076,10 @@
   @media print {
     .js [data-reveal],
     .js .rise-in,
-    .js .statement-mask > span {
+    .js .headline-letter {
       opacity: 1 !important;
       transform: none !important;
+      filter: none !important;
       animation: none !important;
       transition: none !important;
     }
@@ -915,7 +1202,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(var(--rise-y, 16px));
+    transform: translateY(16px);
   }
 }
 
@@ -939,12 +1226,17 @@
   }
 }
 
-@keyframes statement-rise {
-  from {
-    transform: translateY(calc(100% + 0.2em));
-  }
+@keyframes action-spin {
   to {
-    transform: translateY(0);
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em);
+    filter: blur(6px);
   }
 }
 

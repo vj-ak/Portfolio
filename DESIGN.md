@@ -23,62 +23,45 @@ colors:
   bright-red: "#ff5d64"
   gold-foil: "#ffd700"
 typography:
-  display:
+  headline:
     fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(2rem, 1.65rem + 2.4vw, 3.75rem)"
+    fontSize: "clamp(2.5rem, 1.9rem + 4.6vw, 6rem)"
     fontWeight: 400
     lineHeight: 1.04
-    letterSpacing: "-0.01em"
-  h1:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(2rem, 1.4rem + 2.6vw, 3.25rem)"
-    fontWeight: 400
-    lineHeight: 1.08
     letterSpacing: "-0.015em"
-  h2:
+  heading:
     fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(1.5rem, 1.15rem + 1.75vw, 2.25rem)"
+    fontSize: "clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem)"
     fontWeight: 400
-    lineHeight: 1.12
+    lineHeight: 1.1
     letterSpacing: "-0.01em"
-  title:
+  subheading:
     fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem)"
-    fontWeight: 400
-    lineHeight: 1.16
-    letterSpacing: "-0.005em"
-  h3:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem)"
+    fontSize: "clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem)"
     fontWeight: 400
     lineHeight: 1.2
-  stat:
-    fontFamily: "Fraunces, Georgia, serif"
-    fontSize: "clamp(1.75rem, 1.2rem + 2vw, 2.75rem)"
-    fontWeight: 400
-    lineHeight: 1
-  lead:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)"
-    fontWeight: 400
-    lineHeight: 1.55
+    letterSpacing: "-0.005em"
   body:
     fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1.0625rem"
+    fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.65
-  prose:
-    fontFamily: "Geist, system-ui, sans-serif"
-    fontSize: "1.0625rem"
+    lineHeight: 1.5
+  label:
+    fontFamily: "Geist Mono, ui-monospace, monospace"
+    fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.5
+    letterSpacing: "0.05em"
+  pull-quote:
+    fontFamily: "Fraunces Italic, Georgia, serif"
+    fontWeight: 400
   caption:
     fontFamily: "Geist, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "0.02em"
-  label:
+  studio-label:
     fontFamily: "Geist Mono, ui-monospace, monospace"
     fontSize: "0.8125rem"
     fontWeight: 400
@@ -112,14 +95,12 @@ rounded:
   lg: "12px"
   full: "9999px"
 spacing:
+  "1": "0.25rem"
+  "2": "0.5rem"
+  "4": "1rem"
   "6": "1.5rem"
-  "8": "2rem"
   "12": "3rem"
-  "16": "4rem"
-  "20": "5rem"
   "24": "6rem"
-  "30": "7.5rem"
-  "32": "8rem"
 components:
   button-primary:
     backgroundColor: "{colors.night-red}"
@@ -135,7 +116,7 @@ components:
     textColor: "{colors.lamplit-ink}"
     typography: "{typography.label}"
     rounded: "{rounded.full}"
-    padding: "6px 20px"
+    padding: "4px 16px"
     height: "36px"
   button-ghost:
     textColor: "{colors.press-ink}"
@@ -157,25 +138,22 @@ components:
     height: "2px"
   tag:
     textColor: "{colors.faded-ink}"
-    typography: "{typography.eyebrow}"
+    typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "4px 10px"
+    padding: "4px 8px"
   certification-issuer:
-    backgroundColor: "{colors.paper-surface}"
     textColor: "{colors.faded-ink}"
-    typography: "{typography.eyebrow}"
-    rounded: "{rounded.sm}"
-    padding: "4px 10px"
+    typography: "{typography.label}"
   certification-code:
     backgroundColor: "{colors.gold-foil}"
     textColor: "{colors.night-paper}"
-    typography: "{typography.eyebrow}"
+    typography: "{typography.label}"
     rounded: "{rounded.sm}"
-    padding: "4px 10px"
+    padding: "4px 8px"
   input-underline:
     textColor: "{colors.press-ink}"
     typography: "{typography.body}"
-    padding: "12px 0"
+    padding: "8px 0"
   figure-frame:
     backgroundColor: "{colors.paper-surface}"
     rounded: "{rounded.lg}"
@@ -193,7 +171,7 @@ components:
   cms-button-primary:
     backgroundColor: "{colors.night-red}"
     textColor: "{colors.lamplit-ink}"
-    typography: "{typography.label}"
+    typography: "{typography.studio-label}"
     rounded: "{rounded.md}"
     padding: "0 14px"
     height: "36px"
@@ -201,19 +179,19 @@ components:
     backgroundColor: "{colors.proof-red}"
   cms-button-secondary:
     textColor: "{colors.press-ink}"
-    typography: "{typography.label}"
+    typography: "{typography.studio-label}"
     rounded: "{rounded.md}"
     padding: "0 14px"
     height: "36px"
   cms-button-quiet:
     textColor: "{colors.faded-ink}"
-    typography: "{typography.label}"
+    typography: "{typography.studio-label}"
     rounded: "{rounded.md}"
     padding: "0 14px"
     height: "36px"
   cms-button-danger:
     textColor: "{colors.proof-red}"
-    typography: "{typography.label}"
+    typography: "{typography.studio-label}"
     rounded: "{rounded.md}"
     padding: "0 14px"
     height: "36px"
@@ -279,14 +257,14 @@ The site is set like a privately printed monograph about one engineer's work. It
 
 The system is built for evaluation, not spectacle. It is calm, exact and literate, giving a technical reader room to judge the work. Body text stays quiet and within a reading measure, Fraunces headlines scale fluidly, and Geist Mono is reserved for things a reader scans or measures. Both themes are first-class: warm paper by day and pitch black at night, chosen by the visitor's system setting or the theme toggle.
 
-Motion is restrained and editorial. On the first direct homepage visit in a tab, a black title leaf draws a crimson rule split by a gold lightning stroke and lifts away from the settled hero. On visits without the leaf, the hero headline rises as one balanced block from behind a mask. A hairline grows under the active link, and transitions ease out on the same curve. Between pages, a 2px red proof line draws along the foot of the top bar while the next page loads, and that page waits beneath it set in blind, so it fills in where it will stand. When a visitor asks for less motion, both entrances are skipped and the proof line waits in place.
+Motion is restrained and editorial. On the first direct homepage visit in a tab, a black title leaf draws a crimson rule split by a gold lightning stroke and lifts away as the hero arrives. The hero has one entrance, 1.2s in all: the headline comes in letter by letter (a short rise, a fade and a 6px blur, up to 30ms apart), then the sentence, then the buttons. It plays once per page load. A hairline grows under the active link, and transitions ease out on the same curve. Between pages, a 2px red proof line draws along the foot of the top bar while the next page loads, and that page waits beneath it set in blind, so it fills in where it will stand. When a visitor asks for less motion, both entrances are skipped and the proof line waits in place.
 
 **Key Characteristics:**
 - Warm paper by day, pitch black at night, crimson for action and gold foil for distinction.
-- Fraunces at regular weight speaks, Geist explains, and Geist Mono labels.
+- Three voices in five sizes: Fraunces for headings, Geist for text, Geist Mono for labels, numbers and code.
 - Hairline-ruled ledgers replace cards, and tonal steps replace shadows.
 - Actions are pills, figures have 12px corners, and labels have 4px corners.
-- Pages use a 75rem (1200px) container on a 12-column grid with one 32px gutter, and a two-step rhythm: 96–128px opens a chapter, 64–80px continues one.
+- Pages sit on one 12-column grid (24px gap, 72px margins; 4 columns and 20px margins below 1024px), space everything on one scale (4, 8, 16, 24, 48, 96px), and open every home section with 96px.
 
 ## Colors
 
@@ -315,72 +293,74 @@ Warm paper and pitch black ground the two themes. The supplied crimson and red v
 
 ## Typography
 
-**Display Font:** Fraunces, with Georgia and serif fallbacks, self-hosted from `app/fonts` through `next/font/local`, pinned to weight 400 with its optical-size (`opsz`) axis kept. The roman is preloaded as `--font-fraunces` (`font-display`). The italic is a separate, non-preloaded file, `--font-fraunces-italic` (`font-display-italic`), used only by the About pull quote: `DeferredItalic` fetches it once that page has loaded and gone idle, and the quote borrows the roman face until then (it sits below the fold, so the swap is never seen).
-**Body Font:** Geist, with system-ui and sans-serif fallbacks, self-hosted as `--font-geist-sans`.
-**Label/Mono Font:** Geist Mono, with ui-monospace and monospace fallbacks, self-hosted as `--font-geist-mono`.
-**Font files:** trimmed copies with their OFL licences beside them in `app/fonts`. Each keeps the latin range (Geist and Geist Mono also keep arrows and math signs) and only the weights the site sets: Fraunces 400, Geist and Geist Mono 400–600. Together they weigh about 126 KB, against 285 KB for the full families. Rule: a new weight or script means regenerating the file, not reaching for `font-bold`.
+**Display font:** Fraunces, with Georgia and serif fallbacks, as `--font-fraunces` (`font-display`). It sets the name, every heading, stat figures and ledger titles, always at 400.
+**Body font:** Geist, with system-ui and sans-serif fallbacks, as `--font-geist-sans`. It sets paragraphs, facts and captions.
+**Label font:** Geist Mono, with ui-monospace and monospace fallbacks, as `--font-geist-mono` (`font-mono`). It sets buttons, navigation, metadata, tags, numbers and code.
+**Italic:** Fraunces italic (`--font-fraunces-italic`, `font-display-italic`) sets only the About pull quote. It sits below the fold, so it isn't preloaded; the other three are. All are self-hosted from `app/fonts` through `next/font/local`.
+**Font files:** trimmed copies with their OFL licences beside them in `app/fonts`. Each keeps the latin range (Geist and Geist Mono also keep arrows and math signs): Fraunces 400, Geist and Geist Mono 400–600. Rule: a new weight or script means regenerating the file, not reaching for `font-bold`.
 
-Fraunces gives headlines a literate, slightly soft serif voice without becoming bold. Optical sizing is automatic, so the hero uses a higher-contrast display cut as it grows toward 60px, while 20px headings get the sturdier text cut. Geist carries explanation cleanly at 17px. Geist Mono labels controls and data and is set in uppercase with open tracking. Headings use balanced wrapping; paragraphs, list items, quotes and captions use pretty wrapping. Leading opens as size falls: 1.04 for display, 1.08 for h1, 1.12 for h2, 1.16 for title, 1.2 for h3, then 1.55–1.7 for reading text.
-
-The night theme compensates for light-on-dark halation. Body text gains 0.005em of tracking, Geist Mono steps up to weight 450, and article prose opens to 1.75 leading.
+Large text is tight in leading and tracking, and both open as size falls. Headings use balanced wrapping; paragraphs, list items, quotes and captions use pretty wrapping. In the night theme, body text gains 0.005em of tracking.
 
 ### Hierarchy
-- **Display** (400, clamp(2rem, 1.65rem + 2.4vw, 3.75rem), 1.04, -0.01em): the home hero headline only. It scales with the viewport so the transition from the stacked layout to the desktop columns does not shrink the type.
-- **H1** (400, clamp(2rem, 1.4rem + 2.6vw, 3.25rem), 1.08, -0.015em): page titles for case studies, articles, the writing index and the 404.
-- **H2** (400, clamp(1.5rem, 1.15rem + 1.75vw, 2.25rem), 1.12, -0.01em, maximum 20ch): every home section title, including the About statement and the Contact heading (16ch).
-- **Title** (400, clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem), 1.16, -0.005em): featured project titles, one step above the ledger rows they lead.
-- **H3** (400, clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem), 1.2): ledger rows, capability and credential groups, the "All projects" heading, case-study block headings, word-valued stats, the italic pull quote and the footer tagline.
-- **Stat** (400, clamp(1.75rem, 1.2rem + 2vw, 2.75rem), 1, tabular numerals): numeric figures only, always paired with a Caption label no wider than 22ch. Word values such as "Days → minutes" use H3 so they never overflow their column.
-- **Lead** (Geist 400, clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem), 1.55, maximum 34em): intros and summaries, one paragraph per page section. It is not used for running text.
-- **Body** (Geist 400, 1.0625rem/17px, 1.65, maximum 34em): the default text style, including case-study narrative.
-- **Prose** (Geist 400, 17px, 1.7 by day and 1.75 by night, maximum 35rem): article bodies, with Fraunces h2 and h3 inside.
-- **Caption** (Geist 400, 0.8125rem/13px, 1.5, 0.02em): figure captions, fact values, the footer email and links, and the experience company line.
-- **Label** (Geist Mono 400, 13px, 1.5, 0.05em, uppercase): buttons, navigation links and text actions. On Button Red it is set at 500.
-- **Eyebrow** (Geist Mono 400, 0.75rem/12px, 1.4, 0.05em, uppercase): metadata such as dates, reading time and categories, plus tag chips, form-field labels, definition terms, diagram kind labels and footer column headings.
+The five public sizes are CSS variables in `app/globals.css`; `tailwind.config.ts` pairs each with its line height, tracking and weight as `text-<name>`. The first screen uses only headline, body and label.
+- **Headline** (`--text-headline`, Fraunces 400, clamp(2.5rem, 1.9rem + 4.6vw, 6rem), 1.04, -0.015em): the hero headline only, 48px on a 390px phone and 96px at 1440px.
+- **Heading** (`--text-heading`, Fraunces 400, clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem), 1.1, -0.01em): page titles, home section titles (maximum 20ch) and stat figures.
+- **Subheading** (`--text-subheading`, Fraunces 400, clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem), 1.2, -0.005em): project and article titles, ledger rows, case-study blocks, article h2, the pull quote and the footer tagline.
+- **Body** (`--text-body`, Geist 400, 1.125rem/18px, 1.5, maximum 27.5em): leads, paragraphs, article prose, and form fields. At 500 it sets project-index titles, diagram node names, article h4 and `strong`. The name in the top bar and article h3 take this size in Fraunces.
+- **Label** (`--text-label`, 400, 0.8125rem/13px, 1.5): everything small. Geist Mono for buttons, navigation, metadata, tags, numbers and code blocks; Geist for captions and fact values. Uppercase labels are tracked at 0.05em; on Button Red the label is 500.
+
+The Studio keeps its own roles, including Caption (Geist 13px), Studio label (Geist Mono 13px uppercase), Eyebrow (Geist Mono 12px uppercase) and H3 (Fraunces, 20–24px):
 - **Studio title** (Fraunces 400, 1.75rem/28px, 1.25): Studio page titles (`PageHeader`), a fixed size rather than the fluid H1. Studio dialog and empty-state titles and the Studio wordmark also speak in Fraunces, at 18–24px.
 - **Manuscript title** (Fraunces 400, 2.75rem/44px, or 2.25rem/36px below 640px, 1.08): the article's title as it is written in the Studio editor. The subtitle beneath it is Fraunces at 1.375rem/22px in Faded Ink.
-- **Control** (Geist 400, 0.875rem/14px, 1.25rem leading): Studio only, for navigation, fields, tabs, ledger rows and notices; hints and row sublines drop to 12px. Beyond the Regular Weight Rule's list, and only inside the Studio, section headings take Geist 600, row titles Geist 500, the Desk's counts Geist Mono 500 and proof-mark counts Geist Mono 600.
+- **Control** (Geist 400, 0.875rem/14px, 1.25rem leading): Studio only, for navigation, fields, tabs, ledger rows and notices; hints and row sublines drop to 12px. Only inside the Studio, section headings take Geist 600, row titles Geist 500, the Desk's counts Geist Mono 500 and proof-mark counts Geist Mono 600.
 
 ### Named Rules
-**The Regular Weight Rule.** Fraunces is always set at 400. Hierarchy comes from the fluid size scale and space, never from bold. The only heavier weights are Geist 500 for architecture-diagram node names, Geist 600 for `strong` and `h4` in prose, and Geist Mono 500 for labels on Button Red.
+**The Two Weights Rule.** Fraunces is always 400; Geist and Geist Mono are 400 or 500. Hierarchy comes from the five sizes and from space, never from a heavier weight.
 
-**The Three Voices Rule.** Fraunces speaks, Geist explains and Geist Mono labels. Mono belongs to things a reader scans or measures: controls, dates, counts, tags, code and technology names. Names, emails and places are sans.
+**The Three Voices Rule.** Fraunces speaks, Geist explains and Geist Mono labels. Mono belongs to things a reader scans or measures; names, emails and places are not mono.
 
 **The Title-First Rule.** A heading is the first thing in its block. Metadata such as dates, categories and roles follows the title in a meta row, and no label, kicker or number sits above a heading.
 
 ## Layout
 
-- **Page:** a centred container with a maximum width of 75rem (1200px). Side padding is 24px, rising to 32px from 640px and 48px from 1024px.
+- **Page:** `.site-container` (`Container`) centres the page at up to 1440px with 72px side margins, or 20px below 1024px.
 - **Home order:** statement → at a glance → Selected work → Experience → About → How I work → tools band → Credentials → Writing → Contact. The work leads and the person follows the proof. The index rail, mobile menu and footer index read the same order from `chapters` in `lib/site.ts`.
-- **Grid:** 12 columns from 1024px with one 32px gutter. Two alignment lines run down every page:
+- **Grid:** 12 equal columns with a 24px gap from 1024px, and 4 columns below that. The values live once, as `--grid-columns`, `--grid-gap`, `--grid-margin` and `--grid-max` in `app/globals.css`. `.site-grid` lays its children on the columns, each full width until it sets a span; `.site-subgrid` hands the same lines to a nested block. In development, G toggles an overlay of the columns; production builds leave its code out. Three lines run down every page:
+  - **Column 1** is the page edge: the logo, headlines, leads, buttons and article text all start there.
   - **Column 4** is the ledger content line. Experience, writing, capability, credential, case-study and where-next rows put their meta or label in columns 1–3 and their content from column 4.
-  - **Column 8** is the second-column line: the hero portrait, featured-project text, the About facts and the contact form start there.
-  - Splits are 7/5 (hero; featured work, mirrored on alternate projects), 6 + 5 from column 8 (About, Contact), 3/9 (ledgers) and 4/8 (the at-a-glance strip). Below 1024px layouts stack, title first.
+  - **Column 8** is the second-column line: featured-project text, the About facts and the contact form start there.
+  - Splits are 6 + 6 (hero), 7/5 (featured work, mirrored on alternate projects), 6 + 5 from column 8 (About, Contact), 3/9 (ledgers) and 4/8 (the at-a-glance strip). Below 1024px layouts stack, title first; ledgers keep 1/3 on the 4-column grid.
+- **Spacing:** one scale for every gap, margin and padding on public pages: 4, 8, 16, 24, 48 and 96px (Tailwind's 1, 2, 4, 6, 12, 24). Sizes such as the 72px top bar, 44px targets and icons are not spacing.
 - **Vertical rhythm** (`components/ui/Section.tsx`):
-  - A `chapter` section opens a part of the page with 96px above it (128px from lg). A `continue` section follows a related one with 64px (80px). Sections carry top space only, so gaps never double. On home, Work, Experience, About, Writing and Contact open chapters; How I work and Credentials continue About.
-  - Every section heading sits 64px above its content, and a title and its intro are 16px apart.
-  - Featured projects are 64px apart (96px from lg), and "All projects" opens 96px (128px) below them.
-  - Case studies group their blocks into context, build and outcome ledgers. Blocks inside a group sit 80px apart (40px either side of the rule); each group closes with its own rule and the next opens 48px (64px) later.
-  - The footer begins 120px below the last section and has 64px of internal padding.
-- **Measure:** leads and body paragraphs stop at 34em (`max-w-measure`), about 70 characters of Geist at 17px, and h2 titles stop at 20ch. Measures are set in em because Geist's `1ch` is only about 0.66em; the old 68ch measure ran 90–100 characters. Articles centre a 44rem column for the back link, title, meta row, lead image and closing links, and the prose inside it stops at 35rem (`max-w-prose`), about 65–75 characters.
+  - Every home section, and the tools band, opens 96px below the one before it, twice the 48px between a heading and its content, so a heading always belongs to what follows. Sections carry top space only, so gaps never double.
+  - Section headings sit 48px above their content, with 16px between the title and intro.
+  - Featured projects are 48px apart (96px from lg), and "All projects" opens 96px below them.
+  - Case studies group their blocks into context, build and outcome ledgers, with 48px either side of each rule.
+  - The footer begins 96px below the last section and has 48px of internal padding.
+- **Measure:** no line of text reaches 65 characters. Leads, body paragraphs and row titles stop at 27.5em (`max-w-measure`), article prose at the same measure (`max-w-prose`, 30.9375rem), and h2 titles at 20ch. Measures are set in em because Geist's `1ch` is only about 0.66em. Articles start on column 1: the title, lead image and prose take columns 1–8, and the closing links use the full ledger.
 - **Fixed chrome:**
   - A 72px top bar uses `--header-height`.
   - An optional 40px announcement bar sits above it using `--banner-height`, which is 0 when hidden.
-  - On the home page from 1360px, an index rail sits in the left margin, where content starts at least 48px clear of its marks. Below that width the margin can't hold it, so it hides.
-  - Anchor jumps land the section heading 48px below the top bar: `scroll-padding-top` clears the bars, and each section's negative scroll margin cancels its own top space.
+  - On the home page from 1360px, an index rail sits in the left margin, 8px from the screen edge and 24px clear of the content. Below that width it hides.
+  - Anchor jumps land the section heading 48px below the top bar: `scroll-padding-top` clears the bars plus 48px, and each section's negative scroll margin cancels its own top space.
 - **Breakpoints:** Tailwind's sm (640px), md (768px) and lg (1024px), plus 1360px for the index rail. Two components respond to their own width through container queries instead: the architecture diagram, and the top bar, whose thresholds are in rem so they follow the visitor's text size.
 - **Adaptation:**
-  - The hero fits the first screen at laptop heights: from lg its portrait never grows taller than the viewport allows (`.hero-portrait`), and from 640px to 1023px the portrait sits beside its facts at 5:7 (two grid tracks, one gap).
-  - Ledger rows keep the title first in reading order. Their meta column moves beside it from sm (experience), md (capabilities, credentials, where-next rows) or lg (writing). Below sm, an experience row is content beside its icon (two tracks, one gap), never a twelve-column grid.
-  - Twelve-column grids start at sm or later, where eleven gaps still fit at 200% text; below that, layouts use one or two tracks.
-  - The footer is two columns on phones (Index beside Elsewhere), a tagline row over three equal columns from 768px, and 5/3/2/2 from 1024px.
+  - The first screen holds one headline, one sentence and one button, in that order. The headline has its own full-width row with clear space around it. Below it, the sentence and actions sit in columns 1–6 and the portrait (brightened 20% by day and 22% by night) stands waist-up on the right, about three quarters of the first screen's height (at most 37rem wide), its sleeve ending on the page's right margin and the figure centred on the headline-to-button block; the headline passes over its empty upper corner. Under 1024px it follows the actions, centred, and on phones it takes 86% of the screen's width. Role, availability and the hero facts wait in a hairline-topped strip directly below the first screen. The check: blur a screenshot by 10px, and the headline and the red button should still lead. The loading state keeps the same grid.
+  - The hero and social preview use the same portrait. In the hero (`profile-pixels.webp`) it reads as a screen image: square pixels on a fine grid with a faint scan line every third row, over a darker solid copy so the page never shows through the face. Colour is about a quarter desaturated, so skin stays natural, and the shirt's highlights are held back. The outline is feathered, more widely down the sleeves, and toward the waist pixels switch off at random while the rest turn transparent, so the figure scatters without an edge. The social preview uses an earlier, finer halftone (`profile-halftone.webp`). Both dissolve into the page rather than sitting in a frame. The hero blends as ink on light paper and as highlights against Night Paper.
+  - Behind the figure, the featured projects open as a fan of five glass cards (`WorkFan.tsx`, drawn by `work-fan.ts`), each carrying a stock photo for its project's subject (`lib/data/work-cards.ts` lists sources; all CC0). The cards have real thickness, rounded corners, a bright tinted edge, curved reflections and a soft shadow, the one place the hero leaves flat paper. The fan stays right of the headline and inside the page edge, and is decorative: Selected work lists and links the same projects.
+  - The fan loads after the text and the portrait's entrance, caps the pixel ratio at 2, turns slightly toward a mouse, and draws only while something moves and it is on screen. `still.webp`, rendered from the same scene, stands in for reduced motion, forced colours, no WebGL 2 and no scripts. Regenerate it when the scene or its photos change.
+  - **Scroll stage** (`ScrollStage.tsx`, "Scroll stage" in `globals.css`): on the home page motion follows the scroll position, never a timer, so it runs backward too. In the light theme the page opens on night ground, and one layer's opacity turns it to paper between 10% and 85% of the way out of the first screen; the dark theme stays dark. No ink reads on the greys between, so the change steps over them, the ink turns over at that step, and quiet greys and red become full ink until it is done: page text never falls below 4.5:1. In the hero the cards drift slower than the text and the portrait faster.
+  - "At a glance" then pins for one screen (`position: sticky`) while its figures take turns at Headline size over a hairline that fills. Only transform and opacity are written, from one shared animation frame (`lib/scroll-frame.ts`), and scrolling stays the browser's own. Reduced motion, forced colours, windows under 480px tall and no scripts get every section standing in place.
+  - Once the portrait loads, Three.js samples its colors and assembles the image from WebGL particles in one second, then hands back to the static photo. Reduced motion, forced colors, and browsers without WebGL 2 get the static photo.
+  - Ledger rows keep the title first in reading order. Their meta column moves beside it from sm (experience), md (capabilities, credentials, where-next rows) or lg (writing). On the 4-column grid the meta takes column 1 and the content columns 2–4; below that breakpoint they stack.
+  - The footer is two columns on phones (Index beside Elsewhere), a tagline row over a 1/1/2 split from 768px, and 5/3/2/2 from 1024px.
   - The mobile menu sheet scrolls when the screen is short, such as at 200% zoom or in landscape.
 - **Touch targets:** below lg every control offers at least a 44×44px hit area. Small marks keep their look and gain the area from `.tap-target`; buttons use `min-h-11`; footer list links get 44px rows.
-- **Density:** comfortable and content-first. Ledger rows use 16–24px of vertical padding: 16 for facts and credentials, 20 for the project index, 24 for experience, writing, capability and where-next rows. Supporting columns stay narrow.
+- **Density:** comfortable and content-first. Ledger rows use 16–24px of vertical padding: 16 for facts, courses and the project index, 24 for experience, writing, capability, exam-certification, award and where-next rows. Supporting columns stay narrow.
 
 **The Hairline Ledger Rule.** Projects, roles, posts, capabilities, credentials, facts, where-next links and footer links are ledgers. Each uses full-width rows separated by 1px Hairline Rules and ends with a final rule, never a card grid.
 
-**The Two Lines Rule.** Ledger content starts on column 4 and second columns start on column 8, across one 32px gutter. A new section aligns to these lines instead of inventing its own split.
+**The Two Lines Rule.** Ledger content starts on column 4 and second columns start on column 8, across one 24px gap. A new section aligns to these lines instead of inventing its own split.
 
 ## Elevation & Depth
 
@@ -396,7 +376,7 @@ The system is flat and ruled. Depth comes from three tonal steps: Warm Paper, Pa
 ## Shapes
 
 - **Pills (9999px):** primary, compact and ghost buttons, icon buttons and status badges.
-- **Large corners (12px, `lg`):** visual content such as figure frames, project images, the hero portrait, the architecture diagram and article lead images.
+- **Large corners (12px, `lg`):** visual content such as figure frames, project images, the architecture diagram and article lead images.
 - **Default corners (8px):** code blocks and the floating project preview.
 - **Medium corners (6px, `md`):** diagram nodes and every CMS control.
 - **Small corners (4px, `sm`):** tag chips and inline code.
@@ -411,14 +391,20 @@ Kicker labels above headings and capability numbers were removed in the typeset 
 
 ### Buttons
 *Red pills that say exactly what they do.*
-- **Primary** (the hero's "View work" and "Get in touch", the menu's "Get in touch", "Send message", "Try again", "Back home"): Button Red fill (`--color-button-red`), Lamplit Ink text (`--color-button-label`) in both themes, Label type at weight 500, pill shape, 24px horizontal padding and a 44px height that grows only if the label wraps. A 1px transparent border gives it the same box as a ghost pill beside it (and becomes a real edge in forced colours). Hover deepens the fill to Proof Red (`--color-button-red-hover`) and focus shows the 2px red ring. While its action runs, the button keeps full contrast, its label switches to the progress verb ("Sending…", "Trying again…") and the cursor shows progress; it is never dimmed.
-- **Compact primary** (top-bar "Get in touch"): the primary style at 36px tall with 20px horizontal padding, level with the top bar's icon buttons and inside a 44px hit area. It shows once the bar has room (a 35rem container query, about 640px at default text size); the menu sheet carries the same action.
+- **Primary** (the hero's "View work", the menu's "Get in touch", "Send message", "Try again", "Back home"): Button Red fill (`--color-button-red`), Lamplit Ink text (`--color-button-label`) in both themes, Label type at weight 500, pill shape, 24px horizontal padding and a 44px height that grows only if the label wraps. A 1px transparent border gives it the same box as a ghost pill beside it (and becomes a real edge in forced colours). Hover deepens the fill to Proof Red (`--color-button-red-hover`) and focus shows the 2px red ring. While its action runs, the button keeps full contrast, its label switches to the progress verb ("Sending…", "Trying again…") and the cursor shows progress; it is never dimmed.
+- **Compact primary** (top-bar "Get in touch"): while the home hero's own button is on screen, this is a plain text link, and it takes its red fill once that button scrolls away (`useHeroAction`). Otherwise it is the primary style at 36px tall with 16px horizontal padding, level with the top bar's icon buttons and inside a 44px hit area. It shows once the bar has room (a 35rem container query, about 640px at default text size); the menu sheet carries the same action.
 - **Shared styles:** primary, compact and ghost pills come from one definition, `pill` in `components/ui/pill.ts`; compose it with `cn()` for placement or state rather than copying the class string.
 - **Ghost:** transparent, with a 1px Hairline Rule border and Press Ink text, in the primary pill's 44px box. On hover, the border darkens to Pencil Grey.
 - **Icon button** (theme toggle and menu open/close): a 36px circle with a 1px hairline border and a 16–20px Feather icon in Faded Ink, inside a 44px hit area. On hover, the icon turns Press Ink and the border darkens to Pencil Grey.
-- **Magnetic drift:** the hero buttons drift up to 6px toward the pointer on a spring (stiffness 200, damping 18) and stay still when reduced motion is requested.
-- **Text action** ("Read case study →", "All writing →", "← All writing", "← Selected work", "Résumé (PDF) ↓"): Label type with a 16px Feather icon. On hover, the text turns Press Ink or Proof Red and the arrow moves 4px in its direction.
-- **Outlined pill** (case-study "Source code" and "Live site"): the ghost button with a 16px Feather icon before its Label, so the destination is named, not just pictured.
+- **Interaction** (public site, `.site` in `globals.css`): every button, link and card answers the same way, from variables: `--interact-time` (150ms), `--interact-ease` (the house ease), `--release-time` (300ms), `--arrow-shift` (2px) and `--press-scale` (0.97).
+  - **Hover** changes colour and moves an `.arrow` 2px the way it points; nothing else moves. It applies only to a pointer that can hover (the `pointer:` and `group-pointer:` variants), so a tap never leaves it on.
+  - **Press** scales to 0.97 at once and returns over the release time. Links inside running text are inline, so they change colour only.
+  - **Focus** is the 2px ring at 3px, in full ink while the home page's ground is changing and in the text's own colour on a coloured band.
+  - Reduced motion keeps the colours and drops the arrow and the press.
+- **Action button** (`ActionButton`): for work that takes time ("Send message", "Try again"). The button itself shows a spinner and the progress verb, then a check on Press Ink ("Sent", for 4s) or an alert icon in outlined Proof Red ("Try again"). Its faces share one cell, so it never changes size; it keeps focus, ignores a second click, and a status line says the outcome.
+- **Text action** ("Read case study →", "All writing →", "← All writing", "← Selected work", "Résumé (PDF) ↓"): Label type with a 16px Feather icon. On hover, the text turns Press Ink or Proof Red and the arrow moves 2px in its direction.
+- **Hero text links:** "Get in touch" and "Résumé (PDF)" are underlined Label text beside "View work", with no icon or outline.
+- **Outlined pill:** case-study "Source code" and "Live site" use the ghost button, with a 16px Feather icon before the label.
 
 ### Links
 - **Inline prose link:** Proof Red with a 1px underline offset by 3px.
@@ -426,100 +412,103 @@ Kicker labels above headings and capability numbers were removed in the typeset 
 - **Résumé and contact access:** "Résumé (PDF)" appears in the hero actions, the mobile menu (beside a "Get in touch" pill, within thumb reach), the Contact column under the social icons, and the footer under the email. Beside the email it underlines on hover the same way. Case studies end with "Discuss this project → Get in touch".
 
 ### Tags and Badges
-*Quiet mono chips for technologies and topics.*
-- **Tag:** Eyebrow type in Faded Ink, a 1px Hairline Rule border, 4px corners and 4px × 10px padding. Tags have no fill and no hover state.
-- **Badge** (Internship): red Eyebrow text in an unfilled pill with a 40% red border and 2px × 10px padding. A pinned post's "Featured" marker leads its meta row with a black-edged gold star and an ink label.
-- **Certification badges:** a 4px Paper Surface chip pairs the issuer name with a decorative red Feather rosette. A supplied credential code (such as AZ-900) gets its own gold foil tag with black lettering. The chips wrap under the title and use only CMS values; they are not buttons or verification marks.
+*Quiet chips for technologies and topics.*
+- **Tag:** Label type in Faded Ink, a 1px Hairline Rule border, 4px corners and 4px × 8px padding. Tags have no fill and no hover state.
+- **Badge** (Internship): red Label text in an unfilled pill with a 40% red border and 4px × 8px padding. A pinned post's "Featured" marker leads its meta row with a black-edged gold star and an ink label.
+- **Credential rows** (`Credentials.tsx`): certifications with an exam code lead, titled in Subheading with 24px padding, and the code sits at the right edge in a gold foil tag with black lettering. Certifications without a code follow in Body with 16px padding. Each group keeps the order set in the Studio. The issuer is plain Label text in Geist beside its 16px logo, from column 10; an issuer without a logo gets a Pencil Grey rosette. Awards are titled in Subheading with their reason in Body beneath, and the organisation and year take the same right-hand columns. Below lg the issuer and code move under the title, and below md a hairline separates the group label from its rows. Logos and codes are not buttons or verification marks.
 
 ### Inputs
-- **Underline field** (contact form): transparent with only a 1px Pencil Grey rule on the bottom edge (the field's only boundary, so it clears 3:1). It uses 12px vertical padding, Body type in Press Ink, Pencil Grey placeholder text and an Eyebrow label above. The message field starts at 128px and resizes vertically.
+- **Underline field** (contact form): transparent with only a 1px Pencil Grey rule on the bottom edge (the field's only boundary, so it clears 3:1). It uses 8px vertical padding, Body type in Press Ink, Pencil Grey placeholder text and an Label label above. The message field starts at 128px and resizes vertically.
   - On focus, the rule turns Proof Red and a 1px inset line thickens it to 2px without moving anything, and the caret turns red. This underline replaces the focus ring, which still draws in forced colours.
   - Limits: name 100, email 254 and message 5,000 characters; a counter appears under the message from 4,500.
   - Validation runs on submit, after trimming: each failing field gets a red rule, `aria-invalid` and a specific Caption message under it, and focus moves to the first one. Messages clear as the visitor types.
-  - Sending: the button keeps focus and reads "Sending…" (`aria-disabled`, never `disabled`, plus an in-flight lock), and the status line announces "Sending your message…". After 20 seconds the attempt times out.
+  - Sending: the button (see Action button) keeps focus and reads "Sending…", and the status line announces "Sending your message…". After 20 seconds the attempt times out.
   - Failures name the cause and the way forward (offline, timed out, rate-limited, service error), keep the message, and end with the email address as a link.
   - Without scripts the form posts to `mailto:`, so Send opens the visitor's mail app instead of putting the message in the URL.
   - Validation is native `required` and email checks, with status text beside the submit button announced through `aria-live="polite"`.
 - **Studio field** (`inputClass`, `selectClass` and `Field` in `components/studio/ui.tsx`): Bright Sheet fill (Night Sheet at night), a 1px hairline border, 6px corners, 8px × 12px padding and Control type in Press Ink with Pencil Grey placeholders; selects are 36px tall. Hover darkens the edge to 70% Pencil Grey. Focus turns the edge Proof Red and a 1px red ring thickens it to 2px in place of the offset focus ring; an invalid field keeps the red edge. `Field` sets its label above in Eyebrow type (uppercase, Pencil Grey), with an optional mono counter at the right that turns red when out of range, and a 12px hint in Pencil Grey or error in Proof Red below.
 
 ### Navigation
-- **Homepage splash:** a decorative Fraunces title leaf on Pitch Black in both themes, with a mono descriptor below an original red-and-gold lightning rule. The rule draws left to right over 600ms without flashing, the title holds, and at 1.4s the leaf lifts away over 500ms, about 1.9s in all. It replaces the ordinary hero entrance on that load, so the hero renders in place and never waits for hydration or another asset to reveal it. A tap, keypress, or scroll dismisses it immediately. Repeat loads in the same tab, anchor links, client-side navigation, reduced motion, forced colours, printing, and visits without scripts or session storage skip it.
-- **Top bar:** fixed, 72px tall and container-width. On the left, the name is set in 18px Fraunces beside a 6px red dot that grows 1.25× on hover.
+- **Homepage splash:** a decorative Fraunces title leaf on Pitch Black in both themes, with a Label descriptor below an original red-and-gold lightning rule. The rule draws left to right over 600ms without flashing, the title holds, and at 1.4s the leaf lifts away over 500ms, about 1.9s in all. The hero's entrance waits for it and starts at 1.45s, as the leaf lifts; neither waits for hydration or another asset. A tap, keypress, or scroll dismisses it immediately. Repeat loads in the same tab, anchor links, client-side navigation, reduced motion, forced colours, printing, and visits without scripts or session storage skip it.
+- **Top bar:** fixed, 72px tall and on the page grid: the name starts on column 1, the links on column 4, and the actions end on column 12. On the left, the name is set in 18px Fraunces beside a 6px red dot; the name turns Proof Red on hover.
   - Four Label links in Faded Ink, in page order (Work, Experience, About, Writing), show while the bar can hold them beside the name and actions: a 42.5rem container query, about 768px at default text size. With larger text the same query hands them to the menu button at any width, so the name is never squeezed. On the home page the link for the chapter in view turns Press Ink, and a 1px red underline grows beneath it over 300ms. How I work and Credentials count as About, and the marker clears at the top of the page and at Contact. Elsewhere the link for the current part of the site is marked (Work on case studies, Writing on articles), and Writing leads to the writing index.
   - On the right are the theme icon button, the compact primary button and, whenever the links are hidden, the menu icon button. On a very narrow bar (large text on a phone) the theme toggle moves into the menu sheet and the red dot drops; the name wraps to as many as three lines rather than being cut.
   - A 2px red reading-progress bar runs along the bottom edge. A CSS scroll timeline drives it where supported; elsewhere the bar writes the same transform once per frame. Either way the top bar only re-renders when it crosses the 24px scrolled threshold, and the line keeps tracking under reduced motion.
 - **Skip link:** the first tab stop. "Skip to content" appears on focus as a compact Button Red pill at the top left.
-- **Mobile menu:** a full-screen Warm Paper sheet whose header sits exactly over the top bar: the name and red dot link home, and Close takes the menu button's place. It opens at any width where the menu button shows, including desktop widths with large text. Chapter links use H3 Fraunces in hairline-divided rows, fading in 40ms apart. Its actions row holds "Get in touch", "Résumé (PDF)" and the theme toggle (the sheet covers the top bar's). Social links use Label type at the bottom, with full names ("X / Twitter"). The links centre when the screen has room and the sheet scrolls when it doesn't. Opening it moves focus to Close; Tab cycles inside the sheet; Escape or Close returns focus to the menu button the moment the sheet starts to fade, and the fading sheet is inert. The root keeps a stable scrollbar gutter, so nothing shifts when the sheet locks scrolling. The menu button is a link to the footer index (`#site-index`), so it still leads somewhere without scripts.
+- **Mobile menu:** a full-screen Warm Paper sheet whose header sits exactly over the top bar: the name and red dot link home, and Close takes the menu button's place. It opens at any width where the menu button shows, including desktop widths with large text. Chapter links use Subheading in hairline-divided rows, fading in 40ms apart. Its actions row holds "Get in touch", "Résumé (PDF)" and the theme toggle (the sheet covers the top bar's). Social links use Label type at the bottom, with full names ("X / Twitter"). The links centre when the screen has room and the sheet scrolls when it doesn't. Opening it moves focus to Close; Tab cycles inside the sheet; Escape or Close returns focus to the menu button the moment the sheet starts to fade, and the fading sheet is inert. The root keeps a stable scrollbar gutter, so nothing shifts when the sheet locks scrolling. The menu button is a link to the footer index (`#site-index`), so it still leads somewhere without scripts.
 - **Footer (colophon):**
-  - Phones use two columns, with Index beside Elsewhere. From 768px the tagline takes its own row over three equal columns, and from 1024px the columns split 5/3/2/2.
-  - The tagline is set in H3 Fraunces with the email and "Résumé (PDF)" beneath it.
-  - Index, Elsewhere and Colophon columns have Eyebrow headings, and their links are 44px rows below lg.
+  - Phones use two columns, with Index beside Elsewhere. From 768px the tagline takes its own row over a 1/1/2 split, and from 1024px the columns split 5/3/2/2.
+  - The tagline is set in Subheading with the email and "Résumé (PDF)" beneath it.
+  - Index, Elsewhere and Colophon columns have Label headings, and their links are 44px rows below lg.
   - A hairline-ruled base line holds the copyright and "Back to top".
 - **Index rail:** home page only, from 1360px. It is fixed in the left margin. The number and dash are the link; the label is an overlay on paper that appears on hover or keyboard focus and never takes hit area from the page.
 - **Not found:** unmatched URLs and missing case studies or posts render the same 404 inside the top bar and footer, so a broken link still offers the index and a way home.
 
 ### Ledger rows (signature pattern)
-- **Project index row:** a hairline top rule, 20px vertical padding, an H3 Fraunces title, a caption-sized mono category from 640px and a 20px Feather up-right arrow.
+- **Project index row:** a hairline top rule, 16px vertical padding, a Body title at 500 from column 4 (column 2 on the 4-column grid), a Label category from 640px and a 20px Feather up-right arrow.
   - On hover, the title and arrow turn Proof Red and the arrow moves 2px up and right.
   - From 1024px, a 176px thumbnail preview with 8px corners and the subtle shadow fades in over the row's own category, which steps aside. It never covers another row's text.
-- **Featured project:** the image link repeats the title link's destination, so it is left out of the tab order; keyboard focus moves title → "Read case study" on both mirrored layouts. Its year and category follow the title in a meta row.
+- **Featured project:** with the pointer on any of its links the title turns Proof Red, the frame's edge darkens and the arrow moves; the image stays still. The image link repeats the title link's destination, so it is left out of the tab order; keyboard focus moves title → "Read case study" on both mirrored layouts. Its year and category follow the title in a meta row.
 - **Experience row:** a native `<details>` row, so every role's outcomes are in the page and open without scripts; `name` keeps one role open at a time where supported. The role and company lead the summary; from 640px the period takes the meta column (1–3) and the role column starts on column 4. On hover, with a pointer that can hover, the role turns Proof Red. Outcomes use red dash bullets aligned to the role column on the same grid. Where the browser can animate to auto height the panel eases open over 350ms (`.ledger-details`); elsewhere it toggles instantly. The plus icon turns 45° into a red close mark.
-- **Writing row** (`WritingRow`): the H3 title (red on hover) leads, followed by a meta row (Featured, date, reading time), a Body excerpt in Faded Ink and topic labels. From lg the meta row moves into columns 1–3.
-- **Capability and credential rows:** the group title in H3 Fraunces takes the meta column and its blurb, tools or entries the content column, split from 768px. Credential entries inside a group are divided by hairlines.
-- **Where-next row** (`NextRow`): ends case studies ("Next project", "Related reading", "Discuss this project → Get in touch") and articles ("Related case study", "Next article", "All writing"). It sets the relation in Eyebrow type in the meta column and the destination in H3 Fraunces with a Feather arrow, as ruled rows rather than cards.
+- **Writing row** (`WritingRow`): the Subheading title (red on hover) leads, followed by a meta row (Featured, date, reading time), a Body excerpt in Faded Ink and topic labels. From lg the meta row moves into columns 1–3.
+- **Capability and credential rows:** the group title in Subheading takes the meta column and its blurb, tools or entries the content column, split from 768px. Capability headings use theme-aware decorative outline icons: violet for AI, teal for systems, cyan for web, and blue for delivery. Technology labels share the tools band's icons. Credential entries inside a group are divided by hairlines.
+- **Where-next row** (`NextRow`): ends case studies ("Next project", "Related reading", "Discuss this project → Get in touch") and articles ("Related case study", "Next article", "All writing"). It sets the relation in Label type in the meta column and the destination in Subheading with a Feather arrow, as ruled rows rather than cards.
 
 ### Figure frame
 *Images presented like plates in a book.*
-Figure frames use 12px corners, a 1px hairline border and a Paper Surface well. Images are cropped with `object-cover`; in the night theme, illustrations step down to 90% brightness so a light figure doesn't glare. The caption below uses Caption type in Pencil Grey and can include a red mono "Fig. NN" number when it describes a real figure. On featured-project images the number sits on a small solid paper chip (`bg-bg`) so it stays legible over any illustration. Decorative lead images (article covers) carry empty alt text; the title already names them. First-screen images (the hero portrait and case-study and article covers) load eagerly at high fetch priority (`loading="eager"`, `fetchPriority="high"`), not with next/image's `priority`: React already preloads them, and `priority` adds a second preload on hydration that the browser reports as unused. Any other picture fades in over its breathing well once it arrives (see Loading). Next's dev-only "add priority" advisory for these images is expected. Every image goes through Next's optimizer: a `srcset` of WebP widths resized on demand by sharp and cached for 30 days. Each `sizes` value subtracts the page padding (`calc(100vw - 3rem)` on phones), so a phone gets the next width down.
+Figure frames use 12px corners, a 1px hairline border and a Paper Surface well. Images are cropped with `object-cover`; in the night theme, illustrations step down to 90% brightness so a light figure doesn't glare. The caption below uses Label type in Pencil Grey and can include a red "Fig. NN" number when it describes a real figure. On featured-project images the number sits on a small solid paper chip (`bg-bg`) so it stays legible over any illustration. Decorative lead images (article covers) carry empty alt text; the title already names them. First-screen images (the hero portrait and case-study and article covers) load eagerly at high fetch priority (`loading="eager"`, `fetchPriority="high"`), not with next/image's `priority`: React already preloads them, and `priority` adds a second preload on hydration that the browser reports as unused. Any other picture fades in over its breathing well once it arrives (see Loading). Next's dev-only "add priority" advisory for these images is expected. Every image goes through Next's optimizer: a `srcset` of WebP widths resized on demand by sharp and cached for 30 days. Each `sizes` value subtracts the page padding (`calc(100vw - 2.5rem)` below 1024px), so a phone gets the next width down.
 
 ### Architecture diagram (signature component)
 *The site's most specific artefact: how each system actually flows.*
-- **Panel:** Paper Surface with 12px corners and a hairline border, and 24px padding that increases to 32px from 640px.
+- **Panel:** Paper Surface with 12px corners and a hairline border, and 24px padding.
 - **Nodes:** 6px corners, a hairline border, Warm Paper fill and 16px padding. Each node stacks:
-  - a kind label in Eyebrow type, using Proof Red for model nodes and Pencil Grey for others;
+  - a kind label in Label type, using Proof Red for model nodes and Pencil Grey for others;
   - a node name in Geist 500 and Press Ink, with balanced lines;
-  - a caption-sized mono sublabel in Faded Ink.
+  - a Label sublabel in Faded Ink.
 - **Layout:** the pipeline stacks by default and runs as a row only when its panel gives every node about 8.25rem. In a row, nodes share equal grid columns with 24px gaps, and each Feather chevron sits centred in the gap after its node, so the last node is as wide as the rest. Container queries flip it at 37rem for up to four nodes and 47rem for five, and longer pipelines always stack. Stacked nodes are capped at 24rem and the chevrons point down. Data stores sit below a hairline as small node chips.
 - **Accessibility:** the panel is hidden from assistive technology because the preceding paragraph describes the same architecture.
 
 ### Stat block
-A Fraunces figure sits above a Caption label in Faded Ink, no wider than 22ch. Numeric values ("4+", "30%", "3") use Stat with tabular numerals; word values ("Days → minutes", "Deduplicated") drop to H3 and may wrap. Stat blocks appear in the at-a-glance strip and case-study Impact sections.
+A Heading-size figure sits above a label in Faded Ink, no wider than 22ch. Numeric values ("4+", "30%", "3") use Heading with tabular numerals; word values ("Days → minutes", "Deduplicated") drop to Subheading and may wrap. Stat blocks appear in the at-a-glance strip and case-study Impact sections.
+
+The first at-a-glance figure is a live counter (`LiveExperience`): years, months and days at the figure's size with their units at 0.4em in Faded Ink, and hours, minutes and seconds ticking beneath in Label mono. It counts from `CAREER_START` in `lib/career.ts`, in India time, and ticks only while on screen. Reduced motion hides the clock line; screen readers get the years and months once.
 
 ### Meta row
-*Facts that follow a title.* `MetaList` (`components/ui/MetaList.tsx`) sets dates, categories, roles and reading time in Eyebrow type under the case-study and article titles, and sets role and availability under the hero lead.
+*Facts that follow a title.* `MetaList` (`components/ui/MetaList.tsx`) sets dates, categories, roles and reading time in Label type under the case-study and article titles, and sets role and availability in the strip below the hero.
 - **Separators:** a centred "·" for headers, or a 24px hairline in the hero (`separator="rule"`). Each separator sits in its item's leading gutter inside a clipped row, so a wrapped row never starts or ends on one.
 - **Colour:** items are Pencil Grey by default. Only the category takes Proof Red.
 
 ### Pull quote and prose
-- **Pull quote:** italic Fraunces at H3 size (`font-display-italic`) in Press Ink, with a 2px Proof Red rule on the left and a 24px indent. Inside articles, the same rule uses a 20px indent with italic body text.
+- **Pull quote:** Subheading type in Press Ink, with a 2px Proof Red rule on the left and a 24px indent. Inside articles, the same rule uses a 24px indent with Body text in Press Ink.
 - **Article prose:**
   - Prose type in Faded Ink, with 1.4em between blocks.
-  - Fraunces headings in Press Ink at 1.2 leading and -0.01em: h2 at 1.5rem and h3 at 1.25rem, both with 2.2em above. The article page shifts stored headings so the first level is h2 (`normalizeHeadings`), so the outline never jumps from the h1 to an h3.
-  - `h4` in Geist 600 and Press Ink.
+  - headings in Press Ink at 500: h2 in Subheading and h3 in Body size, both with 48px above. The article page shifts stored headings so the first level is h2 (`normalizeHeadings`), so the outline never jumps from the h1 to an h3.
+  - `h4` in Geist 500 and Press Ink.
   - `strong` in Press Ink at 600.
   - Unordered lists marked with 6px red dashes.
-  - Code blocks on Paper Surface with a hairline border, 8px corners, 14px Geist Mono and 1.55 leading. Each is rendered as a focusable region labelled "Code sample" (numbered when an article has several), so keyboard users can scroll a block that overflows on a phone.
+  - Code blocks on Paper Surface with a hairline border, 8px corners, Label-size Geist Mono. Each is rendered as a focusable region labelled "Code sample" (numbered when an article has several), so keyboard users can scroll a block that overflows on a phone.
   - Inline code with 4px corners.
 - **Legacy classes:** `.blog-intro`, `.blog-highlight` and `.blog-serial` exist only for migrated posts. Do not extend them. `.blog-highlight` is set as semibold Press Ink, not red, so emphasis never reads as a link.
 
 ### Tools band
-A full-bleed strip between hairlines repeats the skills list as a slow marquee. Items fade in and out at the band's edges; from 1360px the fade starts past the index rail on both sides, so nothing moves beneath its marks. It pauses on hover, on keyboard focus inside it, and from a Pause/Play text control beside its label (`MarqueeToggle`, 14px icon), because moving content must be stoppable. The label row wraps at large text sizes, so the control stays on screen, and a paused or static band drops its `will-change` layer. Under reduced motion it stops entirely and becomes a wrapped list in the container, so every skill stays visible.
+A full-bleed strip between hairlines scrolls the skills list in CMS order, with a decorative second copy for a seamless loop. Items fade at the band's edges; from 1360px the fade starts past the index rail. The marquee pauses offscreen, on pointer hover, and with the Pause/Play control beside the heading. With reduced motion or without JavaScript, it is a static wrapped list. Technology labels use a 1.125rem icon slot. Logos use brand colors or locally hosted full-color artwork; monochrome logos adapt to the theme. Unbranded concepts use theme-aware colors by role. Icons remain decorative and do not change label contrast. The bundled SVGs come from [SVG Logos](https://github.com/gilbarbara/logos/tree/875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos); the collection is CC0 and brand marks belong to their respective owners.
 
 ### States and resilience
-- **Error pages:** a failed page renders `ErrorState` inside the site chrome: an H1 that names the failure, a Lead explaining it wasn't the visitor's doing, "Try again" (re-fetches the server render) and "Back home", plus a mono reference for the logs. If the chrome itself fails, the same state stands alone and retries with a full reload (`app/error.tsx`, `app/global-error.tsx`).
+- **Error pages:** a failed page renders `ErrorState` inside the site chrome: a Heading that names the failure, a Body line explaining it wasn't the visitor's doing, "Try again" (re-fetches the server render) and "Back home", plus a Label reference for the logs. If the chrome itself fails, the same state stands alone and retries with a full reload (`app/error.tsx`, `app/global-error.tsx`).
 - **Not found:** missing routes and slugs share one 404 inside the chrome.
 - **Empty content:** sections with no entries (work, experience, capabilities, credentials, writing preview, tools) don't render; the writing index says so instead. A project without an image keeps its empty frame, and cleared settings (headline, email, social links, résumé) fall back or hide rather than leaving empty links.
-- **Long content:** headings and meta items wrap at any character when they must, grid and flex children carry `min-w-0`, long stat figures drop to H3, and article images and tables stay inside the column.
+- **Long content:** headings and meta items wrap at any character when they must, grid and flex children carry `min-w-0`, long stat figures drop to Subheading, and article images and tables stay inside the column.
 - **Without scripts:** all text is visible, experience rows open natively, the menu button leads to the footer index, the form falls back to `mailto:`, the system dark theme applies, and the theme toggle stays hidden until it can work (`data-requires-js`).
 - **Failing scripts:** the head script arms reveals with `.js`, but removes it after 3 seconds if the app hasn't hydrated (`data-hydrated`), so a blocked or stalled bundle never leaves content invisible.
 - **Forced colours:** filled pills gain a real border, and the current-section cue becomes an underline.
 - **Print:** every revealed block prints at full opacity, whether or not it was ever scrolled into view.
+- **Headline for assistive tech:** the `h1` carries its full text in `aria-label`, and the split letters are `aria-hidden`.
 - **Line breaks:** the hero statement binds a dash to the word before it, so a line never starts with "—".
 - **Not-found titles:** both 404 routes set "Page not found" as the document title.
 - **Caching and metadata:** pages render on every request, so CMS edits, scheduled posts and timed announcements appear at once. They're sent `private, no-cache` instead of Next's default `no-store`, so browsers revalidate them but can still restore them from the back/forward cache. Metadata resolves before the page streams for every visitor (`htmlLimitedBots` in `next.config.mjs`), keeping the title, description and Open Graph tags in `<head>`.
 - **Browser bar:** the `theme-color` meta follows the theme in use, including a manual switch, by copying `--color-bg` after each change.
 - **Text size:** from 320px up, every page holds at 200% text without sideways scrolling; the top bar hands work to the menu rather than cutting the name.
-- **Loaded on demand:** Framer Motion's animation features load after hydration (only the menu sheet and the hero buttons' drift use them), and the mail client loads when the contact form is first focused.
+- **Loaded on demand:** Framer Motion's animation features load after hydration (only the menu sheet uses them), and the mail client loads when the contact form is first focused.
 
 ### Loading
 *A page that takes a moment is set in blind until it arrives.*
@@ -529,7 +518,7 @@ One loading system serves the site and the Studio (`components/loading`). A page
   - A bar (`Bone`) is 0.62em tall and centred in the line box of the real text style, so a skeleton paragraph stands exactly as tall as the real one. Text known before the page arrives is set in its real lines as transparent ink over bars (`TextBone`), so it wraps where the page will: the home hero, from settings, and the header a link carries.
   - **Headers travel with their links** (`pageHeaderData` in `lib/page-header.ts`): links to articles and case studies carry the page's title, lead, meta row, topics and link pills, and Studio links to the editor carry the article's title. The skeleton sets them in the real components (`MetaList`, `Tag`, the pill), so the title, the rows under it and the figure stand exactly where the page will put them. The article page and its links share one `articleMeta`, so the two never disagree. Without a header (back and forward, forms, typed addresses), the skeleton sets a typical title, meta row and topics.
   - Bars take 8% ink and figure wells 4%, and both breathe over 1.8s; there is no shimmer sweep.
-  - The skeleton dissolves in the commit that brings the page, from wherever its 250ms fade-in has got to, over up to 200ms, so a page that lands early never makes it flare up first. The page's own entrances (`.rise-in`, the hero statement and the scroll reveals already in view) end at once (`settleEntrances`): the dissolve is its entrance. A sheet still under half strength when the page lands had barely begun to show (`data-faint`): it fades the same way, but the page keeps its own entrances.
+  - The skeleton dissolves in the commit that brings the page, from wherever its 250ms fade-in has got to, over up to 200ms, so a page that lands early never makes it flare up first. The page's own entrances (`.rise-in`, the headline's letters and the scroll reveals already in view) end at once (`settleEntrances`): the dissolve is its entrance. A sheet still under half strength when the page lands had barely begun to show (`data-faint`): it fades the same way, but the page keeps its own entrances.
   - A change to the search alone (tabs, filters, search) keeps the page in place and shows only the line. A skeleton that renders before scripts run waits 400ms before fading in, so a quick first load never flashes one. Assistive technology hears what is loading ("Loading the article…") instead of meeting the bars.
 - **Pictures** (`RevealImage`, `RevealImg`): a picture that loads after its page sits in its well, which breathes at 4% ink until the picture arrives and fades in over 500ms. First-screen images paint at once.
 - **The editor:** while the manuscript editor starts, its toolbar and page are set in blind at their real geometry and the proof line waits for it, so the editor opens without a jump. Its bar's controls are boxes at their measured widths for a draft.
@@ -538,7 +527,7 @@ One loading system serves the site and the Studio (`components/loading`). A page
 - **No route-level loading files:** a `loading.tsx` above a page that can 404 or redirect makes Next stream its shell with a 200 status, and beside a list filtered through the URL it flashes on every change. The client skeletons keep the real status and the page in place.
 
 ### Announcement bar
-A 40px full-width bar is fixed above the top bar. It uses Caption type, a centred one-line message, an optional underlined link and a dismiss button. The accent variant belongs to the system: theme-mapped red with white text by day and Lamplit Ink at night. The info, success and warning variants use off-palette Tailwind blue, emerald and amber.
+A 40px full-width bar is fixed above the top bar. It uses Label type, a centred one-line message, an optional underlined link and a dismiss button. The accent variant belongs to the system: theme-mapped red with white text by day and Lamplit Ink at night. The info, success and warning variants use off-palette Tailwind blue, emerald and amber.
 
 ### Blog Studio (owner-only CMS at /admin)
 *A manuscript desk: every article is a page being proofed, and its margin does the work.*
@@ -568,11 +557,13 @@ The Studio uses the monograph's own materials: a Pitch Black rail, Warm Paper or
 - **Marking:** the field, passage or entry that a mark leads to eases into a 28% Gold Foil tint and, from 900ms, settles back over 1.2s on the house ease: one highlight, never a repeating flash. Under reduced motion the jump is instant and the tint appears and clears without fading.
 
 **Manuscript with a working margin.** The editor (`/admin/articles/:id`) is full-bleed. Its 56px sticky bar holds the back arrow, the status chip and a save-state line in Eyebrow mono (Pencil Grey, or Proof Red when saving needs attention), then Preview, Save, the screen's one primary action (Publish, Update, Save changes, Restore or Back to draft) and a More menu.
-- **Manuscript:** a centred 44rem column, the public article column's width, padded 36px on the left below 640px and 40px either side from 640px so the gutter marks have room. The title is set as the Manuscript title and the subtitle in 22px Fraunces and Faded Ink, both with Pencil Grey placeholders ("Title", "Subtitle (optional)"), then an Eyebrow mono line with the content type and reading time. The body is TipTap in the published article's own `.prose-editorial` typography, under a formatting toolbar that sticks beneath the bar from 640px (32px controls in groups, drawn with Lucide glyphs, and a pressed control filled in Press Ink); a selection bubble repeats its character controls. An empty paragraph under a section heading shows that section's prompt in Pencil Grey ("Explain the ideas a reader needs before the build."), and an empty manuscript says "Start writing…". A hairline and an Eyebrow mono metrics line (words, minutes, headings, images, code, characters) close the page. The title and subtitle size to their text with CSS (`field-sizing: content`) wherever it is supported, so nothing below them moves as the editor starts; elsewhere a script fits them to their text.
+- **Manuscript:** a centred 44rem column, padded 36px on the left below 640px and 40px either side from 640px so the gutter marks have room. The title is set as the Manuscript title and the subtitle in 22px Fraunces and Faded Ink, both with Pencil Grey placeholders ("Title", "Subtitle (optional)"), then an Eyebrow mono line with the content type and reading time. The body is TipTap in the published article's own `.prose-editorial` typography, under a formatting toolbar that sticks beneath the bar from 640px (32px controls in groups, drawn with Lucide glyphs, and a pressed control filled in Press Ink); a selection bubble repeats its character controls. An empty paragraph under a section heading shows that section's prompt in Pencil Grey ("Explain the ideas a reader needs before the build."), and an empty manuscript says "Start writing…". A hairline and an Eyebrow mono metrics line (words, minutes, headings, images, code, characters) close the page. The title and subtitle size to their text with CSS (`field-sizing: content`) wherever it is supported, so nothing below them moves as the editor starts; elsewhere a script fits them to their text.
 - **Margin:** from 1280px, a 24rem column on the page's paper beside the manuscript, sticky under the bar with its own scroll and a hairline left edge. Publishing sits on top (the status chip, the Goes live time with its gold dot and the first-published date, the permalink field with a mono `/writing/` prefix, redirects, and the scheduling and workflow actions), then tabs for Proofs, Details, SEO, References and History. History's comparison strikes removed text through in red and sets added text in ink; gold never marks a diff. Below 1280px the margin is a dialog sheet up to 28rem wide from the right over a 50% black scrim, opened by the bar's Margin button, which carries the proof marks.
 - **Image tools:** a hovered or selected image shows a small night island of Eyebrow mono controls (25%, 50%, 75%, Full, and Alt text, which reads "Add alt text" in red when the alt is missing), a 2px red selection edge and a red resize handle.
 
 **The One Red Rule.** A Studio screen has at most one Button Red. The shell's New article is red only on the Desk, Articles, Calendar and Activity, which have no red action of their own; elsewhere it is secondary, and on New article it hides. A create form is red while the save on each existing row is secondary. In the editor the bar's primary action is the red one, except while a conflict notice offers Keep mine, which takes the red. A modal dialog is its own screen, so its confirm is red.
+
+Studio page headers keep the title and description together, with actions beside them when space allows and a hairline separating the header from the working area.
 
 **The Proof Mark Rule.** Red blocks and gold advises, and a mark looks the same wherever it appears: a Proof Red ring for anything that blocks approval, scheduling or publishing, and a Gold Foil coin edged in Pitch Black for advice, each with its meaning also in text. The gold coin always keeps its Pitch Black edge, because the edge is what shows on paper.
 
@@ -584,13 +575,13 @@ The Studio uses the monograph's own materials: a Pitch Black rail, Warm Paper or
 - **Do** take every colour from the tokens (`bg-bg`, `bg-surface`, `text-ink`, `text-ink-secondary`, `text-ink-muted`, `border-border`, `bg-accent`). The same class resolves to the night value in dark theme.
 - **Do** use opacity modifiers on theme colours for tints (`border-accent/40` on the Internship badge; `border-accent/50` and `bg-accent/10` on the Studio's danger buttons). Each token mixes its variable with transparent (`color-mix`), so tints follow the theme.
 - **Do** keep red (#dc143c / #ff1e27) for actions, the current location, focus and small marks. Treat gold foil (#ffd700) as an editorial highlight, not an action.
-- **Do** set Fraunces at 400 and build hierarchy from the fluid display, h1, h2, title and h3 sizes.
-- **Do** keep reading text within 34em (`max-w-measure`), or 35rem in articles (`max-w-prose`), and no lighter than Pencil Grey (#6f6a5e / #8d887c).
+- **Do** size public text only with `text-headline`, `text-heading`, `text-subheading`, `text-body` and `text-label`.
+- **Do** keep reading text within 27.5em (`max-w-measure`), or 30.9375rem in articles (`max-w-prose`), and no lighter than Pencil Grey (#6f6a5e / #8d887c).
 - **Do** separate collections with 1px Hairline Rules and close every ledger with a final rule.
-- **Do** use the house ease, cubic-bezier(0.22, 1, 0.36, 1), for every transition: 150–350ms for state changes and 600–800ms for entrances. The hero statement is the longest at 800ms. Keep the global reduced-motion rules in `app/globals.css` intact.
+- **Do** use the house ease, cubic-bezier(0.22, 1, 0.36, 1), for every transition: 150ms for state changes, 300ms to release a press, and 600–800ms for scroll reveals. The hero's letters, sentence and buttons take 280ms each inside a 1.2s sequence. Keep the global reduced-motion rules in `app/globals.css` intact.
 - **Do** reveal below-the-fold content with `Reveal` and first-screen content with `.rise-in`, which plays on load. Both hide content only once `.js` is set, so the page reads without scripts. A page that lands under its skeleton skips both: the skeleton's dissolve is its entrance.
 - **Do** give a new page its skeleton in `components/loading`: the page in blind, with its real container, rules and frames, chrome as itself, and content as `Bone` bars inside the real text styles. A link to a page with a header carries it (`pageHeaderData`).
-- **Do** build home sections on `Section` (`chapter` or `continue`) and align their columns to the column-4 and column-8 lines.
+- **Do** build home sections on `Section` and lay them out with `site-grid` and `site-subgrid`, starting and ending every block on a column line. Press G in development to check.
 - **Do** give every control a hit area of at least 44×44px at touch widths: use `.tap-target` (with a positioning context) for small marks, `min-h-11` for buttons, or 44px rows for list links.
 - **Do** guard every CMS-optional field before rendering it: an empty image, link or headline must fall back or disappear, never reach `next/image` or an empty `href`.
 - **Do** keep content and core actions in the HTML so they work before or without scripts; let scripts enhance them.
@@ -604,7 +595,8 @@ The Studio uses the monograph's own materials: a Pitch Black rail, Warm Paper or
 - **Don't** add a font-size token to `tailwind.config.ts` without also adding it to the `font-size` group in `cn()` (`lib/utils.ts`). Otherwise tailwind-merge reads `text-<token>` as a colour and drops it when it meets a text-colour class.
 - **Don't** put a label, kicker or number above a heading. Metadata follows the title in a meta row.
 - **Don't** set a measure in `ch`. Geist's `1ch` is about 0.66em, so a 68ch measure runs 90–100 characters; use em.
-- **Don't** give sections bottom padding on top of the next section's top space, and don't add a third spacing step between parts of the home page.
+- **Don't** use a gap, margin or padding outside the scale: Tailwind's 1, 2, 4, 6, 12 and 24 only on public pages.
+- **Don't** give sections bottom padding on top of the next section's top space, and don't vary the 96px between parts of the home page.
 - **Don't** put first-screen content behind a scroll observer. On short laptop screens, it never crosses the trigger line.
 - **Don't** disable a button while its own action runs: focus drops to the page. Use `aria-disabled` with an in-flight lock, and announce progress in the status line.
 - **Don't** add a `loading.tsx`. Above a page that can 404 or redirect it costs the real status code, and beside a list filtered through the URL it flashes on every change. Use the client skeletons in `components/loading`.

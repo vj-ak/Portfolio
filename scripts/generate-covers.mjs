@@ -1,5 +1,5 @@
 // Asset generator: bespoke editorial "plates" for project + blog covers.
-// Pure vector (no text) so results are crisp and font-independent, matching
+// Vector illustrations match
 // the site's paper, ink and red accent.
 import sharp from 'sharp';
 import path from 'path';
@@ -401,10 +401,57 @@ function eventIngestionCover() {
   return s;
 }
 
+function foodyShopyCover() {
+  const text = (x, y, label, size, fill = C.ink, weight = 600) =>
+    `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${label}</text>`;
+  const phone = (x) =>
+    card(x, 286, 260, 506, { r: 28, stroke: C.neutral, sw: 3 }) +
+    R(x + 102, 306, 56, 7, C.neutral, 3.5);
+
+  let s = text(140, 179, 'Foody Shopy', 76);
+  s += LINE(140, 219, 1460, 219, C.line, 2);
+  s += R(140, 216, 114, 6, C.accent, 3);
+
+  s += phone(140);
+  s += text(163, 366, 'Order food', 31);
+  s += R(162, 390, 216, 143, C.accentSoft, 12);
+  s += CIR(270, 462, 49, C.card);
+  s += `<path d="M243 462h54a27 27 0 0 1-54 0zm7-10c0-8 9-13 17-10 4-9 17-8 21 2m-30 37h24" fill="none" stroke="${C.accent}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += lines(163, 560, [143, 198, 174], { gap: 22 });
+  s += R(162, 682, 216, 56, C.accent, 10);
+  s += text(190, 718, 'Place order', 24, C.card);
+
+  s += phone(428);
+  s += text(451, 366, 'On delivery', 31);
+  s += R(450, 390, 216, 225, C.alt, 12);
+  s += `<path d="M468 445h180m-180 68h180m-180 64h180M500 403v198m70-198v198m54-198v198" fill="none" stroke="${C.line}" stroke-width="4"/>`;
+  s += `<path d="M484 564h80v-90h59v-52" fill="none" stroke="${C.accent}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s += CIR(484, 564, 9, C.card, `stroke="${C.accent}" stroke-width="4"`);
+  s += CIR(623, 422, 10, C.accent);
+  s += text(451, 668, 'Pickup  →  Drop-off', 22);
+  s += lines(451, 694, [174, 125], { gap: 23 });
+
+  s += browser(725, 286, 735, 506);
+  s += text(767, 411, 'Manage orders', 38);
+  s += text(767, 475, 'ORDER', 20) + text(944, 475, 'WORKFLOW', 20) + text(1250, 475, 'STATUS', 20);
+  [['#1042', 'Customer order', 'Placed'], ['#1041', 'Restaurant prep', 'Preparing'], ['#1040', 'Rider delivery', 'Delivered']].forEach(([order, workflow, status], i) => {
+    const y = 507 + i * 80;
+    s += LINE(767, y - 12, 1417, y - 12, C.line, 2);
+    s += text(767, y + 33, order, 24);
+    s += text(944, y + 33, workflow, 24, C.ink, 400);
+    s += R(1240, y + 1, 177, 47, i === 0 ? C.accentSoft : C.alt, 8);
+    s += text(1253, y + 32, status, 23);
+  });
+
+  s += text(140, 846, 'Customer app', 28) + text(428, 846, 'Rider app', 28) + text(725, 846, 'Admin portal', 28);
+  return s;
+}
+
 const wrap = (inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg()}${inner}</svg>`;
 
 const jobs = [
+  ['public/images/projects/foody-shopy-showcase.webp', foodyShopyCover()],
   ['public/images/projects/ai-wiki-cover.webp', aiWikiCover()],
   ['public/images/projects/ai-wiki-screen.webp', aiWikiScreen()],
   ['public/images/projects/enterprise-dashboard-cover.webp', enterpriseCover()],
@@ -419,7 +466,11 @@ const jobs = [
   ['public/assets/blogs/three-vps-architecture.webp', threeVpsImg()],
 ];
 
-for (const [out, inner] of jobs) {
+const target = process.argv[2];
+const selected = target ? jobs.filter(([out]) => path.basename(out) === target) : jobs;
+if (!selected.length) throw new Error(`Unknown cover: ${target}`);
+
+for (const [out, inner] of selected) {
   await sharp(Buffer.from(wrap(inner)))
     .webp({ quality: 90 })
     .toFile(path.join(process.cwd(), out));

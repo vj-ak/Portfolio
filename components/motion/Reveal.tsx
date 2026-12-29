@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 type RevealProps = {
   children: ReactNode;
@@ -60,7 +60,10 @@ export function Reveal({ children, className, delay = 0, y = 16, once = true }: 
   );
 }
 
-const ENTRANCES = new Set(['rise-in', 'statement-rise']);
+const ENTRANCES = new Set(['rise-in', 'letter-in']);
+
+const isEntrance = (animation: Animation) =>
+  animation instanceof CSSAnimation && ENTRANCES.has(animation.animationName);
 
 /**
  * A page that lands under its skeleton (components/loading) is already where the skeleton stood,
@@ -68,22 +71,44 @@ const ENTRANCES = new Set(['rise-in', 'statement-rise']);
  * do the same in CSS while a skeleton is on screen (`.js:has(.pending-page)` in globals.css).
  */
 export function settleEntrances() {
-  document.getAnimations().forEach((animation) => {
-    if (animation instanceof CSSAnimation && ENTRANCES.has(animation.animationName)) animation.finish();
-  });
+  document.getAnimations().filter(isEntrance).forEach((animation) => animation.finish());
 }
 
+// Letters that Fraunces joins (fi, ff, fl) move as one piece, and an accent or a no-break space stays with its letter.
+const PIECES = /(?:ff[il]?|f[il]|.\p{M}*)\u00a0?/gu;
+/** The last letter sets off by now, whatever the headline's length (globals.css has the rest of the timing). */
+const LAST_LETTER_MS = 840;
+const STEP_MS = 30;
+
 /**
- * Hero statement: the authored lines flow as one balanced block that rises from behind
- * a mask. The motion is CSS (`.statement-mask` in globals.css), so the text paints
- * without waiting for hydration and stays visible when scripts are off.
+ * The hero headline, arriving letter by letter. The motion is CSS (`.headline-letter` in globals.css), so
+ * it needs no hydration, and without scripts the letters are simply there. The heading's `aria-label`
+ * carries the text; the letters are hidden from assistive tech.
  */
-export function MaskStatement({ lines, className }: { lines: string[]; className?: string }) {
-  // A dash never starts a line: bind it to the word before with a no-break space.
-  const text = lines.join(' ').replace(/ ([—–])/g, '\u00a0$1');
+export function HeadlineLetters({ text }: { text: string }) {
+  // Once the entrance has played, going to another page and back doesn't play it again.
+  useEffect(() => {
+    const running = document.getAnimations().filter(isEntrance).map((animation) => animation.finished);
+    void Promise.allSettled(running).then(() => document.documentElement.setAttribute('data-entered', ''));
+  }, []);
+
+  const words = text.split(' ').map((word) => word.match(PIECES) ?? []);
+  const step = Math.min(STEP_MS, LAST_LETTER_MS / Math.max(1, words.flat().length - 1));
+  let n = 0;
   return (
-    <span className={className ? `statement-mask ${className}` : 'statement-mask'}>
-      <span className="block">{text}</span>
+    <span aria-hidden="true">
+      {words.map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span className="inline-block">
+            {word.map((piece, j) => (
+              <span key={j} className="headline-letter" style={{ '--wait': `${Math.round(n++ * step)}ms` } as CSSProperties}>
+                {piece}
+              </span>
+            ))}
+          </span>
+        </Fragment>
+      ))}
     </span>
   );
 }

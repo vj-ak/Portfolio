@@ -11,7 +11,7 @@ export function Container({
   children: ReactNode;
 }) {
   return (
-    <Tag className={cn('mx-auto w-full max-w-content px-6 sm:px-8 lg:px-12', className)}>
+    <Tag className={cn('site-container', className)}>
       {children}
     </Tag>
   );

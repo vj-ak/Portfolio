@@ -16,18 +16,18 @@ export function seriesHref(slug: string): string {
 }
 
 // Matches the ledger's NextRow: relation in the meta column (1–3), destination from column 4.
-const row = 'grid items-baseline gap-x-4 gap-y-1 border-t border-border py-5 md:grid-cols-12 lg:gap-x-8';
-const meta = 'min-w-0 font-mono text-eyebrow uppercase text-ink-muted md:col-span-3';
+const row = 'site-grid items-baseline gap-y-1 border-t border-border py-6';
+const meta = 'min-w-0 font-mono text-label uppercase tracking-wider text-ink-muted md:col-span-1 lg:col-span-3';
 
 /** "Part 2 of 4 in <series>", set under an article's meta row. */
 export function SeriesLine({ place, className }: { place: SeriesPlace; className?: string }) {
   return (
-    <p className={cn('text-caption text-ink-secondary', className)}>
+    <p className={cn('text-label text-ink-secondary', className)}>
       Part {place.index + 1} of {place.parts.length} in{' '}
       <Link
         href={seriesHref(place.slug)}
         data-page-title={place.name}
-        className="text-accent underline decoration-1 underline-offset-[3px] [overflow-wrap:anywhere] hover:decoration-2"
+        className="text-accent underline decoration-1 underline-offset-[3px] [overflow-wrap:anywhere] pointer:text-accent-hover"
       >
         {place.name}
       </Link>
@@ -43,24 +43,24 @@ export function SeriesNav({ place, className }: { place: SeriesPlace; className?
   const { name, slug, parts, index } = place;
   return (
     <nav aria-labelledby="article-series" className={className}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
-        <h2 id="article-series" className="min-w-0 font-display text-title text-ink">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 id="article-series" className="min-w-0 font-display text-subheading text-ink">
           {name}
         </h2>
         <Link
           href={seriesHref(slug)}
           data-page-title={name}
-          className="tap-target group relative inline-flex shrink-0 items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+          className="tap-target group relative inline-flex shrink-0 items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink"
         >
           Series overview
           <FiArrowRight
             aria-hidden
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+            className="h-4 w-4 arrow"
           />
         </Link>
       </div>
 
-      <ol className="mt-8">
+      <ol className="mt-6">
         {parts.map((part, i) => {
           if (i === index) {
             return (
@@ -70,7 +70,7 @@ export function SeriesNav({ place, className }: { place: SeriesPlace; className?
                     <span>Part {i + 1}</span>
                     <span className="text-accent">Current</span>
                   </MetaList>
-                  <span className="min-w-0 font-display text-h3 text-ink [overflow-wrap:anywhere] md:col-span-9">
+                  <span className="min-w-0 max-w-measure font-display text-subheading text-ink [overflow-wrap:anywhere] md:col-span-3 lg:col-span-9">
                     {part.title}
                   </span>
                 </div>
@@ -85,13 +85,13 @@ export function SeriesNav({ place, className }: { place: SeriesPlace; className?
                   <span>Part {i + 1}</span>
                   {relation && <span>{relation === 'prev' ? 'Previous' : 'Next'}</span>}
                 </MetaList>
-                <span className="flex min-w-0 items-center justify-between gap-4 md:col-span-9">
-                  <span className="min-w-0 font-display text-h3 text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-accent">
+                <span className="flex min-w-0 items-center justify-between gap-4 md:col-span-3 lg:col-span-9">
+                  <span className="min-w-0 max-w-measure font-display text-subheading text-ink transition-colors [overflow-wrap:anywhere] group-pointer:text-accent">
                     {part.title}
                   </span>
                   <FiArrowRight
                     aria-hidden
-                    className="h-5 w-5 shrink-0 text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
+                    className="h-5 w-5 shrink-0 text-ink-muted arrow group-pointer:text-accent"
                   />
                 </span>
               </Link>

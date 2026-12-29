@@ -14,24 +14,24 @@ export async function WritingPreview() {
   return (
     <Section id="writing">
       <Container>
-        <div className="flex items-end justify-between gap-6">
-          <Reveal>
-            <h2 className="max-w-[20ch] font-display text-h2 text-ink">
-              Notes on building, and on the craft itself.
+        <div className="site-grid items-end">
+          <Reveal className="sm:col-span-3 lg:col-span-9">
+            <h2 className="max-w-[20ch] font-display text-heading text-ink">
+              Notes on building AI and reliable systems.
             </h2>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="sm:col-span-1 sm:justify-self-end lg:col-span-3">
             <Link
               href="/writing"
-              className="tap-target group relative hidden shrink-0 items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink sm:inline-flex"
+              className="tap-target group relative hidden shrink-0 items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink sm:inline-flex"
             >
               All writing
-              <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <FiArrowRight className="h-4 w-4 arrow" />
             </Link>
           </Reveal>
         </div>
 
-        <ul className="mt-16">
+        <ul className="mt-12">
           {latest.map((post, i) => (
             <li key={post.slug}>
               <Reveal delay={i * 0.05}>
@@ -44,10 +44,10 @@ export async function WritingPreview() {
 
         <Link
           href="/writing"
-          className="tap-target group relative mt-8 inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink sm:hidden"
+          className="tap-target group relative mt-6 inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink sm:hidden"
         >
           All writing
-          <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          <FiArrowRight className="h-4 w-4 arrow" />
         </Link>
       </Container>
     </Section>

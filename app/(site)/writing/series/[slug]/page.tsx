@@ -59,29 +59,29 @@ export default async function SeriesPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="pt-[calc(var(--header-height)+var(--banner-height))]">
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <Reveal>
           <Link
             href="/writing/"
-            className="tap-target group relative inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+            className="tap-target group relative inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink"
           >
-            <FiArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+            <FiArrowLeft className="h-4 w-4 arrow arrow--back" />
             All writing
           </Link>
         </Reveal>
 
-        <header className="mt-10 max-w-3xl">
-          <h1 className="font-display text-h1 text-ink">{series.name}</h1>
-          {description && <p className="mt-4 max-w-measure text-lead text-ink-secondary">{description}</p>}
+        <header className="mt-12">
+          <h1 className="max-w-[24ch] text-balance font-display text-heading text-ink [overflow-wrap:anywhere]">{series.name}</h1>
+          {description && <p className="mt-4 max-w-measure text-body text-ink-secondary">{description}</p>}
           <MetaList
-            className={cn('mt-4 font-mono text-eyebrow uppercase text-ink-muted', description && 'mt-6')}
+            className={cn('mt-4 font-mono text-label uppercase tracking-wider text-ink-muted', description && 'mt-6')}
           >
             <span>{partCount(parts.length)}</span>
             {minutes > 0 && <span>{minutes} min read</span>}
           </MetaList>
         </header>
 
-        <ol className="mt-16">
+        <ol className="mt-12">
           {parts.map((part, i) => (
             <li key={part.slug}>
               <Reveal delay={i * 0.05}>

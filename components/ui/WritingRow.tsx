@@ -14,14 +14,14 @@ export function WritingRow({ post, heading: Heading = 'h3' }: { post: Post; head
     <Link
       href={`/writing/${post.slug}`}
       {...pageHeaderData(articleHeader(post))}
-      className="group grid gap-y-3 border-t border-border py-6 lg:grid-cols-12 lg:gap-x-8"
+      className="site-grid group gap-y-2 border-t border-border py-6"
     >
-      <Heading className="min-w-0 font-display text-h3 text-ink transition-colors group-hover:text-accent lg:col-span-9 lg:col-start-4">
+      <Heading className="min-w-0 max-w-measure font-display text-subheading text-ink transition-colors group-pointer:text-accent lg:col-span-9 lg:col-start-4">
         {post.title}
       </Heading>
-      <MetaList className="min-w-0 font-mono text-eyebrow uppercase text-ink-muted lg:col-span-3 lg:col-start-1 lg:row-span-3 lg:row-start-1">
+      <MetaList className="min-w-0 font-mono text-label uppercase tracking-wider text-ink-muted lg:col-span-3 lg:col-start-1 lg:row-span-3 lg:row-start-1">
         {post.pinned && (
-          <span className="inline-flex items-center gap-1.5 text-ink">
+          <span className="inline-flex items-center gap-1 text-ink">
             <FiStar aria-hidden className="h-3.5 w-3.5 fill-foil text-foil-contrast" strokeWidth={1.5} />
             Featured
           </span>
@@ -36,7 +36,7 @@ export function WritingRow({ post, heading: Heading = 'h3' }: { post: Post; head
         {post.tags.map((tag) => (
           <span
             key={tag}
-            className="min-w-0 font-mono text-eyebrow uppercase tracking-wider text-ink-muted [overflow-wrap:anywhere]"
+            className="min-w-0 font-mono text-label uppercase tracking-wider text-ink-muted [overflow-wrap:anywhere]"
           >
             {tag}
           </span>

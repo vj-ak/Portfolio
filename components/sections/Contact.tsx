@@ -7,8 +7,7 @@ import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { Container } from '@/components/ui/Container';
 import { Section } from '@/components/ui/Section';
 import { Reveal } from '@/components/motion/Reveal';
-import { pill } from '@/components/ui/pill';
-import { cn } from '@/lib/utils';
+import { ActionButton, type ActionState } from '@/components/ui/ActionButton';
 
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? 'service_6keuhdl';
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? 'template_ekk2dln';
@@ -30,6 +29,10 @@ const FAILURE: Partial<Record<Status, string>> = {
   'rate-limit': 'Too many messages went out from here in a short time. Wait a minute, then try again.',
   failed: "The mail service couldn't send this. Your message is still here — try again.",
 };
+
+const SEND_LABELS = { idle: 'Send message', loading: 'Sending…', success: 'Sent', error: 'Try again' };
+/** How long the button itself says so once a message is away; the line beside it stays. */
+const SENT_MS = 4000;
 
 function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -60,7 +63,7 @@ function failureFor(error: unknown): Status {
 // Focus adds a 1px red inset line above the red rule (a 2px underline that never reflows) in place of
 // the global ring; `outline-none` leaves a transparent outline that forced-colours mode still draws.
 const inputClass =
-  'w-full rounded-none border-b border-ink-muted bg-transparent py-3 text-body text-ink caret-accent transition-[border-color,box-shadow] placeholder:text-ink-muted focus:border-accent focus:shadow-[inset_0_-1px_0_var(--color-accent)] focus-visible:outline-none aria-[invalid=true]:border-accent';
+  'w-full rounded-none border-b border-ink-muted bg-transparent py-2 text-body text-ink caret-accent transition-[border-color,box-shadow] placeholder:text-ink-muted focus:border-accent focus:shadow-[inset_0_-1px_0_var(--color-accent)] focus-visible:outline-none aria-[invalid=true]:border-accent';
 
 function FieldShell({
   id,
@@ -77,12 +80,12 @@ function FieldShell({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
+      <label htmlFor={id} className="font-mono text-label uppercase tracking-wider text-ink-muted">
         {label}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-caption text-accent">
+        <p id={`${id}-error`} className="text-label text-accent">
           {error}
         </p>
       )}
@@ -96,6 +99,7 @@ export function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const inFlight = useRef(false);
   const [status, setStatus] = useState<Status>('idle');
+  const [justSent, setJustSent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [messageLength, setMessageLength] = useState(0);
   // Echoed back on success, and carried into the mailto fallback on failure, so nothing is retyped.
@@ -104,6 +108,12 @@ export function Contact() {
   // Until React runs, the browser's own validation and the mailto fallback handle the form.
   const [enhanced, setEnhanced] = useState(false);
   useEffect(() => setEnhanced(true), []);
+  useEffect(() => {
+    setJustSent(status === 'success');
+    if (status !== 'success') return;
+    const timer = window.setTimeout(() => setJustSent(false), SENT_MS);
+    return () => window.clearTimeout(timer);
+  }, [status]);
 
   const socials = [
     { href: settings.socials.github, label: 'GitHub', Icon: FiGithub },
@@ -163,6 +173,7 @@ export function Contact() {
 
   const sending = status === 'sending';
   const failure = FAILURE[status];
+  const buttonState: ActionState = sending ? 'loading' : failure ? 'error' : justSent ? 'success' : 'idle';
   // Mail clients truncate long mailto URLs, so the carried-over message is capped.
   const fallbackHref = settings.email
     ? `mailto:${settings.email}?subject=${encodeURIComponent(
@@ -175,31 +186,31 @@ export function Contact() {
   return (
     <Section id="contact">
       <Container>
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-x-8">
+        <div className="site-grid gap-y-12">
           <div className="min-w-0 lg:col-span-6">
             <Reveal>
-              <h2 className="max-w-[16ch] font-display text-h2 text-ink">
+              <h2 className="max-w-[16ch] font-display text-heading text-ink">
                 Let&apos;s talk about what you&apos;re building.
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <p className="mt-4 max-w-measure text-lead text-ink-secondary">
-                I&apos;m open to select opportunities and collaborations. If there&apos;s a problem
-                worth solving, I&apos;d like to hear about it.
+              <p className="mt-4 max-w-measure text-body text-ink-secondary">
+                I&apos;m interested in AI forward deployment roles and teams bringing AI into
+                existing workflows. Tell me what you want to improve and where it&apos;s getting stuck.
               </p>
             </Reveal>
             <Reveal delay={0.15}>
               {settings.email && (
                 <a
                   href={`mailto:${settings.email}`}
-                  className="tap-target relative mt-8 inline-block max-w-full font-display text-h3 text-ink underline-offset-4 [overflow-wrap:anywhere] hover:text-accent hover:underline"
+                  className="tap-target relative mt-6 inline-block max-w-full font-display text-subheading text-ink underline-offset-4 [overflow-wrap:anywhere] pointer:text-accent pointer:underline"
                 >
                   {settings.email}
                 </a>
               )}
-              {/* 44px targets; the negative margin keeps the first icon on the text edge. */}
+              {/* 44px targets, each icon at its start so the first sits on the text edge. */}
               {socials.length > 0 && (
-                <div className="-ml-3 mt-6 flex items-center">
+                <div className="mt-6 flex items-center">
                   {socials.map(({ href, label, Icon }) => (
                     <a
                       key={label}
@@ -207,7 +218,7 @@ export function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={label}
-                      className="inline-flex h-11 w-11 items-center justify-center text-ink-secondary transition-colors hover:text-accent"
+                      className="inline-flex h-11 w-11 items-center justify-start text-ink-secondary transition-colors pointer:text-accent"
                     >
                       <Icon className="h-5 w-5" />
                     </a>
@@ -219,10 +230,10 @@ export function Contact() {
                   <a
                     href={settings.resume}
                     download
-                    className="tap-target relative inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary underline-offset-4 hover:text-ink hover:underline"
+                    className="tap-target relative inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary underline-offset-4 pointer:text-ink pointer:underline"
                   >
                     Résumé (PDF)
-                    <FiDownload aria-hidden className="h-3.5 w-3.5" />
+                    <FiDownload aria-hidden className="arrow arrow--down h-3.5 w-3.5" />
                   </a>
                 </div>
               )}
@@ -289,7 +300,7 @@ export function Contact() {
                   error={errors.message}
                   after={
                     messageLength >= SHOW_COUNT_FROM && (
-                      <p id="message-count" className="text-caption tabular-nums text-ink-muted">
+                      <p id="message-count" className="text-label tabular-nums text-ink-muted">
                         {messageLength.toLocaleString('en-US')} of{' '}
                         {LIMITS.message.toLocaleString('en-US')} characters
                       </p>
@@ -314,21 +325,14 @@ export function Contact() {
                 </FieldShell>
 
                 <noscript>
-                  <p className="text-caption text-ink-secondary">
+                  <p className="text-label text-ink-secondary">
                     Scripts are off, so Send opens your email app with this message filled in.
                   </p>
                 </noscript>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-2">
-                  {/* aria-disabled rather than disabled, so focus stays on the button while sending. */}
-                  <button
-                    type="submit"
-                    aria-disabled={sending || undefined}
-                    className={cn(pill.primary, 'aria-disabled:cursor-progress')}
-                  >
-                    {sending ? 'Sending…' : 'Send message'}
-                  </button>
-                  <p role="status" className="min-w-0 flex-1 basis-56 text-caption">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
+                  <ActionButton type="submit" state={buttonState} labels={SEND_LABELS} />
+                  <p role="status" className="min-w-0 flex-1 basis-56 text-label">
                     {sending && <span className="text-ink-secondary">Sending your message…</span>}
                     {status === 'success' && (
                       <span className="text-ink">
@@ -349,7 +353,7 @@ export function Contact() {
                             {' '}Or{' '}
                             <a
                               href={fallbackHref}
-                              className="underline underline-offset-2 [overflow-wrap:anywhere]"
+                              className="underline underline-offset-2 [overflow-wrap:anywhere] pointer:text-accent-hover"
                             >
                               email it to {settings.email}
                             </a>{' '}

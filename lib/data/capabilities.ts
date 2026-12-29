@@ -2,8 +2,13 @@ import type { CapabilityGroup } from '../types';
 
 export const capabilities: CapabilityGroup[] = [
   {
+    title: 'Applied AI',
+    blurb: 'Ground answers in trusted documents, show the sources, and respect existing access rules.',
+    items: ['Azure OpenAI', 'Prompt engineering', 'Retrieval assistants', 'Governance', 'Agentic AI Apps'],
+  },
+  {
     title: 'Systems & Backend',
-    blurb: 'Designing services and data models that stay clear as they grow.',
+    blurb: 'Connect existing systems through clear APIs, data models, and permissions.',
     items: [
       'C#',
       '.NET Core',
@@ -16,17 +21,12 @@ export const capabilities: CapabilityGroup[] = [
   },
   {
     title: 'Web & Product',
-    blurb: 'Building interfaces that make complex systems feel simple.',
+    blurb: 'Give each role a clear interface for the work it needs to do.',
     items: ['Angular', 'React', 'TypeScript', 'Component libraries', 'Accessibility'],
   },
   {
     title: 'Cloud & Delivery',
-    blurb: 'Shipping reliably with automation instead of ceremony.',
+    blurb: 'Automate releases and make the system easier to operate after handoff.',
     items: ['Microsoft Azure', 'Azure DevOps', 'Docker', 'CI/CD', 'Cosmos DB', 'MongoDB'],
-  },
-  {
-    title: 'Applied AI',
-    blurb: 'Putting language models to work with grounding and guardrails.',
-    items: ['Azure OpenAI', 'Prompt engineering', 'Retrieval assistants', 'Governance'],
   },
 ];

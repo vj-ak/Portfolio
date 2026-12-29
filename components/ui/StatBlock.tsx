@@ -19,13 +19,13 @@ export function StatBlock({
     <div className={cn('flex min-w-0 flex-col gap-2', className)}>
       <span
         className={cn(
-          'font-display text-ink',
-          isFigure ? 'text-stat tabular-nums' : 'text-h3 tabular-nums [overflow-wrap:anywhere]',
+          'text-ink',
+          isFigure ? 'font-display text-heading tabular-nums' : 'font-display text-subheading tabular-nums [overflow-wrap:anywhere]',
         )}
       >
         {value}
       </span>
-      <span className="max-w-[22ch] text-caption text-ink-secondary [overflow-wrap:anywhere]">
+      <span className="max-w-[22ch] text-label text-ink-secondary [overflow-wrap:anywhere]">
         {label}
       </span>
     </div>

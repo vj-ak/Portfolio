@@ -62,6 +62,6 @@ export function Lines({ widths, className }: { widths: string[]; className?: str
  * Text the client already knows before its page arrives (the homepage's own settings), set in its
  * real lines as transparent ink over a bar, so the skeleton wraps exactly as the page will.
  */
-export function TextBone({ children, className }: { children: string; className?: string }) {
+export function TextBone({ children, className }: { children: ReactNode; className?: string }) {
   return <span className={cn('bone-text', className)}>{children}</span>;
 }

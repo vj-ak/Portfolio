@@ -5,9 +5,9 @@ export const site = {
   shortName: 'Vijay Akash',
   monogram: 'VA',
   role: 'Software Engineer',
-  title: 'Vijay Akash M — Software Engineer & Systems Builder',
+  title: 'Vijay Akash M — AI Forward Deployed Engineering',
   description:
-    'Vijay Akash M is a software engineer working across backend architecture, web platforms, and applied AI. Selected work, writing, and case studies.',
+    'Software engineer focused on AI forward deployment. Explore Foody Shopy, an end-to-end delivery platform, and a grounded Azure OpenAI assistant.',
   url: 'https://vijayakash.com',
   locale: 'en_US',
   email: 'VijayAkash248@gmail.com',
@@ -32,3 +32,7 @@ export const chapters: NavChapter[] = [
   { num: '06', id: 'writing', label: 'Writing' },
   { num: '07', id: 'contact', label: 'Contact' },
 ];
+
+/** When the home page's scroll-linked motion runs. A very short window can't hold the pinned section. */
+export const SCROLL_MOTION =
+  'screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (min-height: 480px)';

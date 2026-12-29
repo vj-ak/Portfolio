@@ -24,12 +24,12 @@ export function SeriesPartRow({
     <Link
       href={`/writing/${slug}/`}
       {...pageHeaderData(post ? articleHeader(post) : { title })}
-      className="group grid gap-y-3 border-t border-border py-6 lg:grid-cols-12 lg:gap-x-8"
+      className="site-grid group gap-y-2 border-t border-border py-6"
     >
-      <h2 className="min-w-0 font-display text-h3 text-ink transition-colors group-hover:text-accent lg:col-span-9 lg:col-start-4">
+      <h2 className="min-w-0 max-w-measure font-display text-subheading text-ink transition-colors group-pointer:text-accent lg:col-span-9 lg:col-start-4">
         {title}
       </h2>
-      <MetaList className="min-w-0 font-mono text-eyebrow uppercase text-ink-muted lg:col-span-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      <MetaList className="min-w-0 font-mono text-label uppercase tracking-wider text-ink-muted lg:col-span-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
         <span>Part {number}</span>
         {post && <span>{post.date}</span>}
         {post && <span>{post.readingTime || readingTime(post.content)} min read</span>}

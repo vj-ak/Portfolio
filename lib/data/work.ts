@@ -2,7 +2,121 @@ import type { WorkItem } from '../types';
 
 // Impact statements are intentionally qualitative where precise figures are not
 // yet publishable. Swap in measured metrics as they become shareable.
+const aiWikiAssistant: WorkItem = {
+  slug: 'ai-wiki-assistant',
+  title: 'Internal AI Wiki Assistant',
+  year: '2023',
+  role: 'Backend & AI Integration',
+  category: 'Applied AI',
+  summary:
+    'An Azure OpenAI assistant that lets employees query internal documents and verify answers against cited sources. Piloted with one team before a wider rollout.',
+  tech: ['C#', 'ASP.NET Core', 'Angular', 'Azure OpenAI', 'Azure Blob Storage', 'Cosmos DB'],
+  featured: true,
+  image: '/images/projects/ai-wiki-cover.webp',
+  imageAlt: 'Diagram of internal documents retrieved and turned into a cited answer',
+  problem:
+    'Internal knowledge lived across wikis, PDFs, and tribal memory. New joiners lost days hunting for answers that already existed somewhere.',
+  challenge:
+    'Make a language model answer from private company content — accurately and with sources — without leaking data or hallucinating confidently.',
+  approach: [
+    'Indexed internal documents into a searchable store and grounded every answer in retrieved passages.',
+    'Wrapped Azure OpenAI behind a service layer that enforced prompts, citations, and access rules.',
+    'Built an Angular chat surface with source links so people could verify, not just trust.',
+  ],
+  architecture: {
+    summary:
+      'Angular client → ASP.NET Core API → retrieval layer over indexed documents → Azure OpenAI, with Blob Storage for source files and Cosmos DB for conversation state.',
+    diagram: {
+      pipeline: [
+        { kind: 'client', label: 'Angular chat UI', sub: 'Cited answers' },
+        { kind: 'service', label: 'ASP.NET Core API', sub: 'Prompts · citations · access' },
+        { kind: 'data', label: 'Retrieval layer', sub: 'Indexed documents' },
+        { kind: 'ai', label: 'Azure OpenAI', sub: 'Grounded generation' },
+      ],
+      stores: [
+        { label: 'Azure Blob Storage', sub: 'Source files' },
+        { label: 'Cosmos DB', sub: 'Conversation state' },
+      ],
+    },
+  },
+  impact: [
+    { value: 'Days → minutes', label: 'Time to find an internal answer' },
+    { value: 'Cited sources', label: 'Every response traceable to a document' },
+    { value: 'Lower load', label: 'Fewer repeat questions to senior engineers' },
+  ],
+  timeline: [
+    { phase: 'Discovery', detail: 'Mapped sources and access rules' },
+    { phase: 'Build', detail: 'Retrieval, API, and chat interface' },
+    { phase: 'Rollout', detail: 'Piloted with one team, then widened' },
+  ],
+  lessons: [
+    'Grounding and citations matter more than the choice of model.',
+    'The hard part is access control and content quality, not the prompt.',
+  ],
+  screens: [
+    {
+      src: '/images/projects/ai-wiki-screen.webp',
+      alt: 'AI wiki assistant conversation grounded in internal documents',
+      caption: 'Conversational search, grounded in internal documentation.',
+    },
+  ],
+};
+
 export const work: WorkItem[] = [
+  {
+    slug: 'foody-shopy',
+    title: 'Foody Shopy',
+    year: '2026',
+    role: 'Sole Engineer · End-to-End Delivery',
+    category: 'Operations Platform',
+    summary:
+      'I built a production-ready food delivery platform, connecting customer ordering, restaurant fulfillment, rider updates, and admin operations in one system.',
+    tech: ['.NET 10', 'Flutter', 'Next.js', 'PostgreSQL', 'RabbitMQ', 'Redis', 'SignalR', 'Razorpay'],
+    featured: true,
+    image: '/images/projects/foody-shopy-showcase.webp',
+    imageAlt: 'Illustration of Foody Shopy customer ordering, rider route tracking, and the admin order queue',
+    problem:
+      'A food order crosses four views of the same job. Customers need confirmation, restaurants need to manage preparation, riders need status updates, and operators need to see where an order needs attention.',
+    challenge:
+      'Coordinate order state, permissions, payment, and real-time updates across the apps so each role sees and can act on the right information.',
+    approach: [
+      'Owned the architecture and implementation end to end, from the .NET backend and data model to the customer, restaurant, and rider apps and the admin portal.',
+      'Modeled ordering and fulfillment as shared workflows, with role-specific APIs and interfaces for each handoff.',
+      'Connected Razorpay payments, RabbitMQ background processing, and SignalR updates so payment and order status can reach the right surfaces.',
+      'Validated a management workflow with 12 development-environment smoke checks and separate PostgreSQL integration tests. That evidence covers the tested workflow, not a platform-wide launch.',
+    ],
+    architecture: {
+      summary:
+        'Flutter apps and a Next.js admin portal use a shared ASP.NET Core API. PostgreSQL holds order data, Redis supports caching, RabbitMQ carries background work, and SignalR delivers live updates.',
+      diagram: {
+        pipeline: [
+          { kind: 'client', label: 'Four app surfaces', sub: 'Customer, restaurant, rider, admin' },
+          { kind: 'service', label: 'ASP.NET Core API', sub: 'Orders, payments, access' },
+          { kind: 'data', label: 'RabbitMQ', sub: 'Asynchronous work' },
+          { kind: 'service', label: 'Workers & SignalR', sub: 'Notifications and status updates' },
+        ],
+        stores: [
+          { label: 'PostgreSQL', sub: 'Order data' },
+          { label: 'Redis', sub: 'Cache and session data' },
+        ],
+      },
+    },
+    impact: [
+      { value: 'Production-ready', label: 'Core food delivery platform, not a public launch claim' },
+      { value: '4', label: 'Connected app surfaces built by one engineer' },
+      { value: '12', label: 'Smoke checks for a management workflow in development' },
+    ],
+    timeline: [
+      { phase: 'Design', detail: 'Mapped responsibilities and handoffs across all four roles' },
+      { phase: 'Build', detail: 'Implemented the shared backend, apps, and service integrations' },
+      { phase: 'Validate', detail: 'Prepared the core for production; tested zone-management increments separately' },
+    ],
+    lessons: [
+      'When several teams act on the same order, a shared state model matters more than adding more screens.',
+      'Separate what a smoke test proves from what only a live rollout can prove.',
+    ],
+  },
+  aiWikiAssistant,
   {
     slug: 'notification-middleware',
     title: 'Back-in-Stock & Bag-Reminder Middleware',
@@ -108,65 +222,6 @@ export const work: WorkItem[] = [
     lessons: [
       'Buffer first: never let ingestion depend on the slowest consumer.',
       'Idempotent, checkpointed batches make "at least once" safe to live with.',
-    ],
-  },
-  {
-    slug: 'ai-wiki-assistant',
-    title: 'Internal AI Wiki Assistant',
-    year: '2023',
-    role: 'Backend & AI Integration',
-    category: 'Applied AI',
-    summary:
-      'A retrieval assistant that turned scattered internal docs into answers employees could actually trust.',
-    tech: ['C#', 'ASP.NET Core', 'Angular', 'Azure OpenAI', 'Azure Blob Storage', 'Cosmos DB'],
-    featured: true,
-    image: '/images/projects/ai-wiki-cover.webp',
-    imageAlt: 'Diagram of internal documents retrieved and turned into a cited answer',
-    problem:
-      'Internal knowledge lived across wikis, PDFs, and tribal memory. New joiners lost days hunting for answers that already existed somewhere.',
-    challenge:
-      'Make a language model answer from private company content — accurately and with sources — without leaking data or hallucinating confidently.',
-    approach: [
-      'Indexed internal documents into a searchable store and grounded every answer in retrieved passages.',
-      'Wrapped Azure OpenAI behind a service layer that enforced prompts, citations, and access rules.',
-      'Built an Angular chat surface with source links so people could verify, not just trust.',
-    ],
-    architecture: {
-      summary:
-        'Angular client → ASP.NET Core API → retrieval layer over indexed documents → Azure OpenAI, with Blob Storage for source files and Cosmos DB for conversation state.',
-      diagram: {
-        pipeline: [
-          { kind: 'client', label: 'Angular chat UI', sub: 'Cited answers' },
-          { kind: 'service', label: 'ASP.NET Core API', sub: 'Prompts · citations · access' },
-          { kind: 'data', label: 'Retrieval layer', sub: 'Indexed documents' },
-          { kind: 'ai', label: 'Azure OpenAI', sub: 'Grounded generation' },
-        ],
-        stores: [
-          { label: 'Azure Blob Storage', sub: 'Source files' },
-          { label: 'Cosmos DB', sub: 'Conversation state' },
-        ],
-      },
-    },
-    impact: [
-      { value: 'Days → minutes', label: 'Time to find an internal answer' },
-      { value: 'Cited sources', label: 'Every response traceable to a document' },
-      { value: 'Lower load', label: 'Fewer repeat questions to senior engineers' },
-    ],
-    timeline: [
-      { phase: 'Discovery', detail: 'Mapped sources and access rules' },
-      { phase: 'Build', detail: 'Retrieval, API, and chat interface' },
-      { phase: 'Rollout', detail: 'Piloted with one team, then widened' },
-    ],
-    lessons: [
-      'Grounding and citations matter more than the choice of model.',
-      'The hard part is access control and content quality, not the prompt.',
-    ],
-    screens: [
-      {
-        src: '/images/projects/ai-wiki-screen.webp',
-        alt: 'AI wiki assistant conversation grounded in internal documents',
-        caption: 'Conversational search, grounded in internal documentation.',
-      },
     ],
   },
   {

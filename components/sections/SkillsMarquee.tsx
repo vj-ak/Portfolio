@@ -1,40 +1,42 @@
 import { listSkills } from '@/lib/repositories/skills';
+import { technologyLabel } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { MarqueeToggle } from '@/components/ui/MarqueeToggle';
+import { TechnologyIcon } from '@/components/ui/TechnologyIcon';
 
 export async function SkillsMarquee() {
   const skills = await listSkills();
   if (skills.length === 0) return null;
 
-  // Duplicate the list so the -50% loop is seamless; the copy is decorative.
-  const loop = [...skills, ...skills];
-
   return (
     <section
-      aria-label="Skills and technologies"
-      className="skills-marquee mt-16 border-y border-border bg-surface py-12 lg:mt-20"
+      aria-labelledby="tools-heading"
+      className="skills-marquee mt-24 border-y border-border bg-surface py-12"
     >
-      <Container className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
+      <Container className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <h2 id="tools-heading" className="font-display text-heading text-ink">
           Tools &amp; technologies
-        </span>
-        <MarqueeToggle />
+        </h2>
+        <MarqueeToggle viewportId="tools-marquee" />
       </Container>
-      <div className="skills-marquee-viewport relative overflow-hidden">
-        <ul className="skills-marquee-track flex w-max items-center">
-          {loop.map((s, i) => (
-            <li
-              key={`${s.id}-${i}`}
-              aria-hidden={i >= skills.length ? true : undefined}
-              className="mr-12 flex shrink-0 items-center gap-3"
+      <div id="tools-marquee" className="skills-marquee-viewport">
+        <Container className="skills-marquee-track">
+          {['tools', 'copy'].map((list) => (
+            <ul
+              key={list}
+              role="list"
+              aria-hidden={list === 'copy' || undefined}
+              className={`skills-marquee-list flex flex-wrap gap-x-6 gap-y-2${list === 'copy' ? ' skills-marquee-copy' : ''}`}
             >
-              <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-accent" />
-              <span className="whitespace-nowrap font-mono text-caption uppercase tracking-wider text-ink-secondary">
-                {s.name}
-              </span>
-            </li>
+              {skills.map((skill) => (
+                <li key={skill.id} className="flex min-w-0 items-center gap-2 text-label text-ink-secondary">
+                  <TechnologyIcon name={skill.name} />
+                  <span className="[overflow-wrap:anywhere]">{technologyLabel(skill.name)}</span>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </Container>
       </div>
     </section>
   );

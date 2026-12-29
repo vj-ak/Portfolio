@@ -29,12 +29,12 @@ export function IndexRail() {
 
   if (pathname !== '/') return null;
 
-  // Shown only where the side margin can hold it (content starts 48px clear of the marks).
+  // Shown only where the side margin can hold it (content starts 24px clear of the marks).
   // Labels are overlays: they take no hit area over the page and appear on hover or focus.
   return (
     <nav
       aria-label="Section index"
-      className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-1 pl-5 min-[1360px]:flex"
+      className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-1 pl-2 min-[1360px]:flex"
     >
       {chapters.map((c) => {
         const isActive = active === c.id;
@@ -42,13 +42,13 @@ export function IndexRail() {
           <a
             key={c.id}
             href={`#${c.id}`}
-            className="group relative flex items-center gap-3 py-1"
+            className="group relative flex items-center gap-2 py-1"
             aria-current={isActive ? 'true' : undefined}
           >
             <span
               className={cn(
-                'font-mono text-eyebrow tabular-nums transition-colors duration-200',
-                isActive ? 'text-accent' : 'text-ink-muted group-hover:text-ink',
+                'font-mono text-label tabular-nums transition-colors',
+                isActive ? 'text-accent' : 'text-ink-muted group-pointer:text-ink',
               )}
             >
               {c.num}
@@ -56,13 +56,13 @@ export function IndexRail() {
             <span
               aria-hidden
               className={cn(
-                'h-px transition-all duration-300 ease-out',
-                isActive ? 'w-6 bg-accent' : 'w-3 bg-ink-muted group-hover:w-6 group-hover:bg-ink',
+                'h-px transition-all',
+                isActive ? 'w-4 bg-accent' : 'w-2 bg-ink-muted group-pointer:w-4 group-pointer:bg-ink',
               )}
             />
             <span
               className={cn(
-                'pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-bg px-1.5 py-0.5 font-mono text-eyebrow uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100',
+                'pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 whitespace-nowrap rounded-sm bg-bg px-2 py-1 font-mono text-label uppercase tracking-wider opacity-0 transition-opacity group-pointer:opacity-100 group-focus-visible:opacity-100',
                 isActive ? 'text-ink' : 'text-ink-secondary',
               )}
             >

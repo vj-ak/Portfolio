@@ -1,6 +1,6 @@
 export type Skill = { name: string; category: string };
 
-// Flat skill/tech list shown in the marquee; category groups them in the admin.
+// Default skills for the homepage marquee; the Studio uses their categories.
 export const skills: Skill[] = [
   { name: 'C#', category: 'Languages' },
   { name: 'TypeScript', category: 'Languages' },
@@ -19,11 +19,20 @@ export const skills: Skill[] = [
   { name: 'Microsoft Azure', category: 'Cloud & DevOps' },
   { name: 'Azure DevOps', category: 'Cloud & DevOps' },
   { name: 'Docker', category: 'Cloud & DevOps' },
+  { name: 'Kubernetes', category: 'Cloud & DevOps' },
   { name: 'CI/CD', category: 'Cloud & DevOps' },
+  { name: 'Jira', category: 'Cloud & DevOps' },
   { name: 'SQL Server', category: 'Data' },
   { name: 'Cosmos DB', category: 'Data' },
   { name: 'MongoDB', category: 'Data' },
   { name: 'Azure OpenAI', category: 'Applied AI' },
+  { name: 'Agentic AI Apps', category: 'Applied AI' },
   { name: 'Prompt Engineering', category: 'Applied AI' },
   { name: 'Retrieval (RAG)', category: 'Applied AI' },
+  { name: 'Python', category: 'Languages' },
+  { name: 'Google Gemini', category: 'Applied AI' },
+  { name: 'Claude', category: 'Applied AI' },
+  { name: 'GitHub Copilot', category: 'Applied AI' },
+  { name: 'Visual Studio Code', category: 'Developer Tools' },
+  { name: 'Visual Studio', category: 'Developer Tools' },
 ];

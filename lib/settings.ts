@@ -33,7 +33,7 @@ export const defaultSettings: SiteSettings = {
     body: [...profile.about.body],
     quote: profile.about.quote,
   },
-  footer: { tagline: 'Building software that earns trust.' },
+  footer: { tagline: 'Grounded AI and the systems that make it useful.' },
   metrics: profile.metrics.map((m) => ({ value: m.value, label: m.label })),
   heroMeta: profile.meta.map((m) => ({ label: m.label, value: m.value })),
   aboutFacts: profile.about.facts.map((f) => ({ label: f.label, value: f.value })),

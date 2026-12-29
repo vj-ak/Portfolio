@@ -9,7 +9,7 @@ import { relatedReading } from '@/lib/related-reading';
 import { site } from '@/lib/site';
 import { breadcrumbSchema, creativeWorkSchema } from '@/lib/structured-data';
 import { getSettings } from '@/lib/settings';
-import { cn } from '@/lib/utils';
+import { cn, technologyLabel } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { pill } from '@/components/ui/pill';
 import { Tag } from '@/components/ui/Tag';
@@ -61,11 +61,11 @@ function Block({
 }) {
   return (
     <Reveal>
-      <div className="grid gap-4 border-t border-border py-10 lg:grid-cols-12 lg:gap-x-8">
-        <h2 className="font-display text-h3 text-ink lg:col-span-3">
+      <div className="site-grid gap-y-4 border-t border-border py-12">
+        <h2 className="font-display text-subheading text-ink lg:col-span-3">
           {label}
         </h2>
-        <div className="min-w-0 lg:col-span-9">{children}</div>
+        <div className="site-subgrid min-w-0 lg:col-span-9">{children}</div>
       </div>
     </Reveal>
   );
@@ -97,29 +97,29 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
 
   return (
     <article className="pt-[calc(var(--header-height)+var(--banner-height))]">
-      <Container className="py-16 lg:py-20">
+      <Container className="py-12">
         <Reveal>
           <Link
             href="/#work"
-            className="tap-target group relative inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink-secondary transition-colors hover:text-ink"
+            className="tap-target group relative inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink-secondary transition-colors pointer:text-ink"
           >
-            <FiArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+            <FiArrowLeft className="h-4 w-4 arrow arrow--back" />
             Selected work
           </Link>
         </Reveal>
 
-        <header className="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-x-8">
+        <header className="site-grid mt-12 gap-y-6">
           <div className="min-w-0 lg:col-span-8">
-            <h1 className="font-display text-h1 text-ink">{item.title}</h1>
-            <MetaList className="mt-4 font-mono text-eyebrow uppercase text-ink-muted">
+            <h1 className="max-w-[24ch] text-balance font-display text-heading text-ink [overflow-wrap:anywhere]">{item.title}</h1>
+            <p className="mt-4 max-w-measure text-body text-ink-secondary">{item.summary}</p>
+            <MetaList className="mt-4 font-mono text-label uppercase tracking-wider text-ink-muted">
               <span>{item.year}</span>
               <span className="text-accent">{item.category}</span>
               <span>{item.role}</span>
             </MetaList>
-            <p className="mt-5 max-w-measure text-lead text-ink-secondary">{item.summary}</p>
           </div>
           {(item.links?.github || item.links?.live) && (
-            <div className="flex flex-wrap gap-3 lg:col-span-4 lg:items-end lg:justify-end">
+            <div className="flex flex-wrap gap-4 lg:col-span-4 lg:items-end lg:justify-end">
               {item.links?.github && (
                 <a
                   href={item.links.github}
@@ -152,12 +152,12 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             alt={item.imageAlt}
             aspect="aspect-[16/9]"
             priority
-            sizes="(max-width: 1024px) calc(100vw - 3rem), 1100px"
+            sizes="(max-width: 1023px) calc(100vw - 2.5rem), (max-width: 1440px) calc(100vw - 9rem), 1296px"
           />
         </Reveal>
 
-        {/* Context, build, outcome: blocks within a group sit 80px apart, groups 128–144px. */}
-        <div className="mt-16 flex flex-col gap-12 lg:gap-16">
+        {/* Context, build, outcome: blocks within a group sit 48px either side of a rule. */}
+        <div className="mt-12 flex flex-col gap-12">
           <BlockGroup>
             {[
               item.problem && (
@@ -179,8 +179,8 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                 <Block key="approach" label="Approach">
                   <ol className="flex flex-col gap-6">
                     {item.approach.map((step, i) => (
-                      <li key={i} className="grid grid-cols-[2rem_minmax(0,1fr)] items-baseline">
-                        <span className="font-mono text-caption text-accent">
+                      <li key={i} className="grid grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-2">
+                        <span className="font-mono text-label text-accent">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <p className="max-w-measure text-body text-ink-secondary">{step}</p>
@@ -195,13 +195,13 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                     {item.architecture.summary}
                   </p>
                   {item.architecture.diagram && (
-                    <ArchitectureDiagram diagram={item.architecture.diagram} className="mt-8" />
+                    <ArchitectureDiagram diagram={item.architecture.diagram} className="mt-6" />
                   )}
                 </Block>
               ),
               item.screens && item.screens.length > 0 && (
                 <Block key="screens" label="Screens">
-                  <div className="grid gap-8">
+                  <div className="grid gap-12">
                     {item.screens.map((s, i) => (
                       <FigureFrame
                         key={i}
@@ -210,7 +210,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                         caption={s.caption}
                         figure={`Fig. ${String(i + 1).padStart(2, '0')}`}
                         aspect="aspect-[16/10]"
-                        sizes="(max-width: 1024px) calc(100vw - 3rem), 900px"
+                        sizes="(max-width: 1023px) calc(100vw - 2.5rem), 966px"
                       />
                     ))}
                   </div>
@@ -220,7 +220,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
                 <ul className="flex flex-wrap gap-2">
                   {item.tech.map((t) => (
                     <li key={t} className="max-w-full">
-                      <Tag>{t}</Tag>
+                      <Tag>{technologyLabel(t)}</Tag>
                     </li>
                   ))}
                 </ul>
@@ -232,24 +232,22 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
             {[
               item.impact && (
                 <Block key="impact" label="Impact">
-                  <div className="grid gap-8 sm:grid-cols-3">
+                  <div className="site-subgrid gap-y-6">
                     {item.impact.map((m) => (
-                      <StatBlock key={m.label} value={m.value} label={m.label} />
+                      <StatBlock key={m.label} value={m.value} label={m.label} className="sm:col-span-1 lg:col-span-3" />
                     ))}
                   </div>
                 </Block>
               ),
               item.timeline && (
                 <Block key="timeline" label="Timeline">
-                  {/* Subgrid rows share one label column: sized to the longest phase, capped so a
-                      long phase wraps instead of starving the detail column. */}
-                  <ol className="grid grid-cols-[fit-content(min(12rem,40%))_minmax(0,1fr)] gap-x-8 gap-y-4">
+                  <ol className="site-subgrid gap-y-4">
                     {item.timeline.map((t) => (
-                      <li key={t.phase} className="col-span-2 grid grid-cols-subgrid items-baseline">
-                        <span className="min-w-0 font-mono text-caption uppercase tracking-wider text-accent [overflow-wrap:anywhere]">
+                      <li key={t.phase} className="site-subgrid items-baseline gap-y-1">
+                        <span className="min-w-0 font-mono text-label uppercase tracking-wider text-accent sm:col-span-1 lg:col-span-2 [overflow-wrap:anywhere]">
                           {t.phase}
                         </span>
-                        <span className="min-w-0 text-body text-ink-secondary">{t.detail}</span>
+                        <span className="min-w-0 max-w-measure text-body text-ink-secondary sm:col-span-3 lg:col-span-7">{t.detail}</span>
                       </li>
                     ))}
                   </ol>
@@ -257,11 +255,11 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
               ),
               item.lessons && (
                 <Block key="lessons" label="Lessons">
-                  <ul className="flex flex-col gap-3">
+                  <ul className="flex flex-col gap-4">
                     {item.lessons.map((l) => (
                       <li
                         key={l}
-                        className="relative max-w-measure pl-8 text-body text-ink-secondary"
+                        className="relative max-w-measure pl-6 text-body text-ink-secondary"
                       >
                         <span className="absolute left-0 top-[0.85em] h-px w-2.5 bg-accent" />
                         {l}
@@ -274,7 +272,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           </BlockGroup>
         </div>
 
-        <nav aria-label="Next steps" className="mt-16">
+        <nav aria-label="Next steps" className="mt-12">
           {hasNext && (
             <Reveal>
               <NextRow href={`/work/${next.slug}`} label="Next project" title={next.title} page={projectHeader(next)} />

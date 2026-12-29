@@ -1,3 +1,4 @@
+import { ScrollStage } from '@/components/motion/ScrollStage';
 import { Hero } from '@/components/sections/Hero';
 import { TrustStrip } from '@/components/sections/TrustStrip';
 import { About } from '@/components/sections/About';
@@ -16,6 +17,7 @@ export default async function HomePage() {
   const experience = await listExperience();
   return (
     <>
+      <ScrollStage />
       <Hero />
       <TrustStrip />
       <SelectedWork />

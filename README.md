@@ -65,6 +65,12 @@ Follow these steps to get a local copy up and running.
 -   `npm run lint`: Runs ESLint to check for code quality issues.
 -   `npm run preview`: Locally preview the production build.
 
+## Portfolio content
+
+The public profile and case-study defaults live in [`lib/data`](./lib/data). Existing SQLite installs use their Studio content; content migrations run on application startup.
+
+Regenerate the Foody Shopy product illustration with `node scripts/generate-covers.mjs foody-shopy-showcase.webp`, and the main social preview with `node scripts/generate-og.mjs`.
+
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

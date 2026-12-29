@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import { pageHeaderData, projectHeader } from '@/lib/page-header';
 import { getFeaturedProjects, getProjects } from '@/lib/repositories/projects';
+import { technologyLabel } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { MetaList } from '@/components/ui/MetaList';
 import { RevealImage } from '@/components/ui/RevealImage';
@@ -19,16 +20,16 @@ export async function SelectedWork() {
       <Container>
         <SectionHeader
           title="Selected work"
-          intro="A few systems I've designed and shipped. Each is written up as a short case study — problem, approach, and what changed."
+          intro="Foody Shopy shows end-to-end ownership. The internal wiki assistant shows how I connect AI to existing data, permissions, and team workflows."
         />
 
         {featuredWork.length > 0 && (
-          <div className="mt-16 flex flex-col gap-16 lg:gap-24">
+          <div className="mt-12 flex flex-col gap-12 lg:gap-24">
             {featuredWork.map((item, i) => {
               const reversed = i % 2 === 1;
               return (
                 <Reveal key={item.slug} y={24}>
-                  <article className="group grid items-center gap-8 lg:grid-cols-12">
+                  <article className="card site-grid items-center gap-y-6">
                     {/* Same destination as the title link, so it stays out of the tab order. */}
                     <Link
                       href={`/work/${item.slug}`}
@@ -36,7 +37,7 @@ export async function SelectedWork() {
                       tabIndex={-1}
                       aria-hidden="true"
                       className={
-                        'relative block overflow-hidden rounded-lg border border-border bg-surface lg:col-span-7 ' +
+                        'card-frame relative block overflow-hidden rounded-lg border border-border bg-surface lg:col-span-7 ' +
                         (reversed ? 'lg:order-2 lg:col-start-6' : '')
                       }
                     >
@@ -47,37 +48,37 @@ export async function SelectedWork() {
                             src={item.image}
                             alt={item.imageAlt}
                             fill
-                            sizes="(max-width: 1024px) calc(100vw - 3rem), 700px"
-                            className="object-cover transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] dark:brightness-90"
+                            sizes="(max-width: 1023px) calc(100vw - 2.5rem), 746px"
+                            className="object-cover dark:brightness-90"
                           />
                         )}
                       </span>
-                      <span className="absolute left-4 top-4 whitespace-nowrap rounded-sm bg-bg px-1.5 py-0.5 font-mono text-eyebrow uppercase tracking-wider text-ink-muted">
+                      <span className="absolute left-4 top-4 whitespace-nowrap rounded-sm bg-bg px-2 py-1 font-mono text-label uppercase tracking-wider text-ink-muted">
                         Fig. {String(i + 1).padStart(2, '0')}
                       </span>
                     </Link>
 
                     <div className={'min-w-0 lg:col-span-5 ' + (reversed ? 'lg:order-1' : '')}>
-                      <h3 className="font-display text-title text-ink">
+                      <h3 className="text-balance font-display text-subheading text-ink [overflow-wrap:anywhere]">
                         <Link
                           href={`/work/${item.slug}`}
                           {...pageHeaderData(projectHeader(item))}
-                          className="tap-target relative inline-block transition-colors hover:text-accent"
+                          className="card-title tap-target relative inline-block"
                         >
                           {item.title}
                         </Link>
                       </h3>
-                      <MetaList className="mt-3 font-mono text-eyebrow uppercase text-ink-muted">
+                      <MetaList className="mt-2 font-mono text-label uppercase tracking-wider text-ink-muted">
                         <span>{item.year}</span>
                         <span className="text-accent">{item.category}</span>
                       </MetaList>
-                      <p className="mt-4 max-w-measure text-lead text-ink-secondary">
+                      <p className="mt-4 max-w-measure text-body text-ink-secondary">
                         {item.summary}
                       </p>
                       <ul className="mt-6 flex flex-wrap gap-2">
                         {item.tech.slice(0, 5).map((t) => (
                           <li key={t}>
-                            <Tag>{t}</Tag>
+                            <Tag>{technologyLabel(t)}</Tag>
                           </li>
                         ))}
                       </ul>
@@ -85,10 +86,10 @@ export async function SelectedWork() {
                         href={`/work/${item.slug}`}
                         {...pageHeaderData(projectHeader(item))}
                         aria-label={`Read case study: ${item.title}`}
-                        className="tap-target relative mt-8 inline-flex items-center gap-2 font-mono text-caption uppercase tracking-wider text-ink transition-colors hover:text-accent"
+                        className="tap-target relative mt-6 inline-flex items-center gap-2 font-mono text-label uppercase tracking-wider text-ink transition-colors pointer:text-accent"
                       >
                         Read case study
-                        <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        <FiArrowRight className="arrow h-4 w-4" />
                       </Link>
                     </div>
                   </article>
@@ -99,32 +100,32 @@ export async function SelectedWork() {
         )}
 
         {work.length > 0 && (
-          <div className={featuredWork.length > 0 ? 'mt-24 lg:mt-32' : 'mt-16'}>
-            <h3 className="font-display text-h3 text-ink">All projects</h3>
+          <div className={featuredWork.length > 0 ? 'mt-24' : 'mt-12'}>
+            <h3 className="font-display text-subheading text-ink">All projects</h3>
             <ul className="mt-6">
               {work.map((item, i) => (
-                <li key={item.slug} className="group relative">
+                <li key={item.slug} className="site-grid group relative">
                   <Link
                     href={`/work/${item.slug}`}
                     {...pageHeaderData(projectHeader(item))}
-                    className="flex items-baseline gap-4 border-t border-border py-5 transition-colors hover:text-accent sm:gap-8"
+                    className="site-subgrid items-baseline border-t border-border py-4 transition-colors pointer:text-accent"
                   >
-                    <span className="font-mono text-caption text-ink-muted">
+                    <span className="col-span-1 row-start-1 font-mono text-label text-ink-muted lg:col-span-3">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="min-w-0 flex-1 font-display text-h3 text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-accent">
+                    <span className="col-span-3 col-start-2 row-start-1 min-w-0 pr-6 text-body font-medium text-ink transition-colors [overflow-wrap:anywhere] group-pointer:text-accent sm:col-span-2 sm:col-start-2 lg:col-span-5 lg:col-start-4 lg:pr-0">
                       {item.title}
                     </span>
                     {/* Capped so a long category wraps instead of starving the title. The hover
                         preview takes this spot from lg, so the label steps aside. */}
-                    <span className="hidden min-w-0 max-w-[14rem] text-right font-mono text-caption text-ink-muted transition-opacity duration-300 [overflow-wrap:anywhere] sm:block lg:group-hover:opacity-0">
+                    <span className="row-start-1 hidden min-w-0 pr-6 text-right font-mono text-label text-ink-muted transition-opacity [overflow-wrap:anywhere] sm:col-span-1 sm:col-start-4 sm:block lg:col-span-3 lg:col-start-9 lg:pr-0 lg:group-pointer:opacity-0">
                       {item.category}
                     </span>
-                    <FiArrowUpRight className="h-5 w-5 shrink-0 text-ink-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                    <FiArrowUpRight className="col-span-1 col-start-4 row-start-1 h-5 w-5 self-center justify-self-end text-ink-muted arrow arrow--out group-pointer:text-accent lg:col-start-12" />
                   </Link>
                   {item.image && (
-                    <div className="image-well pointer-events-none absolute right-14 top-1/2 z-10 hidden aspect-[16/10] w-44 -translate-y-1/2 scale-95 overflow-hidden rounded border border-border bg-surface opacity-0 shadow-subtle transition-all duration-300 ease-out group-hover:scale-100 group-hover:opacity-100 lg:block">
-                      <RevealImage src={item.image} alt="" fill sizes="176px" className="object-cover dark:brightness-90" />
+                    <div className="image-well pointer-events-none absolute inset-x-0 top-1/2 z-10 hidden aspect-[16/10] -translate-y-1/2 overflow-hidden rounded border border-border bg-surface opacity-0 shadow-subtle transition-opacity group-pointer:opacity-100 lg:col-span-2 lg:col-start-10 lg:block">
+                      <RevealImage src={item.image} alt="" fill sizes="196px" className="object-cover dark:brightness-90" />
                     </div>
                   )}
                 </li>

@@ -12,18 +12,18 @@ export function NextRow({ href, label, title, page }: { href: string; label: str
     <Link
       href={href}
       {...pageHeaderData(page ?? { title })}
-      className="group grid items-baseline gap-x-4 gap-y-1 border-t border-border py-6 md:grid-cols-12 lg:gap-x-8"
+      className="site-grid group items-baseline gap-y-1 border-t border-border py-6"
     >
-      <span className="font-mono text-eyebrow uppercase tracking-wider text-ink-muted md:col-span-3">
+      <span className="font-mono text-label uppercase tracking-wider text-ink-muted md:col-span-1 lg:col-span-3">
         {label}
       </span>
-      <span className="flex min-w-0 items-center justify-between gap-4 md:col-span-9">
-        <span className="min-w-0 font-display text-h3 text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-accent">
+      <span className="flex min-w-0 items-center justify-between gap-4 md:col-span-3 lg:col-span-9">
+        <span className="min-w-0 max-w-measure font-display text-subheading text-ink transition-colors [overflow-wrap:anywhere] group-pointer:text-accent">
           {title}
         </span>
         <FiArrowRight
           aria-hidden
-          className="h-5 w-5 shrink-0 text-ink-muted transition-transform duration-300 group-hover:translate-x-1 group-hover:text-accent"
+          className="h-5 w-5 shrink-0 text-ink-muted arrow group-pointer:text-accent"
         />
       </span>
     </Link>
