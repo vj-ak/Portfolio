@@ -49,7 +49,7 @@ export function LiveExperience({ label, startedAt }: { label: string; startedAt:
               {i > 0 && ' '}
               <span className="whitespace-nowrap">
                 {value}
-                <span className="ml-[0.08em] text-[0.4em] tracking-normal text-ink-secondary">{unit}</span>
+                <span className="ml-[0.08em] text-[max(0.4em,var(--text-label))] tracking-normal text-ink-secondary">{unit}</span>
               </span>
             </Fragment>
           ))}

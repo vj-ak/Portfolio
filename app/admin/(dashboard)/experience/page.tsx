@@ -80,6 +80,9 @@ export default async function ExperiencePage() {
                 submitLabel="Save changes"
                 initial={{
                   company: it.company,
+                  client: it.client,
+                  clientPeriod: it.clientPeriod,
+                  clientOutcomes: it.clientOutcomes,
                   role: it.role,
                   period: it.period,
                   location: it.location,

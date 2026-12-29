@@ -211,6 +211,11 @@ export const postAutosaves = sqliteTable('post_autosaves', {
 export const experience = sqliteTable('experience', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   company: text('company').notNull(),
+  /** The client the role was for, when the company places people with clients. */
+  client: text('client').notNull().default(''),
+  clientPeriod: text('client_period').notNull().default(''),
+  /** Work done for the client; `outcomes` then holds the company's own. */
+  clientOutcomes: text('client_outcomes', { mode: 'json' }).$type<string[]>().notNull().default(sql`'[]'`),
   role: text('role').notNull(),
   period: text('period').notNull().default(''),
   location: text('location').notNull().default(''),

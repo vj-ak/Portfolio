@@ -138,7 +138,14 @@ export async function saveProfileStatsAction(
   if (!session) return { error: 'Unauthorized.' };
 
   const metrics = parsePairs(formData, 'metrics')
-    .map((r) => ({ value: String(r.value ?? '').slice(0, 20), label: String(r.label ?? '').slice(0, 80) }))
+    .map((r) => {
+      const note = String(r.note ?? '').trim().slice(0, 100);
+      return {
+        value: String(r.value ?? '').slice(0, 20),
+        label: String(r.label ?? '').slice(0, 80),
+        ...(note && { note }),
+      };
+    })
     .filter((m) => m.value || m.label);
   const heroMeta = parsePairs(formData, 'heroMeta')
     .map((r) => ({ label: String(r.label ?? '').slice(0, 40), value: String(r.value ?? '').slice(0, 80) }))

@@ -139,6 +139,9 @@ function seedExperience(): void {
   if (db.select({ id: experience.id }).from(experience).limit(1).all().length > 0) return;
   const rows = experienceData.map((e, i) => ({
     company: e.company,
+    client: e.client ?? '',
+    clientPeriod: e.clientPeriod ?? '',
+    clientOutcomes: e.clientOutcomes ?? [],
     role: e.role,
     period: e.period,
     location: e.location,

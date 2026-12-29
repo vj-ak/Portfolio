@@ -136,7 +136,7 @@ function HomeSkeleton() {
                   <span className="font-mono text-label uppercase tracking-wider">
                     <TextBone>{fact.label}</TextBone>
                   </span>
-                  <span className="text-label">
+                  <span className="text-body">
                     <TextBone>{fillExperience(fact.value)}</TextBone>
                   </span>
                 </div>

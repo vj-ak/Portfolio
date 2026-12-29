@@ -24,6 +24,9 @@ export default async function HomePage() {
       <ExperienceLedger
         items={experience.map((e) => ({
           company: e.company,
+          client: e.client,
+          clientPeriod: e.clientPeriod,
+          clientOutcomes: e.clientOutcomes,
           role: e.role,
           period: e.period,
           location: e.location,

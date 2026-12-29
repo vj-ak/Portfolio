@@ -24,6 +24,7 @@ function start() {
   const glance = document.querySelector<HTMLElement>('.glance');
   const pin = glance?.querySelector<HTMLElement>('.glance-pin');
   const steps = [...(glance?.querySelectorAll<HTMLElement>('.glance-step') ?? [])];
+  const notes = [...(glance?.querySelectorAll<HTMLElement>('.glance-note') ?? [])];
   const line = glance?.querySelector<HTMLElement>('.glance-line > span');
 
   root.setAttribute('data-scroll-motion', '');
@@ -66,8 +67,14 @@ function start() {
       const at = q * steps.length - i;
       const arrived = i === 0 ? 1 : clamp(at / FADE);
       const staying = i === steps.length - 1 ? 1 : clamp((1 - at) / FADE);
-      step.style.opacity = String(Math.min(arrived, staying));
-      step.style.transform = `translate3d(0, ${((1 - arrived) * STEP_RISE - (1 - staying) * STEP_RISE).toFixed(1)}px, 0)`;
+      const opacity = String(Math.min(arrived, staying));
+      const transform = `translate3d(0, ${((1 - arrived) * STEP_RISE - (1 - staying) * STEP_RISE).toFixed(1)}px, 0)`;
+      // A figure and the note beside it come and go together.
+      for (const el of [step, notes[i]]) {
+        if (!el) continue;
+        el.style.opacity = opacity;
+        el.style.transform = transform;
+      }
     });
     if (line) line.style.transform = `scaleX(${q})`;
   }
@@ -88,7 +95,7 @@ function start() {
     root.removeAttribute('data-ground');
     nights.forEach((el) => el.style.removeProperty('opacity'));
     layers.forEach(({ el }) => el.style.removeProperty('transform'));
-    [...steps, line].forEach((el) => {
+    [...steps, ...notes, line].forEach((el) => {
       el?.style.removeProperty('opacity');
       el?.style.removeProperty('transform');
     });

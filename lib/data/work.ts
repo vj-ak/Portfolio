@@ -283,6 +283,33 @@ export const work: WorkItem[] = [
     ],
   },
   {
+    slug: 'customer-communication-modernization',
+    title: 'Customer Communication Modernization',
+    year: '2026',
+    role: 'Backend & Integrations',
+    category: 'Systems Integration',
+    summary:
+      'Helping a global retail client modernize how it reaches customers, from a messaging platform migration and market-specific consent to production support in peak season.',
+    tech: ['.NET', 'Microservices', 'Cloud integration', 'Event messaging'],
+    featured: false,
+    image: '/images/projects/customer-communication-cover.webp',
+    imageAlt: 'Diagram of a customer message passing a consent check before it reaches three markets',
+    problem:
+      'Customer communication runs through several connected services, and each market has its own requirements for contacting customers and recording their consent.',
+    challenge:
+      'Support the platform migration and new market requirements while business-critical communication keeps running through periods of high demand.',
+    approach: [
+      'Supported the migration and its communication flows through development, testing, and rollout.',
+      'Helped translate market-specific consent requirements into tested and deployed workflows.',
+      'Monitored services, investigated integration failures, and supported issue resolution and data recovery.',
+      'Supported production operations through Black Friday and Cyber Monday 2026.',
+    ],
+    impact: [
+      { value: 'Tested & deployed', label: 'Market requirements turned into working flows' },
+      { value: 'Peak-season support', label: 'Continuity of business-critical operations' },
+    ],
+  },
+  {
     slug: 'devops-issue-insights',
     title: 'DevOps Issue Insights',
     year: '2023',

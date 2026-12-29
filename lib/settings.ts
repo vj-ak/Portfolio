@@ -34,7 +34,7 @@ export const defaultSettings: SiteSettings = {
     quote: profile.about.quote,
   },
   footer: { tagline: 'Grounded AI and the systems that make it useful.' },
-  metrics: profile.metrics.map((m) => ({ value: m.value, label: m.label })),
+  metrics: profile.metrics.map((m) => ({ ...m })),
   heroMeta: profile.meta.map((m) => ({ label: m.label, value: m.value })),
   aboutFacts: profile.about.facts.map((f) => ({ label: f.label, value: f.value })),
   announcement: {

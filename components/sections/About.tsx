@@ -42,7 +42,7 @@ export async function About() {
                       <dt className="shrink-0 font-mono text-label uppercase tracking-wider text-ink-muted">
                         {fact.label}
                       </dt>
-                      <dd className="min-w-0 text-right text-label text-ink">{fillExperience(fact.value)}</dd>
+                      <dd className="min-w-0 text-right text-body text-ink">{fillExperience(fact.value)}</dd>
                     </div>
                   ))}
                 </dl>

@@ -34,7 +34,8 @@ export type SiteSettings = {
   hero: { headline: string[]; intro: string; availability: string };
   about: { lead: string; body: string[]; quote: string };
   footer: { tagline: string };
-  metrics: { value: string; label: string }[];
+  /** `note` stands beside a fixed figure or the `{ai}` count in "At a glance"; the rest write their own (lib/glance.ts). */
+  metrics: { value: string; label: string; note?: string }[];
   heroMeta: { label: string; value: string }[];
   aboutFacts: { label: string; value: string }[];
   announcement: {

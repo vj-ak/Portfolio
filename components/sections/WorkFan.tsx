@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const STILL = '/images/work-cards/still.webp';
+// The customers the work is for, then the cloud, tools and AI models behind it. The last card is in front
+// and shows the most. Drawn by scripts/generate-work-cards.mjs.
+const CARDS = ['customers', 'cloud', 'copilot', 'tools', 'models'].map((name) => `/images/work-cards/${name}.webp`);
+const STILL = '/images/work-cards/still-stack.webp';
 const MOTION = 'screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)';
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -19,14 +22,13 @@ async function afterFirstScreen() {
 }
 
 /**
- * The featured projects as a fan of glass cards behind the portrait, one picture each. Decorative: the
- * same projects are listed and linked in Selected work. A still of the fan stands in when the visitor
+ * A fan of glass cards behind the portrait, one picture each. Decorative: the tools
+ * band and "How I work" list the same products in words. A still of the fan stands in when the visitor
  * prefers reduced motion or WebGL 2 isn't available.
  */
-export function WorkFan({ sources }: { sources: string[] }) {
+export function WorkFan() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [mode, setMode] = useState<'waiting' | 'live' | 'still'>('waiting');
-  const key = sources.join('|');
 
   useEffect(() => {
     const motion = matchMedia(MOTION);
@@ -54,7 +56,7 @@ export function WorkFan({ sources }: { sources: string[] }) {
       if (!context) return showStill();
       const { mountWorkFan } = await import('./work-fan');
       if (controller.signal.aborted) return;
-      dispose = await mountWorkFan(layer, context, key.split('|'), controller.signal, showStill);
+      dispose = await mountWorkFan(layer, context, CARDS, controller.signal, showStill);
       if (controller.signal.aborted) dispose?.();
     })().catch((error: unknown) => {
       console.warn('3D work cards unavailable, showing the still:', error);
@@ -64,7 +66,7 @@ export function WorkFan({ sources }: { sources: string[] }) {
       controller.abort();
       dispose?.();
     };
-  }, [mode, key]);
+  }, [mode]);
 
   return (
     <div aria-hidden="true" data-drift="0.3" className="work-fan">

@@ -10,6 +10,9 @@ import { inputClass } from './ui';
 type State = { error?: string; ok?: boolean } | null;
 type Values = {
   company: string;
+  client: string;
+  clientPeriod: string;
+  clientOutcomes: string[];
   role: string;
   period: string;
   location: string;
@@ -35,6 +38,9 @@ export function ExperienceForm({
 
   const v: Values = {
     company: '',
+    client: '',
+    clientPeriod: '',
+    clientOutcomes: [],
     role: '',
     period: '',
     location: '',
@@ -65,6 +71,20 @@ export function ExperienceForm({
           aria-label="Type"
           className={inputClass}
         />
+        <input
+          name="client"
+          defaultValue={v.client}
+          placeholder="Client (optional)"
+          aria-label="Client (optional)"
+          className={inputClass}
+        />
+        <input
+          name="clientPeriod"
+          defaultValue={v.clientPeriod}
+          placeholder="Client period (e.g. Dec 2025 — Present)"
+          aria-label="Client period"
+          className={inputClass}
+        />
         <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ink">
           <input
             type="checkbox"
@@ -76,6 +96,12 @@ export function ExperienceForm({
         </label>
       </div>
       <StringListField name="outcomes" label="Outcomes" initial={v.outcomes} placeholder="Achievement / outcome" />
+      <StringListField
+        name="clientOutcomes"
+        label="Outcomes for the client (shown only when a client is named)"
+        initial={v.clientOutcomes}
+        placeholder="Achievement / outcome for the client"
+      />
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="submit"

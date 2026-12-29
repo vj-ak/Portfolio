@@ -11,7 +11,7 @@ type State = { error?: string; ok?: boolean } | null;
 type Props = {
   action: (s: State, fd: FormData) => Promise<State>;
   initial: {
-    metrics: { value: string; label: string }[];
+    metrics: { value: string; label: string; note?: string }[];
     heroMeta: { label: string; value: string }[];
     aboutFacts: { label: string; value: string }[];
   };
@@ -30,7 +30,9 @@ export function ProfileStatsForm({ action, initial }: Props) {
         <legend className="w-full border-b border-border pb-2 text-sm font-semibold text-ink">Profile stats</legend>
         <p className="text-sm text-ink-secondary">
           In a value, {'{years}'} shows completed years of experience and {'{experience}'} shows years and months. A
-          metric whose value is {'{live}'} runs as a live counter. All of them update on their own.
+          metric whose value is {'{live}'} runs as a live counter, and {'{projects}'} and{' '}
+          {'{certifications}'} count what is published. {'{ai}'} counts the skills in the Applied AI category and
+          keeps the note you give it. All of them update on their own, and the others write their own note.
         </p>
         {state?.error && <Notice tone="error">{state.error}</Notice>}
         <PairListField
@@ -39,8 +41,9 @@ export function ProfileStatsForm({ action, initial }: Props) {
           fields={[
             { key: 'value', label: 'Value' },
             { key: 'label', label: 'Label' },
+            { key: 'note', label: 'Note', placeholder: 'Note beside a fixed or {ai} figure (optional)' },
           ]}
-          initial={initial.metrics}
+          initial={initial.metrics.map((m) => ({ ...m, note: m.note ?? '' }))}
         />
         <PairListField
           name="heroMeta"

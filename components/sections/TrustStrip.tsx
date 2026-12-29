@@ -1,37 +1,52 @@
-import { fillExperience, LIVE_EXPERIENCE } from '@/lib/career';
-import { getSettings } from '@/lib/settings';
+import { getGlanceFigures } from '@/lib/glance';
 import { cn } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { StatBlock } from '@/components/ui/StatBlock';
 import { Reveal } from '@/components/motion/Reveal';
 import { LiveExperience } from './LiveExperience';
 
-/** On the home page's scroll stage this section holds for a screen while its figures take turns (ScrollStage). */
+/**
+ * On the home page's scroll stage this section holds for a screen while its figures take turns, each
+ * with its own note beside it (ScrollStage). Standing still, it is a row of figures: the first note
+ * leads and the others sit under their figures, which is also how screen readers get them.
+ */
 export async function TrustStrip() {
-  const settings = await getSettings();
+  const figures = await getGlanceFigures();
+  if (figures.length === 0) return null;
+  const lead = figures[0].note;
   return (
     <section
       aria-label="At a glance"
-      className={cn('border-y border-border bg-surface', settings.metrics.length > 1 && 'glance')}
+      className={cn('border-y border-border bg-surface', figures.length > 1 && 'glance')}
     >
       <Container className="glance-pin py-12">
         <div className="site-grid gap-y-6 lg:items-center">
-          <Reveal className="lg:col-span-4">
-            <p className="font-mono text-label uppercase tracking-wider text-ink-muted">
-              Currently
-            </p>
-            <p className="glance-now mt-2 max-w-[24ch] text-body text-ink">
-              Senior Associate Technology L1 at Publicis Sapient, building systems at scale.
-            </p>
+          <Reveal className="glance-notes lg:col-span-4">
+            {figures.map((figure, i) => {
+              const note = figure.note ?? lead;
+              return (
+                <div key={figure.label} aria-hidden={i > 0 || undefined} className="glance-note">
+                  {note && (
+                    <>
+                      <p className="font-mono text-label uppercase tracking-wider text-ink-muted">{note.caption}</p>
+                      <p className="glance-now mt-2 max-w-[24ch] text-body text-ink">{note.text}</p>
+                    </>
+                  )}
+                </div>
+              );
+            })}
           </Reveal>
 
           <div className="glance-steps site-subgrid gap-y-6 lg:col-span-8">
-            {settings.metrics.map((m, i) => (
-              <Reveal key={m.label} delay={i * 0.06} className="col-span-2 sm:col-span-1 lg:col-span-2">
-                {m.value.trim() === LIVE_EXPERIENCE ? (
-                  <LiveExperience label={m.label} startedAt={Date.now()} />
+            {figures.map((figure, i) => (
+              <Reveal key={figure.label} delay={i * 0.06} className="col-span-2 sm:col-span-1 lg:col-span-2">
+                {figure.value === null ? (
+                  <LiveExperience label={figure.label} startedAt={Date.now()} />
                 ) : (
-                  <StatBlock value={fillExperience(m.value)} label={m.label} className="glance-step" />
+                  <StatBlock value={figure.value} label={figure.label} className="glance-step" />
+                )}
+                {i > 0 && figure.note && (
+                  <p className="glance-detail mt-2 max-w-[28ch] text-label text-ink-muted">{figure.note.text}</p>
                 )}
               </Reveal>
             ))}

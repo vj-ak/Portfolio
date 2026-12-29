@@ -24,6 +24,9 @@ function parseStringList(formData: FormData, key: string): string[] {
 function parse(formData: FormData): ExperienceInput {
   return {
     company: String(formData.get('company') ?? '').trim().slice(0, 120),
+    client: String(formData.get('client') ?? '').trim().slice(0, 120),
+    clientPeriod: String(formData.get('clientPeriod') ?? '').trim().slice(0, 80),
+    clientOutcomes: parseStringList(formData, 'clientOutcomes'),
     role: String(formData.get('role') ?? '').trim().slice(0, 120),
     period: String(formData.get('period') ?? '').trim().slice(0, 80),
     location: String(formData.get('location') ?? '').trim().slice(0, 80),

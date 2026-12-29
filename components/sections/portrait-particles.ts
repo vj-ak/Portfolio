@@ -108,7 +108,8 @@ export function playPortraitParticles(
     }
     const reveal = Math.max(0, (progress - 0.67) / 0.33);
     image.style.opacity = String(reveal);
-    canvas.style.opacity = String(1 - reveal);
+    // The scattered dots come up out of the page, then gather.
+    canvas.style.opacity = String(Math.min(1, progress / 0.18) * (1 - reveal));
     frame = requestAnimationFrame(draw);
   }
   draw(start);

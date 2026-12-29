@@ -401,6 +401,32 @@ function eventIngestionCover() {
   return s;
 }
 
+// ---- Project: Customer Communication Modernization --------------------------
+function customerCommunicationCover() {
+  let s = '';
+  // the message
+  s += card(140, 340, 380, 320);
+  s += `<polyline points="140,360 330,500 520,360" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linejoin="round"/>`;
+  s += lines(180, 560, [220, 160], { gap: 16, h: 12 });
+  s += arrowR(520, 500, 672, C.accent, 3.5);
+  // the consent check
+  s += CIR(790, 500, 110, C.card, `stroke="${C.accent}" stroke-width="5"`);
+  s += `<polyline points="740,502 776,538 844,462" fill="none" stroke="${C.accent}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // the markets
+  s += LINE(900, 500, 1000, 500, C.accent, 3.5) + LINE(1000, 290, 1000, 710, C.accent, 3.5);
+  s += [290, 500, 710]
+    .map(
+      (y, i) =>
+        arrowR(1000, y, 1090, C.accent, 3.5) +
+        card(1100, y - 80, 360, 160) +
+        CIR(1156, y, 24, i === 1 ? C.accent : C.accentSoft) +
+        R(1204, y - 26, 150, 16, C.ink, 8) +
+        lines(1204, y + 8, [210], { h: 12 }),
+    )
+    .join('');
+  return s;
+}
+
 function foodyShopyCover() {
   const text = (x, y, label, size, fill = C.ink, weight = 600) =>
     `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}">${label}</text>`;
@@ -460,6 +486,7 @@ const jobs = [
   ['public/images/projects/devops-insights-screen.webp', devopsScreen()],
   ['public/images/projects/notification-middleware-cover.webp', notificationMiddlewareCover()],
   ['public/images/projects/event-ingestion-cover.webp', eventIngestionCover()],
+  ['public/images/projects/customer-communication-cover.webp', customerCommunicationCover()],
   ['public/assets/blogs/designing-rbac.webp', rbacImg()],
   ['public/assets/blogs/grounding-llms.webp', groundingImg()],
   ['public/assets/blogs/pragmatic-cicd.webp', cicdImg()],

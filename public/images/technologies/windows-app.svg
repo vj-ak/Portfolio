@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Windows App</title>
+  <linearGradient id="a" x1="0" y1="0" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#0F86DB"/>
+    <stop offset="1" stop-color="#55A9E8"/>
+  </linearGradient>
+  <path fill="url(#a)" d="M22 8h100v114H8V22A14 14 0 0 1 22 8Zm112 0h100a14 14 0 0 1 14 14v100H134ZM8 134h114v114H22a14 14 0 0 1-14-14Zm126 0h114v100a14 14 0 0 1-14 14H134Z"/>
+</svg>

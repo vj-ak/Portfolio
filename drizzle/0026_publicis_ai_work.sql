@@ -1,0 +1,8 @@
+UPDATE experience
+SET outcomes = '["Completed AI-focused training to build on my applied AI skills.","Explored AI through hands-on experiments alongside client delivery."]',
+    client_period = 'Dec 2025 — Present',
+    client_outcomes = '["Contributed to customer communication and market-enablement work, including a messaging platform migration and consent flows.","Developed and supported integrations with .NET microservices, Azure Functions, and event-driven messaging, from testing through deployment.","Monitored business-critical services, investigated complex integration issues, and supported data recovery improvements.","Supported peak-season retail operations through Black Friday and Cyber Monday 2026.","Contributed to technical design and code reviews, and worked across teams to resolve dependencies and deliver market requirements."]',
+    updated_at = unixepoch() * 1000
+WHERE company = 'Publicis Sapient' AND client = 'H&M'
+  AND json(outcomes) = json('["Contributed to technical design and code reviews across cross-functional teams."]')
+  AND json(client_outcomes) = json('["Contributed to customer communication and market-enablement work, including a messaging platform migration and consent flows.","Developed and supported integrations with .NET microservices, Azure Functions, and event-driven messaging, from testing through deployment.","Monitored business-critical services, investigated complex integration issues, and supported data recovery improvements.","Supported peak-season retail operations through Black Friday and Cyber Monday 2026.","Worked across teams to resolve dependencies and deliver market requirements."]');

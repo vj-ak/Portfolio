@@ -17,6 +17,8 @@ export const capabilities: CapabilityGroup[] = [
       'Entity Framework Core',
       'SQL Server',
       'RBAC & Auth',
+      'Microservices',
+      'Event-driven integration',
     ],
   },
   {
@@ -27,6 +29,16 @@ export const capabilities: CapabilityGroup[] = [
   {
     title: 'Cloud & Delivery',
     blurb: 'Automate releases and make the system easier to operate after handoff.',
-    items: ['Microsoft Azure', 'Azure DevOps', 'Docker', 'CI/CD', 'Cosmos DB', 'MongoDB'],
+    items: [
+      'Microsoft Azure',
+      'Azure DevOps',
+      'Docker',
+      'CI/CD',
+      'Cosmos DB',
+      'MongoDB',
+      'Azure Functions',
+      'Google Cloud',
+      'Production monitoring',
+    ],
   },
 ];

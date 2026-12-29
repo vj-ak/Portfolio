@@ -3,16 +3,23 @@ import type { ExperienceItem } from '../types';
 export const experience: ExperienceItem[] = [
   {
     company: 'Publicis Sapient',
+    client: 'H&M',
     role: 'Senior Associate Technology L1',
-    period: '2025 — Present',
+    period: 'Nov 2025 — Present',
     location: 'Bangalore, IN',
     type: 'Full-time',
     current: true,
     outcomes: [
-      'Designed event-driven middleware connecting commerce and notification systems for a large user base.',
-      'Built high-throughput ingestion and transformation pipelines with durable buffering and idempotency.',
-      'Shaped microservice boundaries and delivery guarantees for scalability and resilience.',
-      'Contributed to technical design and code reviews across cross-functional teams.',
+      'Completed AI-focused training to build on my applied AI skills.',
+      'Explored AI through hands-on experiments alongside client delivery.',
+    ],
+    clientPeriod: 'Dec 2025 — Present',
+    clientOutcomes: [
+      'Contributed to customer communication and market-enablement work, including a messaging platform migration and consent flows.',
+      'Developed and supported integrations with .NET microservices, Azure Functions, and event-driven messaging, from testing through deployment.',
+      'Monitored business-critical services, investigated complex integration issues, and supported data recovery improvements.',
+      'Supported peak-season retail operations through Black Friday and Cyber Monday 2026.',
+      'Contributed to technical design and code reviews, and worked across teams to resolve dependencies and deliver market requirements.',
     ],
   },
   {

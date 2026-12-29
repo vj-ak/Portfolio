@@ -8,8 +8,14 @@
   }
 }
 
-.skills-marquee-copy {
+.skills-marquee:not([data-enhanced]) .skills-marquee-copy {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee .skills-marquee-copy {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -24,16 +30,32 @@
     max-width: none;
     margin-inline: 0;
     padding-inline: 0;
-    animation: skills-marquee 75s linear infinite paused;
+    animation: skills-marquee 110s linear infinite paused;
   }
 
   .skills-marquee[data-enhanced] .skills-marquee-list {
-    flex-wrap: nowrap;
-    padding-inline-end: 1.5rem;
+    display: flex;
   }
 
-  .skills-marquee[data-enhanced] .skills-marquee-copy {
+  /* Every set opens with its rule, the first one too, so the loop joins without a seam. */
+  .skills-marquee[data-enhanced] .skills-marquee-set {
     display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 0 0 1.5rem;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .skills-marquee[data-enhanced] .skills-marquee-set::before {
+    content: '';
+    width: 1px;
+    height: 1.25rem;
+    background-color: var(--color-text-muted);
+  }
+
+  .skills-marquee[data-enhanced] .skills-marquee-tools {
+    flex-wrap: nowrap;
   }
 
   .skills-marquee:not([data-paused]) .skills-marquee-viewport[data-playing] .skills-marquee-track {
@@ -57,6 +79,11 @@
       #000 calc(100% - 9rem),
       transparent calc(100% - 5rem)
     );
+  }
+
+  /* Starts just before the loop's end, so the first set's name stands clear of the fade. */
+  .skills-marquee[data-enhanced] .skills-marquee-track {
+    animation-delay: -108s;
   }
 }
 
@@ -99,7 +126,7 @@
   --text-heading: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
   --text-subheading: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
   --text-body: 1.125rem;
-  --text-label: 0.8125rem;
+  --text-label: 0.875rem;
 
   /* The page grid, defined once: 4 columns on phones and tablets, 12 from 1024px (below). */
   --grid-columns: 4;
@@ -511,6 +538,40 @@
     transform: translateY(var(--reveal-y, 16px));
   }
 
+  /* "How I work": the return from the last step to the first, drawn between the centres of their
+     44px marks. A step is two columns wide. The arrows between steps grow in reading order. */
+  .flow-return {
+    display: none;
+  }
+  .js .flow-link {
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-out) 0.3s;
+  }
+  .js [data-reveal='hidden'] .flow-link {
+    transform: scaleX(0);
+  }
+  @media (min-width: 1024px) {
+    .flow-return,
+    .flow-loop {
+      position: absolute;
+      top: 0;
+      left: 22px;
+      right: calc((100% - 5 * var(--grid-gap)) / 6 - 22px);
+    }
+    .flow-return {
+      display: block;
+      top: 10px;
+      height: 32px;
+      border: 1px dashed var(--color-text-muted);
+      border-bottom: 0;
+      border-radius: 12px 12px 0 0;
+      color: var(--color-text-muted);
+    }
+    .flow-loop {
+      justify-content: center;
+    }
+  }
+
   /* The photo has clear space around the figure (12% on the left, 3% on the right), so each layout
      offsets the box to align the visible figure rather than the file's edge. */
   .hero-portrait {
@@ -644,7 +705,8 @@
      them, or without scripts, every section simply stands in place. */
   .scroll-ground,
   .bar-ground,
-  .glance-line {
+  .glance-line,
+  .glance-note ~ .glance-note {
     display: none;
   }
   .scroll-ground {
@@ -704,6 +766,26 @@
     transform: none;
     transition: none;
   }
+  .js[data-scroll-motion] .glance-notes {
+    display: grid;
+    align-items: end;
+  }
+  .js[data-scroll-motion] .glance-note {
+    display: block;
+    grid-area: 1 / 1;
+  }
+  .js[data-scroll-motion] .glance-note ~ .glance-note {
+    opacity: 0;
+  }
+  /* The note beside the figure says this; here it is only for screen readers. */
+  .js[data-scroll-motion] .glance-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   .js[data-scroll-motion] .glance-now {
     max-width: 20ch;
     font-family: var(--font-fraunces), Georgia, serif;
@@ -747,6 +829,9 @@
     .js[data-scroll-motion] .glance-steps {
       grid-column: 8 / -1;
     }
+    .js[data-scroll-motion] .glance-notes {
+      align-items: center;
+    }
   }
 
   /* The 3D cards behind the figure. The box matches STAGE in components/sections/work-fan.ts. */
@@ -771,6 +856,13 @@
     width: 100%;
     height: 100%;
     opacity: 0;
+  }
+
+  /* Particles build the portrait, so the photo never shows ahead of them (HeroPortrait.tsx). */
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .js .hero-portrait[data-waiting] .portrait-photo {
+      opacity: 0;
+    }
   }
 
   .dark :is(.portrait-photo, .portrait-particles) {
@@ -802,7 +894,7 @@
   .topbar-menu {
     display: inline-flex;
   }
-  @container (min-width: 42.5rem) {
+  @container (min-width: 44rem) {
     .topbar-nav {
       display: flex;
     }
@@ -1075,6 +1167,7 @@
   /* Printing or saving as PDF must not depend on having scrolled: show every revealed block. */
   @media print {
     .js [data-reveal],
+    .js .flow-link,
     .js .rise-in,
     .js .headline-letter {
       opacity: 1 !important;

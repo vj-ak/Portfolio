@@ -44,6 +44,9 @@ export type WorkItem = {
 
 export type ExperienceItem = {
   company: string;
+  client?: string;
+  clientPeriod?: string;
+  clientOutcomes?: string[];
   role: string;
   period: string;
   location: string;

@@ -5,6 +5,9 @@ import { experience, type ExperienceRow } from '@/lib/db/schema';
 
 export type ExperienceInput = {
   company: string;
+  client: string;
+  clientPeriod: string;
+  clientOutcomes: string[];
   role: string;
   period: string;
   location: string;

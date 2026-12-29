@@ -1,8 +1,6 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { fillExperience } from '@/lib/career';
-import { workCard } from '@/lib/data/work-cards';
-import { getFeaturedProjects } from '@/lib/repositories/projects';
 import { getSettings } from '@/lib/settings';
 import { statementText } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
@@ -20,7 +18,6 @@ const textLink =
 
 export async function Hero() {
   const settings = await getSettings();
-  const cards = (await getFeaturedProjects()).slice(0, 5).map(workCard).filter(Boolean);
   // A cleared headline in the CMS would leave an empty h1; fall back to the name.
   const lines = settings.hero.headline.filter((line) => line.trim());
   const headline = statementText(lines.length > 0 ? lines : [settings.name]);
@@ -97,7 +94,7 @@ export async function Hero() {
               </div>
             </div>
 
-            <HeroPortrait backdrop={cards.length > 0 && <WorkFan sources={cards} />} />
+            <HeroPortrait backdrop={<WorkFan />} />
           </div>
         </Container>
       </div>
@@ -117,7 +114,7 @@ export async function Hero() {
                 <dt className="font-mono text-label uppercase tracking-wider text-ink-muted">
                   {m.label}
                 </dt>
-                <dd className="text-label text-ink">{fillExperience(m.value)}</dd>
+                <dd className="text-body text-ink">{fillExperience(m.value)}</dd>
               </div>
             ))}
           </dl>

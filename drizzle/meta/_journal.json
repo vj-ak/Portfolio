@@ -120,6 +120,76 @@
       "when": 1798545099024,
       "tag": "0016_live_experience_counter",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1798550902831,
+      "tag": "0017_2026_profile_update",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1798552170584,
+      "tag": "0018_live_glance_figures",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798553551171,
+      "tag": "0019_add_collaboration_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1798554028762,
+      "tag": "0020_add_api_and_vm_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1798554576626,
+      "tag": "0021_group_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1798555030461,
+      "tag": "0022_add_adobe_campaign",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1798555895188,
+      "tag": "0023_ai_glance_figure",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1798556713938,
+      "tag": "0024_experience_client",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1798556985539,
+      "tag": "0025_experience_client_outcomes",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1798557227125,
+      "tag": "0026_publicis_ai_work",
+      "breakpoints": true
     }
   ]
 }
