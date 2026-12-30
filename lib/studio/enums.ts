@@ -28,6 +28,9 @@ export type ContentType = (typeof contentTypes)[number];
 export const difficulties = ['beginner', 'intermediate', 'advanced'] as const;
 export type Difficulty = (typeof difficulties)[number];
 
+export const credentialKinds = ['certification', 'course', 'award'] as const;
+export type CredentialKind = (typeof credentialKinds)[number];
+
 export const twitterCards = ['summary_large_image', 'summary'] as const;
 export type TwitterCard = (typeof twitterCards)[number];
 

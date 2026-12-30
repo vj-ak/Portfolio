@@ -11,7 +11,7 @@ import { readBlogSettingsNow } from '@/lib/blog-settings';
 import { computeMetrics } from '@/lib/studio/metrics';
 import { experience as experienceData } from '@/lib/data/experience';
 import { capabilities as capabilitiesData } from '@/lib/data/capabilities';
-import { certifications, awards } from '@/lib/data/credentials';
+import { certifications, courses, awards } from '@/lib/data/credentials';
 import { work as workData } from '@/lib/data/work';
 import { skills as skillsData } from '@/lib/data/skills';
 
@@ -168,12 +168,17 @@ function seedCapabilities(): void {
 
 function seedCredentials(): void {
   if (db.select({ id: credentials.id }).from(credentials).limit(1).all().length > 0) return;
+  const learning = [
+    ...certifications.map((c) => ({ ...c, kind: 'certification' as const })),
+    ...courses.map((c) => ({ ...c, kind: 'course' as const })),
+  ];
   const rows = [
-    ...certifications.map((c, i) => ({
-      kind: 'certification' as const,
+    ...learning.map((c, i) => ({
+      kind: c.kind,
       title: c.title,
       issuer: c.issuer,
       badge: c.badge ?? null,
+      credentialUrl: c.credentialUrl ?? null,
       org: null,
       year: null,
       detail: null,
@@ -184,10 +189,11 @@ function seedCredentials(): void {
       title: a.title,
       issuer: null,
       badge: null,
+      credentialUrl: null,
       org: a.org,
       year: a.year,
       detail: a.detail,
-      sortOrder: certifications.length + i,
+      sortOrder: learning.length + i,
     })),
   ];
   if (rows.length) db.insert(credentials).values(rows).run();

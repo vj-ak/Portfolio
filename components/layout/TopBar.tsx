@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FiMenu } from 'react-icons/fi';
-import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { onScrollFrame } from '@/lib/scroll-frame';
 import { chapters } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import { pill } from '@/components/ui/pill';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { HomeLink } from './HomeLink';
 import { MobileMenu } from './MobileMenu';
 import { useHeroAction } from './useHeroAction';
 
@@ -33,7 +33,6 @@ const NAV_FOR_CHAPTER: Record<string, string> = {
 };
 
 export function TopBar() {
-  const settings = useSiteSettings();
   const pathname = usePathname();
   const heroAction = useHeroAction();
   const [scrolled, setScrolled] = useState(false);
@@ -87,10 +86,7 @@ export function TopBar() {
         )}
       >
         <div className="topbar site-container site-grid flex h-full items-center justify-between max-md:gap-4 md:grid">
-          <Link href="/" className="tap-target group relative flex min-w-0 items-center gap-2 md:col-span-1 md:row-start-1 md:justify-self-start lg:col-span-3">
-            <span className="min-w-0 font-display text-body leading-tight text-ink transition-colors line-clamp-3 group-pointer:text-accent">{settings.name}</span>
-            <span className="topbar-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-          </Link>
+          <HomeLink />
 
           <nav aria-label="Primary" className="topbar-nav items-center gap-6 md:col-span-2 md:col-start-2 md:row-start-1 lg:col-span-5 lg:col-start-4">
             {navLinks.map((l) => {
@@ -118,6 +114,7 @@ export function TopBar() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-4 md:col-span-2 md:col-start-3 md:row-start-1 md:justify-self-end lg:col-span-4 lg:col-start-9">
+            {pathname === '/' && <span id="ink-control" className="h-9 w-9 shrink-0" />}
             <ThemeToggle className="topbar-theme" />
             <Link
               href="/#contact"

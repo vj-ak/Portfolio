@@ -2,8 +2,8 @@
 
 import { FiArrowLeft } from 'react-icons/fi';
 import { fillExperience } from '@/lib/career';
-import type { PageHeader } from '@/lib/page-header';
-import { cn, statementText } from '@/lib/utils';
+import { homeHeader, type PageHeader } from '@/lib/page-header';
+import { cn } from '@/lib/utils';
 import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { Container } from '@/components/ui/Container';
 import { MetaList } from '@/components/ui/MetaList';
@@ -92,18 +92,22 @@ function LedgerRow({ title, excerpt, tags = true }: { title: string; excerpt: st
 
 function HomeSkeleton() {
   const settings = useSiteSettings();
-  const headline = settings.hero.headline.filter((line) => line.trim());
-  const statement = statementText(headline.length > 0 ? headline : [settings.name]);
+  const { title, lead } = homeHeader(settings.name, settings.hero.headline);
   return (
     <Skeleton label="Loading the home page…">
       <section className="relative">
         <div className="flex min-h-svh items-center pt-[calc(var(--header-height)+var(--banner-height))]">
           <Container className="py-12">
-            <div className="site-grid gap-y-6 lg:items-start lg:gap-y-12">
-              <div className="relative z-10 min-w-0 text-balance font-display text-headline lg:row-start-1">
-                <TextBone>
-                  {statement}
-                </TextBone>
+            <div className="site-grid gap-y-6 lg:items-start">
+              <div className="hero-heading relative z-10 min-w-0 lg:col-span-6 lg:col-start-1 lg:row-start-1">
+                <div className="text-balance font-display text-headline [overflow-wrap:anywhere]">
+                  <TextBone>{title}</TextBone>
+                </div>
+                {lead && (
+                  <p className="mt-4 max-w-[16em] text-balance font-display text-heading">
+                    <TextBone>{lead}</TextBone>
+                  </p>
+                )}
               </div>
               <div className="relative z-10 min-w-0 lg:col-span-6">
                 <p className="max-w-measure text-body">

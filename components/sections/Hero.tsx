@@ -1,16 +1,17 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { fillExperience } from '@/lib/career';
+import { homeHeader } from '@/lib/page-header';
 import { getSettings } from '@/lib/settings';
-import { statementText } from '@/lib/utils';
 import { Container } from '@/components/ui/Container';
 import { MetaList } from '@/components/ui/MetaList';
 import { pill } from '@/components/ui/pill';
+import { IntroMark } from '@/components/motion/IntroMark';
 import { HeadlineLetters } from '@/components/motion/Reveal';
 import { HeroPortrait } from './HeroPortrait';
 import { WorkFan } from './WorkFan';
 
-// The sentence, then the buttons, follow the headline's last letter; all of it is done in 1.2s.
+// The statement, introduction and actions follow the name, all within 1.2s.
 const wait = (ms: number) => ({ '--wait': `${ms}ms` }) as CSSProperties;
 
 const textLink =
@@ -18,9 +19,7 @@ const textLink =
 
 export async function Hero() {
   const settings = await getSettings();
-  // A cleared headline in the CMS would leave an empty h1; fall back to the name.
-  const lines = settings.hero.headline.filter((line) => line.trim());
-  const headline = statementText(lines.length > 0 ? lines : [settings.name]);
+  const { title, lead } = homeHeader(settings.name, settings.hero.headline);
   return (
     <section id="top" className="relative overflow-x-clip">
       <div
@@ -28,13 +27,14 @@ export async function Hero() {
         className="home-intro fixed inset-0 z-[90] items-center overflow-hidden"
       >
         <Container>
-          <div className="site-grid">
-            <div className="lg:col-span-5">
-              <div className="text-balance font-display text-heading [overflow-wrap:anywhere]">{settings.name}</div>
-              <div className="relative mt-6 pt-6">
+          <div className="site-grid items-center gap-y-6">
+            <IntroMark />
+            <div className="home-intro-copy col-span-2 row-start-1 min-w-0 lg:col-span-6">
+              <div className="home-intro-name text-balance font-display text-headline [overflow-wrap:anywhere]">{settings.name}</div>
+              <div className="relative mt-[min(1.5rem,6svh)] pt-[min(1.5rem,6svh)]">
                 <svg
                   aria-hidden="true"
-                  className="home-intro-rule absolute inset-x-0 top-0 h-8 w-full -translate-y-1/2"
+                  className="absolute inset-x-0 top-0 h-[min(2rem,9svh)] w-full -translate-y-1/2"
                   viewBox="0 0 480 32"
                   preserveAspectRatio="none"
                   fill="none"
@@ -60,13 +60,20 @@ export async function Hero() {
       </div>
       <div className="flex min-h-svh items-center pt-[calc(var(--header-height)+var(--banner-height))]">
         <Container className="py-12">
-          <div className="site-grid gap-y-6 lg:items-start lg:gap-y-12">
-            <h1
-              aria-label={headline}
-              className="relative z-10 min-w-0 font-display text-headline text-ink lg:row-start-1"
-            >
-              <HeadlineLetters text={headline} />
-            </h1>
+          <div className="site-grid gap-y-6 lg:items-start">
+            <div className="hero-heading relative z-10 min-w-0 lg:col-span-6 lg:col-start-1 lg:row-start-1">
+              <h1 aria-label={title} data-name={settings.name ? '' : undefined} className="font-display text-headline text-ink">
+                <HeadlineLetters text={title} />
+              </h1>
+              {lead && (
+                <p
+                  className="rise-in mt-4 max-w-[16em] text-balance font-display text-heading text-ink-secondary"
+                  style={wait(480)}
+                >
+                  {lead}
+                </p>
+              )}
+            </div>
 
             <div className="relative z-10 min-w-0 lg:col-span-6">
               <p className="rise-in max-w-measure text-body text-ink-secondary" style={wait(860)}>

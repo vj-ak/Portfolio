@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articleHeader, articleMeta, pageHeaderData, projectHeader, readPageHeader } from '@/lib/page-header';
+import { articleHeader, articleMeta, homeHeader, pageHeaderData, projectHeader, readPageHeader } from '@/lib/page-header';
 import type { Post, WorkItem } from '@/lib/types';
 
 const post: Post = {
@@ -26,6 +26,22 @@ function link(attributes: Record<string, string>): HTMLElement {
   );
   return { dataset } as unknown as HTMLElement;
 }
+
+describe('home header', () => {
+  it('leads with the name and keeps the statement as one line of copy', () => {
+    expect(homeHeader('Ari Lee', ['I build', 'the tools.'])).toEqual({
+      title: 'Ari Lee',
+      lead: 'I build the\u00a0tools.',
+    });
+  });
+
+  it('keeps one heading without duplicating missing or repeated fields', () => {
+    expect(homeHeader('Ari Lee', ['  '])).toEqual({ title: 'Ari Lee' });
+    expect(homeHeader('Ari Lee', ['Ari', 'Lee'])).toEqual({ title: 'Ari Lee' });
+    expect(homeHeader('', ['Design and engineering'])).toEqual({ title: 'Design and engineering' });
+    expect(homeHeader('', []).title).not.toBe('');
+  });
+});
 
 describe('article meta', () => {
   it('lists what the article header shows, in its order', () => {

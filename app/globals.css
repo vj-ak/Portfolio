@@ -2,7 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-@keyframes skills-marquee {
+@keyframes now-beacon {
+  from {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+@keyframes marquee-travel {
   to {
     transform: translateX(-50%);
   }
@@ -30,7 +41,7 @@
     max-width: none;
     margin-inline: 0;
     padding-inline: 0;
-    animation: skills-marquee 110s linear infinite paused;
+    animation: marquee-travel 110s linear infinite paused;
   }
 
   .skills-marquee[data-enhanced] .skills-marquee-list {
@@ -87,6 +98,68 @@
   }
 }
 
+.course-marquee-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.course-marquee-copy {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .course-marquee[data-enhanced] .course-marquee-viewport {
+    container-type: inline-size;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .course-marquee[data-enhanced] .course-marquee-track {
+    display: flex;
+    inline-size: max-content;
+  }
+
+  .course-marquee[data-enhanced] .course-marquee-list {
+    --course-item-width: min(100cqi, clamp(14rem, 76cqi, 25rem));
+    display: flex;
+    flex: none;
+    inline-size: max(100cqi, calc(var(--course-count) * var(--course-item-width)));
+  }
+
+  .course-marquee[data-enhanced] .course-marquee-copy {
+    display: none;
+  }
+
+  .course-marquee[data-enhanced] .course-marquee-item {
+    flex: 1 1 0;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .course-marquee[data-enhanced]:not([data-paused]) .course-marquee-viewport:not(:focus-visible, :has(:focus-visible)) {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 1rem), transparent);
+  }
+
+  .course-marquee[data-enhanced]:not([data-paused]) .course-marquee-viewport:not(:focus-visible, :has(:focus-visible)) .course-marquee-track {
+    animation: marquee-travel calc(var(--course-count) * 15s) linear 900ms infinite paused;
+  }
+
+  .course-marquee[data-enhanced]:not([data-paused]) .course-marquee-viewport:not(:focus-visible, :has(:focus-visible)) .course-marquee-copy {
+    display: flex;
+  }
+
+  .course-marquee[data-enhanced]:not([data-paused]) .course-marquee-viewport[data-playing]:not(:focus-visible, :has(:focus-visible)) .course-marquee-track {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .course-marquee[data-enhanced]:not([data-paused]) .course-marquee-viewport[data-playing]:not(:focus-visible, :has(:focus-visible)):hover .course-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 /* ============================================================
    Design Tokens — Light (default) & Dark
    Warm paper by day, pitch black by night. Crimson actions and gold foil highlights.
@@ -121,7 +194,7 @@
   --header-height: 4.5rem;
   --banner-height: 0rem;
 
-  /* Every type size on the site. The first screen uses only headline, body and label. */
+  /* Every type size on the site. */
   --text-headline: clamp(2.5rem, 1.9rem + 4.6vw, 6rem);
   --text-heading: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
   --text-subheading: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
@@ -323,6 +396,26 @@
   .headline-letter {
     display: inline-block;
   }
+  .hero-heading {
+    container-type: inline-size;
+  }
+  .hero-heading .text-headline {
+    font-size: clamp(2.5rem, 15cqi, var(--text-headline));
+    /* Match the fallback's cap height and line length, including the terminal dot. */
+    font-size-adjust: cap-height 0.7;
+    font-variation-settings: 'opsz' 38;
+    letter-spacing: -0.025em;
+  }
+  /* Keep the red dot on the final letter, even when a name wraps. */
+  .hero-heading [data-name] span:last-child > .headline-letter:last-child::after {
+    content: '';
+    display: inline-block;
+    width: 0.11em;
+    height: 0.11em;
+    margin-inline-start: 0.08em;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
   /* Editorial article body (case studies + writing) */
   .prose-editorial {
     color: var(--color-text-secondary);
@@ -468,12 +561,12 @@
       block-size: 0;
       overflow: clip;
       opacity: 0;
-      transition: block-size 0.35s var(--ease-out), opacity 0.35s var(--ease-out),
-        content-visibility 0.35s allow-discrete;
     }
     .ledger-details[open]::details-content {
       block-size: auto;
       opacity: 1;
+      transition: block-size 0.35s var(--ease-out), opacity 0.35s var(--ease-out),
+        content-visibility 0.35s allow-discrete;
     }
   }
 
@@ -495,12 +588,43 @@
 
   .home-intro {
     display: none;
-    background-color: var(--color-night);
     color: var(--color-night-ink);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-spark) 50%, transparent);
+    /* Paint the rule and leaf together. A solid cover makes Chromium cull the
+       opposite edge of the WebGL background as the leaf slides away. */
+    background: linear-gradient(
+      var(--color-night) calc(100% - 1px),
+      color-mix(in srgb, var(--color-spark) 50%, var(--color-night)) 0
+    );
+  }
+  .home-intro-copy {
+    container-type: inline-size;
+  }
+  .home-intro-copy .home-intro-name {
+    font-size: clamp(var(--text-heading), 14cqi, var(--text-headline));
+  }
+  .home-intro-mark {
+    width: min(100%, 76svh);
+  }
+  @media (max-width: 1023px) and (orientation: portrait) {
+    /* Let the artwork yield space to the title when text is enlarged. */
+    .home-intro .site-grid {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100svh - 2rem);
+    }
+    .home-intro-mark {
+      width: auto;
+      height: min(80vw, 42svh, 28rem);
+      min-height: 0;
+    }
+    .home-intro-copy {
+      flex: none;
+      width: min(100%, 32rem);
+      text-align: center;
+    }
   }
   @media screen and (prefers-reduced-motion: no-preference) {
-    /* The hero's one entrance: the headline letter by letter, the sentence, then the buttons, done
+    /* The hero's one entrance: the name, the statement, then the intro and buttons, done
        1.2s after it starts. On a first visit it waits for the title leaf to lift; dismissing the leaf
        early drops the wait. `data-entered` keeps it to once per page load. */
     .js:not([data-entered]) .headline-letter {
@@ -512,14 +636,35 @@
     [data-home-intro='active'] {
       --entrance-wait: 1450ms;
     }
-    /* The rule draws, the title holds a beat, then the leaf lifts: done by 1.9s. The expiry in
-       app/layout.tsx must stay later than that. */
+    /* The V leads the type and rule by a beat so the first font swap isn't on display.
+       The leaf lifts by 1.9s; the expiry in app/layout.tsx must stay later than that. */
     [data-home-intro='active'] .home-intro {
       display: grid;
       animation: home-intro-lift 500ms var(--ease-out) 1400ms both;
     }
-    [data-home-intro='active'] .home-intro-rule {
-      animation: home-intro-rule 600ms var(--ease-out) both;
+    [data-home-intro='active'] .home-intro-copy {
+      animation: home-intro-print 500ms var(--ease-out) 100ms backwards;
+    }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    [data-home-intro='active'] .home-intro .mark-spine,
+    .site-bar .mark-spine {
+      stroke-dasharray: 1;
+      animation: home-intro-spine 460ms var(--ease-out) var(--mark-wait, 0ms) backwards;
+    }
+    [data-home-intro='active'] .site-bar {
+      --mark-wait: calc(var(--entrance-wait) + 150ms);
+    }
+    .site-bar .mark-fold path {
+      animation: mark-unfold 700ms var(--ease-out) calc(var(--mark-wait, 0ms) + 240ms) backwards;
+    }
+    .topbar-home:focus-visible .mark-glint {
+      animation: mark-glint 600ms var(--ease-out);
+    }
+  }
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) {
+    .topbar-home:hover .mark-glint {
+      animation: mark-glint 600ms var(--ease-out);
     }
   }
   @media (forced-colors: active) {
@@ -584,12 +729,11 @@
     /* Room above for the cards that rise behind the figure. */
     margin: 3rem 0 -3rem;
   }
-  /* The sleeve ends on the page's right margin. The block margins keep the portrait from stretching
-     the text rows, and their difference centres the figure on the headline-to-button block. `90vw - 36rem` narrows it
-     quickly toward 1024px, where the headline reaches furthest across. */
+  /* The name and statement now have their own column. Size the figure to the other six
+     columns, and centre it on the text without letting it stretch the rows. */
   @media (min-width: 1024px) {
     .hero-portrait {
-      --portrait-width: min(41vw, 90vw - 36rem, 37rem, max(28rem, (100svh - var(--header-height) - var(--banner-height)) * 0.73));
+      --portrait-width: min(100%, 41vw, 37rem, max(28rem, (100svh - var(--header-height) - var(--banner-height)) * 0.73));
       left: 0;
       justify-self: end;
       margin: -4.5rem calc(var(--portrait-width) * -0.028) -7.5rem 0;
@@ -641,7 +785,7 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .site :is(a, button, summary):active:not([aria-disabled='true']) {
+    .site :is(a, button):active:not([aria-disabled='true']) {
       scale: var(--press-scale);
       transition-duration: var(--interact-time), var(--interact-time), var(--interact-time), var(--interact-time),
         var(--interact-time), var(--interact-time), 0s;
@@ -728,6 +872,14 @@
     position: absolute;
     inset: 0;
     background-color: var(--color-night);
+  }
+  /* Keep ink off the middle greys as the page turns, then bring it back faintly on paper. */
+  .ink-field {
+    --turn: 0;
+    opacity: max(0, 1 - 3 * var(--turn), 4 * var(--turn) - 3);
+  }
+  .dark .ink-field {
+    opacity: max(0.13, 1 - 2 * var(--turn));
   }
   /* While the ground is between the two, quiet greys and red would fall below 4.5:1, so all text is full ink. */
   .js.light[data-scroll-motion][data-ground$='mix'] body {
@@ -882,11 +1034,21 @@
     background-color: color-mix(in srgb, var(--color-bg) 94%, transparent);
   }
 
-  /* Top bar: the four section links show only while the bar can hold them beside the name and the
-     actions (about 40rem plus gaps). The query is in rem, so a larger text setting hands the links
-     to the menu button instead of squeezing the name. */
+  /* The rem queries hand the links to the menu when there's not enough space for all four. */
   .topbar {
     container-type: inline-size;
+  }
+  .mark-glint {
+    stroke: light-dark(#785d00, var(--color-foil));
+    stroke-dasharray: 0.22 1.5;
+    stroke-dashoffset: 0.25;
+  }
+  /* Reserve the background control before WebGL starts so the other targets stay put. */
+  #ink-control {
+    display: none;
+  }
+  [data-scroll-motion] #ink-control {
+    display: flex;
   }
   .topbar-nav {
     display: none;
@@ -902,9 +1064,17 @@
       display: none;
     }
   }
+  @container (width < 49rem) {
+    [data-scroll-motion] .topbar-nav {
+      display: none;
+    }
+    [data-scroll-motion] .topbar-menu {
+      display: inline-flex;
+    }
+  }
   /* The compact "Get in touch" shows once the bar has room for it (from about 640px at default
      text size); the menu sheet carries the same action. Narrower still (large text on a phone),
-     the theme toggle steps into the sheet and the red dot drops, so the name keeps its room. */
+     the theme toggle steps into the sheet. */
   .topbar .topbar-cta {
     display: none;
   }
@@ -914,9 +1084,21 @@
     }
   }
   @container (max-width: 15rem) {
-    .topbar .topbar-theme,
-    .topbar .topbar-dot {
+    .topbar .topbar-theme {
       display: none;
+    }
+  }
+  @container (max-width: 18.5rem) {
+    [data-scroll-motion] .topbar-theme {
+      display: none;
+    }
+  }
+  @container (max-width: 11rem) {
+    /* At high text zoom, keep both controls usable alongside the Home mark. */
+    [data-scroll-motion] :is(#ink-control, #ink-control button, .topbar-menu),
+    [data-scroll-motion] :is(#ink-control button, .topbar-menu)::before {
+      width: 44px;
+      height: 44px;
     }
   }
 
@@ -1299,12 +1481,31 @@
   }
 }
 
-@keyframes home-intro-rule {
+@keyframes home-intro-print {
   from {
     clip-path: inset(0 100% 0 0);
   }
   to {
     clip-path: inset(0);
+  }
+}
+
+@keyframes home-intro-spine {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes mark-unfold {
+  from {
+    opacity: 0;
+    d: path('M28 43C28 43 60 100 60 100C60 100 92 157 92 157C92 157 124 100 124 100C124 100 156 43 156 43');
+  }
+}
+
+@keyframes mark-glint {
+  to {
+    stroke-dashoffset: -1.05;
   }
 }
 

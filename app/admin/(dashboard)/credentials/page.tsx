@@ -21,8 +21,8 @@ export default async function CredentialsPage() {
   return (
     <div className="max-w-3xl space-y-8">
       <PageHeader
-        title="Credentials and awards"
-        description="Certifications and awards for the credentials section, in this order."
+        title="Credentials"
+        description="Manage the certifications, courses, and awards shown on the portfolio."
       />
 
       <details className="group border-y border-border py-4">
@@ -36,7 +36,7 @@ export default async function CredentialsPage() {
       </details>
 
       {items.length === 0 ? (
-        <EmptyState title="No credentials yet">Open Add a credential to list a certification or an award.</EmptyState>
+        <EmptyState title="No credentials yet">Open Add a credential to list a certification, course, or award.</EmptyState>
       ) : (
         <ul className="border-t border-border">
           {items.map((it, i) => (
@@ -84,6 +84,7 @@ export default async function CredentialsPage() {
                   title: it.title,
                   issuer: it.issuer ?? '',
                   badge: it.badge ?? '',
+                  credentialUrl: it.credentialUrl ?? '',
                   org: it.org ?? '',
                   year: it.year ?? '',
                   detail: it.detail ?? '',

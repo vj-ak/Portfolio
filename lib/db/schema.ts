@@ -9,14 +9,16 @@ import {
 } from 'drizzle-orm/sqlite-core';
 import type { PostSnapshot } from '@/lib/post-types';
 import type { ArchitectureDiagram, Metric } from '@/lib/types';
-import { contentTypes, difficulties, postStatuses, twitterCards, type PostReference } from '@/lib/studio/enums';
+import { contentTypes, credentialKinds, difficulties, postStatuses, twitterCards, type PostReference } from '@/lib/studio/enums';
 
 export {
   contentTypes,
+  credentialKinds,
   difficulties,
   postStatuses,
   twitterCards,
   type ContentType,
+  type CredentialKind,
   type Difficulty,
   type PostReference,
   type PostStatus,
@@ -237,15 +239,13 @@ export const capabilityGroups = sqliteTable('capability_groups', {
   updatedAt: integer('updated_at', { mode: 'timestamp_ms' }).notNull().$defaultFn(() => new Date()),
 });
 
-export const credentialKinds = ['certification', 'award'] as const;
-export type CredentialKind = (typeof credentialKinds)[number];
-
 export const credentials = sqliteTable('credentials', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   kind: text('kind', { enum: credentialKinds }).notNull().default('certification'),
   title: text('title').notNull(),
   issuer: text('issuer'),
   badge: text('badge'),
+  credentialUrl: text('credential_url'),
   org: text('org'),
   year: text('year'),
   detail: text('detail'),

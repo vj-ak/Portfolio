@@ -1,9 +1,14 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { useInView } from 'framer-motion';
 import { FiPlus } from 'react-icons/fi';
 import { Container } from '@/components/ui/Container';
 import { MetaList } from '@/components/ui/MetaList';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { CompanyLogo } from '@/components/ui/CompanyLogo';
+import { cn } from '@/lib/utils';
 
 type ExperienceItem = {
   company: string;
@@ -17,6 +22,30 @@ type ExperienceItem = {
   current: boolean;
   outcomes: string[];
 };
+
+function CurrentRoleBeacon() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref);
+  const [pageVisible, setPageVisible] = useState(false);
+
+  useEffect(() => {
+    const syncVisibility = () => setPageVisible(!document.hidden);
+    syncVisibility();
+    document.addEventListener('visibilitychange', syncVisibility);
+    return () => document.removeEventListener('visibilitychange', syncVisibility);
+  }, []);
+
+  return (
+    <span ref={ref} className="inline-flex items-center gap-2 text-[light-dark(#785D00,var(--color-foil))]">
+      <span aria-hidden className="relative size-1.5 shrink-0 rounded-full bg-current">
+        {inView && pageVisible && (
+          <span className="absolute inset-0 rounded-full bg-current motion-safe:[animation:now-beacon_1.6s_ease-out_infinite] motion-reduce:hidden" />
+        )}
+      </span>
+      Now
+    </span>
+  );
+}
 
 function Outcomes({ items }: { items: string[] }) {
   return (
@@ -80,20 +109,42 @@ export function ExperienceLedger({ items }: { items: ExperienceItem[] }) {
             >
               {/* Role first in reading order. Phones: content beside the icon, logo and period below. From sm
                   they take the ledger's meta column, the period level with the role. */}
-              <summary className="group/summary site-grid w-full items-start gap-y-2 py-6 text-left">
+              <summary className={cn(
+                'group/summary site-grid w-full scroll-mt-24 items-start gap-y-2 text-left',
+                item.type === 'Internship' ? 'py-4' : 'py-6',
+              )}
+                onClick={(event) => {
+                  const summary = event.currentTarget;
+                  const row = summary.closest('details');
+                  if (!row || row.open) return;
+                  // The previous row closes above this one before the next paint.
+                  requestAnimationFrame(() => {
+                    if (row.open) summary.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+                  });
+                }}
+              >
                 <div className="col-span-3 min-w-0 sm:col-span-2 sm:col-start-2 sm:row-start-1 lg:col-span-8 lg:col-start-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="min-w-0 font-display text-subheading text-ink transition-colors [@media(hover:hover)]:group-hover/summary:text-accent">
-                      {item.role}
-                    </h3>
-                    {item.type === 'Internship' && (
-                      <span className="rounded-full border border-accent/40 px-2 py-1 font-mono text-label uppercase tracking-wider text-accent">
-                        Internship
-                      </span>
-                    )}
-                  </div>
-                  <MetaList className="mt-1 text-body text-ink-secondary">
-                    <span>{item.company}</span>
+                  <h3 className={cn(
+                    'min-w-0 text-ink transition-colors [@media(hover:hover)]:group-hover/summary:text-accent',
+                    item.type === 'Internship' ? 'text-body font-medium' : 'font-display text-subheading',
+                  )}>
+                    {item.role}
+                  </h3>
+                  <MetaList className={cn(
+                    'mt-1 text-ink-secondary',
+                    item.type === 'Internship' ? 'text-label' : 'text-body',
+                  )}>
+                    <span>
+                      {item.company}
+                      {item.type === 'Internship' && (
+                        <>
+                          {' '}
+                          <span className="ms-1 inline-block whitespace-nowrap rounded-full border border-accent/40 px-1.5 align-middle text-eyebrow font-medium text-accent">
+                            Internship
+                          </span>
+                        </>
+                      )}
+                    </span>
                     {item.location && <span>{item.location}</span>}
                   </MetaList>
                   {item.client && (
@@ -114,12 +165,7 @@ export function ExperienceLedger({ items }: { items: ExperienceItem[] }) {
                   <CompanyLogo company={item.company} className="mr-2 mt-1 sm:order-last sm:mr-0 sm:mt-2" />
                   <span aria-hidden="true" className="hidden basis-full sm:order-2 sm:block" />
                   <span className="min-w-0">{item.period}</span>
-                  {item.current && (
-                    <span className="inline-flex items-center gap-2 text-accent">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      Now
-                    </span>
-                  )}
+                  {item.current && <CurrentRoleBeacon />}
                 </div>
               </summary>
 

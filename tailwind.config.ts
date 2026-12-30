@@ -49,8 +49,7 @@ const config: Config = {
         mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
       },
       fontSize: {
-        // The site's five sizes, stored as CSS variables in globals.css. The first screen uses three:
-        // headline, body and label. Register new keys in lib/utils.ts too, or cn() drops them.
+        // The site's five sizes live in globals.css. Register new keys in lib/utils.ts too, or cn() drops them.
         headline: ['var(--text-headline)', { lineHeight: '1.04', letterSpacing: '-0.015em' }],
         heading: ['var(--text-heading)', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
         subheading: ['var(--text-subheading)', { lineHeight: '1.2', letterSpacing: '-0.005em' }],

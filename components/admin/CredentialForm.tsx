@@ -1,10 +1,17 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { FiCheckCircle } from 'react-icons/fi';
-import { Notice, buttonClass, selectClass } from '@/components/studio/ui';
+import { credentialKinds, type CredentialKind } from '@/lib/studio/enums';
+import { Field, Notice, buttonClass, selectClass } from '@/components/studio/ui';
 import { inputClass } from './ui';
+
+const kindLabels: Record<CredentialKind, string> = {
+  certification: 'Certification',
+  course: 'Course',
+  award: 'Award',
+};
 
 type State = { error?: string; ok?: boolean } | null;
 type Values = {
@@ -12,6 +19,7 @@ type Values = {
   title: string;
   issuer: string;
   badge: string;
+  credentialUrl: string;
   org: string;
   year: string;
   detail: string;
@@ -27,36 +35,62 @@ export function CredentialForm({
   submitLabel?: string;
 }) {
   const router = useRouter();
-  const [state, formAction, pending] = useActionState<State, FormData>(action, null);
-  useEffect(() => {
-    if (state?.ok) router.refresh();
-  }, [state, router]);
+  const [state, dispatch, pending] = useActionState<State, FormData>(action, null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const adding = !initial;
 
   const v: Values = {
     kind: 'certification',
     title: '',
     issuer: '',
     badge: '',
+    credentialUrl: '',
     org: '',
     year: '',
     detail: '',
     ...initial,
   };
+  const [kind, setKind] = useState(v.kind);
+  const urlId = useId();
+
+  useEffect(() => {
+    if (!state?.ok) return;
+    if (adding) {
+      formRef.current?.reset();
+      setKind('certification');
+    }
+    router.refresh();
+  }, [state, router, adding]);
+
+  // Dispatch manually so React doesn't clear the other fields after a rejected URL.
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+    const data = new FormData(event.currentTarget);
+    startTransition(() => dispatch(data));
+  }
 
   return (
-    <form action={formAction} className="space-y-3">
+    <form ref={formRef} action={dispatch} onSubmit={submit} className="space-y-3">
       {state?.error && <Notice tone="error">{state.error}</Notice>}
       <div className="grid gap-3 sm:grid-cols-2">
-        <select name="kind" defaultValue={v.kind} aria-label="Kind" className={selectClass}>
-          <option value="certification">Certification</option>
-          <option value="award">Award</option>
+        <select
+          name="kind"
+          value={kind}
+          onChange={(event) => setKind(event.target.value)}
+          aria-label="Kind"
+          className={selectClass}
+        >
+          {credentialKinds.map((value) => (
+            <option key={value} value={value}>{kindLabels[value]}</option>
+          ))}
         </select>
         <input name="title" defaultValue={v.title} placeholder="Title" aria-label="Title" className={inputClass} />
         <input
           name="issuer"
           defaultValue={v.issuer}
-          placeholder="Issuer (certification)"
-          aria-label="Issuer (certification)"
+          placeholder="Issuer or course provider"
+          aria-label="Issuer or course provider"
           className={inputClass}
         />
         <input
@@ -66,6 +100,24 @@ export function CredentialForm({
           aria-label="Badge (certification)"
           className={inputClass}
         />
+        {kind !== 'award' && (
+          <Field
+            id={urlId}
+            label="Credential URL (optional)"
+            hint="Use the public verification or completion link. Leave blank to show the title without a link."
+            className="min-w-0 sm:col-span-2"
+          >
+            <input
+              id={urlId}
+              name="credentialUrl"
+              type="url"
+              defaultValue={v.credentialUrl}
+              placeholder="https://"
+              aria-describedby={`${urlId}-hint`}
+              className={inputClass}
+            />
+          </Field>
+        )}
         <input name="org" defaultValue={v.org} placeholder="Org (award)" aria-label="Organisation (award)" className={inputClass} />
         <input name="year" defaultValue={v.year} placeholder="Year (award)" aria-label="Year (award)" className={inputClass} />
       </div>
@@ -81,9 +133,6 @@ export function CredentialForm({
         <button
           type="submit"
           aria-disabled={pending || undefined}
-          onClick={(event) => {
-            if (pending) event.preventDefault();
-          }}
           className={buttonClass(initial ? 'secondary' : 'primary')}
         >
           {pending ? 'Saving…' : submitLabel}

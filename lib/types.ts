@@ -61,7 +61,7 @@ export type CapabilityGroup = {
   items: string[];
 };
 
-export type Credential = { title: string; issuer: string; badge?: string };
+export type Credential = { title: string; issuer: string; badge?: string; credentialUrl?: string };
 export type Award = { title: string; org: string; year: string; detail: string };
 
 export type PostSeo = {

@@ -9,6 +9,7 @@ import { chapters } from '@/lib/site';
 import { useSiteSettings } from '@/components/site/SiteSettingsProvider';
 import { pill } from '@/components/ui/pill';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { HomeLink } from './HomeLink';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -79,12 +80,9 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       transition={{ duration: 0.25, ease: EASE }}
       className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bg"
     >
-      {/* Sits exactly over the top bar, so the name and the button don't move when the sheet opens. */}
+      {/* Sits exactly over the top bar, so the mark and the button don't move when the sheet opens. */}
       <div className="topbar site-container flex h-[var(--header-height)] shrink-0 items-center justify-between gap-4">
-        <Link href="/" onClick={onClose} className="tap-target group relative flex min-w-0 items-center gap-2">
-          <span className="min-w-0 font-display text-body leading-tight text-ink transition-colors line-clamp-3 group-pointer:text-accent">{settings.name}</span>
-          <span className="topbar-dot h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-        </Link>
+        <HomeLink onClick={onClose} />
         <button
           ref={closeRef}
           type="button"

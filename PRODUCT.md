@@ -40,7 +40,7 @@ Inferred from the current content: visitors review the portfolio asynchronously,
 
 - Current profile and biography copy: `lib/data/profile.ts`.
 - Project, experience, writing, capability, skills, and credential content sources: `lib/data/` and the configured CMS database at `data/cms.db`.
-- Résumé PDF: `public/Vijay Akash M - Resume.pdf`.
+- Résumé PDF: `public/Vijay Akash M - FDE Resume.pdf`.
 - Existing portfolio imagery and social preview assets: `public/images/` and `public/og-image.png`.
 - The current site contains project case studies and articles. Their presence does not independently verify every factual or impact claim.
 

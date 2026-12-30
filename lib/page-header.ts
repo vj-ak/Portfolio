@@ -5,7 +5,7 @@
 import { CONTENT_TYPE_LABELS, DIFFICULTY_LABELS } from '@/lib/studio/content-types';
 import type { ContentType } from '@/lib/studio/enums';
 import type { Post, WorkItem } from '@/lib/types';
-import { readingTime } from '@/lib/utils';
+import { readingTime, statementText } from '@/lib/utils';
 
 /** A page's header as a link knows it. `title` alone is enough; the rest sharpens the skeleton. */
 export type PageHeader = {
@@ -19,6 +19,15 @@ export type PageHeader = {
   /** A case study's link pills; empty when it has none. */
   actions?: string[];
 };
+
+/** The hero and its skeleton share one heading, even when a Studio field is cleared. */
+export function homeHeader(name: string, headline: string[]): PageHeader {
+  const lines = headline.map((line) => line.trim()).filter(Boolean);
+  const title = name.trim();
+  if (!title) return { title: statementText(lines) || 'Engineering portfolio' };
+  if (!lines.length || lines.join(' ') === title) return { title };
+  return { title, lead: statementText(lines) };
+}
 
 /** One item of an article's meta row. `label` is read before it by assistive technology, not shown. */
 export type MetaItem = { text: string; label?: string };

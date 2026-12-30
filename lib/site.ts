@@ -12,7 +12,7 @@ export const site = {
   locale: 'en_US',
   email: 'VijayAkash248@gmail.com',
   location: 'Bangalore, India',
-  resume: '/Vijay Akash M - Resume.pdf',
+  resume: '/Vijay Akash M - FDE Resume.pdf',
   ogImage: '/og-image.png',
   socials: {
     github: 'https://github.com/vj-ak',

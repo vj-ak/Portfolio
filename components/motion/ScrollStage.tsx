@@ -1,8 +1,9 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { onScrollFrame } from '@/lib/scroll-frame';
 import { SCROLL_MOTION } from '@/lib/site';
+import { InkField } from './InkField';
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -20,6 +21,7 @@ const STEP_RISE = 24;
 function start() {
   const root = document.documentElement;
   const nights = document.querySelectorAll<HTMLElement>('[data-night]');
+  const field = document.querySelector<HTMLElement>('.ink-field');
   const layers = [...document.querySelectorAll<HTMLElement>('[data-drift]')].map((el) => ({ el, drift: Number(el.dataset.drift) }));
   const glance = document.querySelector<HTMLElement>('.glance');
   const pin = glance?.querySelector<HTMLElement>('.glance-pin');
@@ -57,6 +59,7 @@ function start() {
     const p = clamp((y / screen - 0.1) / 0.75);
     const night = String(1 - daylight(p));
     nights.forEach((el) => (el.style.opacity = night));
+    field?.style.setProperty('--turn', String(p));
     if (groundName(p) !== ground) turnGround(groundName(p));
 
     const left = Math.min(Math.max(0, y), pinAt);
@@ -109,11 +112,14 @@ function start() {
  * browser keeps its own scrolling. With reduced motion none of it applies (globals.css, "Scroll stage").
  */
 export function ScrollStage() {
+  const [active, setActive] = useState(false);
+
   useLayoutEffect(() => {
     const motion = window.matchMedia(SCROLL_MOTION);
     let stop: (() => void) | undefined;
     const choose = () => {
       stop?.();
+      setActive(motion.matches);
       stop = motion.matches ? start() : undefined;
     };
     choose();
@@ -125,8 +131,13 @@ export function ScrollStage() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="scroll-ground">
-      <span data-night />
-    </div>
+    <>
+      <div aria-hidden="true" className="scroll-ground">
+        <span data-night />
+      </div>
+      <div aria-hidden="true" className="ink-field pointer-events-none fixed inset-0 -z-[1] print:hidden">
+        {active && <InkField />}
+      </div>
+    </>
   );
 }

@@ -28,6 +28,7 @@ export async function SkillsMarquee() {
     <section
       aria-labelledby="tools-heading"
       className="skills-marquee mt-24 border-y border-border bg-surface py-12"
+      data-marquee=""
     >
       <Container className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <h2 id="tools-heading" className="font-display text-heading text-ink">

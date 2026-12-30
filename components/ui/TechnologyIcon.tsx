@@ -23,12 +23,15 @@ import {
   SiClaude,
   SiDocker,
   SiDotnet,
+  SiFlutter,
   SiGithubcopilot,
   SiKubernetes,
   SiMongodb,
   SiNextdotjs,
   SiOpenai,
+  SiPostgresql,
   SiPostman,
+  SiRabbitmq,
   SiReact,
   SiTailwindcss,
   SiTypescript,
@@ -45,7 +48,7 @@ export const technologyIconColors = {
   accessibility: 'light-dark(#166534, #86EFAC)',
 };
 
-type TechnologyMark = { Icon: IconType; color: string } | { asset: string };
+type TechnologyMark = { Icon: IconType; color: string } | { asset: string; format?: 'png' };
 
 const dotnetLogo = { Icon: SiDotnet, color: 'light-dark(#512BD4, #A78BFA)' };
 const monochrome = 'light-dark(#000, #FFF)';
@@ -79,6 +82,7 @@ const technologyIcons = new Map<string, TechnologyMark>([
   ['rbac & auth', { Icon: LuShieldCheck, color: technologyIconColors.security }],
   ['react', { Icon: SiReact, color: 'light-dark(#087EA4, #61DAFB)' }],
   ['angular', { asset: 'angular-icon' }],
+  ['flutter', { Icon: SiFlutter, color: 'light-dark(#0276AD, #54C5F8)' }],
   ['next.js', { Icon: SiNextdotjs, color: monochrome }],
   ['tailwind css', { Icon: SiTailwindcss, color: 'light-dark(#0891B2, #06B6D4)' }],
   ['accessibility', { Icon: LuAccessibility, color: technologyIconColors.accessibility }],
@@ -105,6 +109,8 @@ const technologyIcons = new Map<string, TechnologyMark>([
   ['windows app (vms)', { asset: 'windows-app' }],
   ['ci/cd', { Icon: LuWorkflow, color: technologyIconColors.delivery }],
   ['sql server', { Icon: DiMsqlServer, color: '#CC2927' }],
+  ['postgresql', { Icon: SiPostgresql, color: 'light-dark(#336791, #87B9E3)' }],
+  ['rabbitmq', { Icon: SiRabbitmq, color: '#FF6600' }],
   ['cosmos db', { Icon: TbPlanet, color: technologyIconColors.delivery }],
   ['mongodb', { Icon: SiMongodb, color: 'light-dark(#00684A, #00ED64)' }],
   ['azure openai', { Icon: SiOpenai, color: monochrome }],
@@ -112,6 +118,7 @@ const technologyIcons = new Map<string, TechnologyMark>([
   ['google gemini', { asset: 'google-gemini-icon' }],
   ['claude', { Icon: SiClaude, color: 'light-dark(#C46042, #D97757)' }],
   ['github copilot', { Icon: SiGithubcopilot, color: monochrome }],
+  ['microsoft copilot', { asset: 'microsoft-copilot-icon', format: 'png' }],
   ['visual studio code', { asset: 'visual-studio-code' }],
   ['visual studio', { asset: 'visual-studio' }],
   ['prompt engineering', { Icon: LuMessagesSquare, color: technologyIconColors.web }],
@@ -132,7 +139,7 @@ export function TechnologyIcon({ name }: { name: string }) {
   if ('asset' in mark) {
     return (
       <Image
-        src={`/images/technologies/${mark.asset}.svg`}
+        src={`/images/technologies/${mark.asset}.${mark.format ?? 'svg'}`}
         alt=""
         width={18}
         height={18}

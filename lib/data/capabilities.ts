@@ -4,7 +4,7 @@ export const capabilities: CapabilityGroup[] = [
   {
     title: 'Applied AI',
     blurb: 'Ground answers in trusted documents, show the sources, and respect existing access rules.',
-    items: ['Azure OpenAI', 'Prompt engineering', 'Retrieval assistants', 'Governance', 'Agentic AI Apps'],
+    items: ['Azure OpenAI', 'Prompt engineering', 'Retrieval assistants', 'Governance', 'Agentic AI Apps', 'Microsoft Copilot'],
   },
   {
     title: 'Systems & Backend',

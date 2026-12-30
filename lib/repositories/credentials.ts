@@ -8,6 +8,7 @@ export type CredentialInput = {
   title: string;
   issuer: string | null;
   badge: string | null;
+  credentialUrl: string | null;
   org: string | null;
   year: string | null;
   detail: string | null;
@@ -19,11 +20,13 @@ export async function listCredentials(): Promise<CredentialRow[]> {
 
 export async function getCredentialsGrouped(): Promise<{
   certifications: CredentialRow[];
+  courses: CredentialRow[];
   awards: CredentialRow[];
 }> {
   const all = await listCredentials();
   return {
     certifications: all.filter((c) => c.kind === 'certification'),
+    courses: all.filter((c) => c.kind === 'course'),
     awards: all.filter((c) => c.kind === 'award'),
   };
 }

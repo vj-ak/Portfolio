@@ -190,6 +190,62 @@
       "when": 1798557227125,
       "tag": "0026_publicis_ai_work",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1798594903764,
+      "tag": "0027_credential_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1798602206101,
+      "tag": "0028_az900_credential_url",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1798602580755,
+      "tag": "0029_internshala_freecodecamp_urls",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1798602887956,
+      "tag": "0030_credential_courses",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1798603245829,
+      "tag": "0031_internshala_certification",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1798603764490,
+      "tag": "0032_rabbitmq_postgresql_flutter",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "6",
+      "when": 1798604569356,
+      "tag": "0033_microsoft_copilot",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "6",
+      "when": 1798637016131,
+      "tag": "0034_fde_resume",
+      "breakpoints": true
     }
   ]
 }
