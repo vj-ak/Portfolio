@@ -23,6 +23,7 @@ import { Container } from '@/components/ui/Container';
 import { Tag } from '@/components/ui/Tag';
 import { MetaList } from '@/components/ui/MetaList';
 import { NextRow } from '@/components/ui/NextRow';
+import { ArticleContents, type ArticleSection } from '@/components/ui/ArticleContents';
 import { ReferencesList } from '@/components/ui/ReferencesList';
 import { SeriesLine, SeriesNav, type SeriesPlace } from '@/components/ui/SeriesNav';
 import { Reveal } from '@/components/motion/Reveal';
@@ -101,6 +102,9 @@ export default async function WritingPostPage({
 
   const subtitle = post.subtitle?.trim();
   const lang = contentLanguage(post.language);
+  const body = anchorSections(normalizeHeadings(sanitizePostHtml(post.content)));
+  // A short piece reads fine without a map; three sections is where one starts to help.
+  const sections = body.sections.length >= 3 ? body.sections : [];
   return (
     <article className="pt-[calc(var(--header-height)+var(--banner-height))]">
       {isPreview && (
@@ -173,7 +177,7 @@ export default async function WritingPostPage({
               lang={lang}
               className="prose-editorial mt-12 max-w-prose"
               dangerouslySetInnerHTML={{
-                __html: labelCodeBlocks(normalizeHeadings(sanitizePostHtml(post.content))),
+                __html: labelCodeBlocks(body.html),
               }}
             />
 
@@ -185,6 +189,15 @@ export default async function WritingPostPage({
               />
             )}
           </div>
+
+          {sections.length > 0 && (
+            <aside className="hidden lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:block">
+              <ArticleContents
+                sections={sections}
+                className="sticky top-[calc(var(--header-height)+var(--banner-height)+3rem)]"
+              />
+            </aside>
+          )}
 
           {place && <SeriesNav place={place} className="mt-24" />}
 
@@ -317,6 +330,47 @@ function normalizeHeadings(html: string): string {
     /<(\/?)h([2-6])(?=[\s>])/gi,
     (_, slash: string, level: string) => `<${slash}h${Number(level) - shift}`,
   );
+}
+
+/**
+ * Gives every top-level section heading (h2, after normalizeHeadings) an id the contents rail can
+ * link to, keeping any id the author already set, and returns the sections in reading order.
+ */
+function anchorSections(html: string): { html: string; sections: ArticleSection[] } {
+  const sections: ArticleSection[] = [];
+  const used = new Set(Array.from(html.matchAll(/\sid="([^"]+)"/gi), (match) => match[1]));
+  const out = html.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (whole, attrs: string | undefined, inner: string) => {
+    const title = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+    if (!title) return whole;
+    const existing = attrs?.match(/\sid="([^"]+)"/i)?.[1];
+    if (existing) {
+      sections.push({ id: existing, title });
+      return whole;
+    }
+    const base =
+      title
+        .toLowerCase()
+        .replace(/^\d+\.\s*/, '')
+        .normalize('NFKD')
+        .replace(/[^\p{L}\p{N}]+/gu, '-')
+        .replace(/^-+|-+$/g, '') || 'section';
+    let id = base;
+    for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+    used.add(id);
+    sections.push({ id, title });
+    return `<h2 id="${id}"${attrs ?? ''}>${inner}</h2>`;
+  });
+  return { html: out, sections };
+}
+
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+    .replace(/&amp;/g, '&');
 }
 
 /**

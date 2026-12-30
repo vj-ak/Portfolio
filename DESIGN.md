@@ -337,7 +337,7 @@ The Studio keeps its own roles, including Caption (Geist 13px), Studio label (Ge
   - Featured projects are 48px apart (96px from lg), and "All projects" opens 96px below them.
   - Case studies group their blocks into context, build and outcome ledgers, with 48px either side of each rule.
   - The footer begins 96px below the last section and has 48px of internal padding.
-- **Measure:** no line of text reaches 65 characters. Leads, body paragraphs and row titles stop at 27.5em (`max-w-measure`), article prose at the same measure (`max-w-prose`, 30.9375rem), and h2 titles at 20ch. Measures are set in em because Geist's `1ch` is only about 0.66em. Articles start on column 1: the title, lead image and prose take columns 1–8, and the closing links use the full ledger.
+- **Measure:** no line of text reaches 65 characters. Leads, body paragraphs and row titles stop at 27.5em (`max-w-measure`), article prose at the same measure (`max-w-prose`, 30.9375rem), and h2 titles at 20ch. Measures are set in em because Geist's `1ch` is only about 0.66em. Articles start on column 1: the title, lead image and prose take columns 1–8, and the closing links use the full ledger. From 1024px, an article with three or more sections carries a Contents rail in columns 10–12 (`ArticleContents` in `components/ui/ArticleContents.tsx`): an Eyebrow-style mono "Contents" label over its h2s in Label type and Faded Ink on a hairline track, sticky 48px below the fixed chrome, with the section being read marked by a 2px Proof Red edge and Press Ink text. Below 1024px it is left out.
 - **Fixed chrome:**
   - A 72px top bar uses `--header-height`.
   - An optional 40px announcement bar sits above it using `--banner-height`, which is 0 when hidden.
