@@ -118,7 +118,7 @@ export default async function WritingPostPage({
       )}
       <Container className="py-12">
         <div className="site-grid">
-          <div className="min-w-0 lg:col-span-8">
+          <div className="writing-column min-w-0 lg:col-span-8">
             <Reveal>
               <Link
                 href="/writing"
@@ -161,6 +161,7 @@ export default async function WritingPostPage({
                       Eager and high priority, not `priority`: see FigureFrame for why. */}
                   <Image
                     src={post.image}
+                    unoptimized={/^https?:\/\//i.test(post.image)}
                     alt=""
                     fill
                     loading="eager"
